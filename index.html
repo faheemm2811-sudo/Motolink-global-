@@ -1,0 +1,2862 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title id="page-title">MotoLink Global | المساعد العالمي الآلي لطلب وتوصيل قطع غيار السيارات</title>
+    <!-- Home Screen & Browser Icons (SVG Data URI for zero-dependency crisp rendering on iOS & Android) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f59e0b'/%3E%3Cstop offset='100%25' stop-color='%23ea580c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='%2307090e'/%3E%3Crect x='10' y='10' width='108' height='108' rx='22' fill='url(%23g)'/%3E%3Ctext x='64' y='78' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='48' fill='%2307090e'%3EML%3C/text%3E%3C/svg%3E" />
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f59e0b'/%3E%3Cstop offset='100%25' stop-color='%23ea580c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='%2307090e'/%3E%3Crect x='14' y='14' width='152' height='152' rx='32' fill='url(%23g)'/%3E%3Ctext x='90' y='110' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='68' fill='%2307090e'%3EML%3C/text%3E%3C/svg%3E" />
+    <meta name="theme-color" content="#07090e" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="MotoLink Global" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter + Cairo + Noto Sans scripts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <!-- Pure JS QR Generator -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Inter', 'Noto Sans SC', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: {
+                            950: '#07090e',
+                            900: '#0d111a',
+                            800: '#141b29',
+                            700: '#1d273b',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            background-color: #07090e;
+            color: #f8fafc;
+            font-family: 'Cairo', 'Inter', 'Noto Sans SC', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', sans-serif;
+            overflow-x: hidden;
+        }
+        html[dir="ltr"] body {
+            font-family: 'Inter', 'Cairo', 'Noto Sans SC', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', sans-serif;
+        }
+        .glass-card {
+            background: rgba(13, 17, 26, 0.86);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .primary-gradient {
+            background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+        }
+        .hero-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.16), rgba(14, 165, 233, 0.07) 42%, transparent 72%);
+        }
+        .step-pill-active {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(234, 88, 12, 0.16));
+            border-color: rgba(245, 158, 11, 0.65);
+            color: #fbbf24;
+        }
+        .step-pill-done {
+            background: rgba(16, 185, 129, 0.14);
+            border-color: rgba(16, 185, 129, 0.45);
+            color: #34d399;
+        }
+        @keyframes pulseSlow {
+            0%, 100% { opacity: 0.45; transform: scale(1); }
+            50% { opacity: 0.9; transform: scale(1.05); }
+        }
+        .animate-pulse-slow {
+            animation: pulseSlow 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-500 selection:text-slate-950">
+
+    <!-- Toast Notification Banner -->
+    <div id="toast-box" class="fixed top-5 left-1/2 -translate-x-1/2 z-[80] hidden max-w-md w-[92%] px-4 py-3 rounded-2xl bg-slate-900/95 border border-amber-400/40 text-white shadow-2xl backdrop-blur-md flex items-center gap-3 text-xs sm:text-sm font-bold">
+        <i data-lucide="sparkles" class="w-4 h-4 text-amber-400 shrink-0"></i>
+        <span id="toast-message" class="flex-1"></span>
+    </div>
+
+    <!-- Order History & Tracking Lookup Modal ("My Orders") -->
+    <div id="orders-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass-card w-full max-w-2xl rounded-3xl p-5 sm:p-7 border border-cyan-500/35 flex flex-col max-h-[88vh] space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-white/10 shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center">
+                        <i data-lucide="package-search" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 id="orders-modal-title" class="text-base sm:text-lg font-black text-white">طلباتي وتتبع الشحنات</h3>
+                        <p id="orders-modal-sub" class="text-xs text-slate-400">ابحث برقم الطلب أو رقم الهيكل (VIN) واستعرض الإيصالات المحفوظة محلياً</p>
+                    </div>
+                </div>
+                <button type="button" onclick="toggleOrdersModal(false)" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2 shrink-0">
+                <div class="relative flex-1">
+                    <input type="text" id="order-search-input" oninput="renderOrdersHistory()" placeholder="ابحث برقم الطلب (MLG-...) أو رقم الهيكل (VIN)..." class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-400" />
+                </div>
+                <button type="button" onclick="clearOrdersHistory()" class="px-4 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-extrabold flex items-center justify-center gap-1.5 shrink-0">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    <span id="clear-orders-label">مسح السجل</span>
+                </button>
+            </div>
+
+            <div id="orders-history-list" class="flex-1 overflow-y-auto space-y-3 pr-0.5"></div>
+        </div>
+    </div>
+
+    <!-- Global World Languages Selector Modal (15 Languages) -->
+    <div id="lang-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass-card w-full max-w-xl rounded-3xl p-5 sm:p-6 border border-amber-500/35 flex flex-col max-h-[86vh] space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-white/10 shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center">
+                        <i data-lucide="globe" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 id="lang-modal-title" class="text-base sm:text-lg font-black text-white">اختر لغة التطبيق العالمية</h3>
+                        <p id="lang-modal-sub" class="text-xs text-slate-400">يتم ضبط لغتك الأم تلقائياً عند الدخول مع بقاء الإنجليزية خياراً ثانياً دائماً</p>
+                    </div>
+                </div>
+                <button type="button" onclick="toggleLangModal(false)" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 rounded-2xl bg-obsidian-950/90 border border-white/10 text-xs shrink-0">
+                <span class="text-slate-400"><strong id="detected-native-label" class="text-amber-300">اللغة الأم المكتشفة:</strong> <span id="detected-native-value" class="text-white font-bold"></span></span>
+                <button type="button" onclick="applyNativeLanguage()" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 font-extrabold text-[11px]">
+                    <span id="use-native-btn-label">العودة للغة الأم</span>
+                </button>
+            </div>
+
+            <div id="world-languages-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 overflow-y-auto pr-0.5"></div>
+        </div>
+    </div>
+
+    <!-- PIN-Protected Owner Settings Modal -->
+    <div id="owner-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass-card w-full max-w-lg rounded-3xl p-5 sm:p-7 border border-amber-500/35 space-y-4 max-h-[90vh] overflow-y-auto relative">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                        <i data-lucide="sliders" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base sm:text-lg font-black text-white">إعدادات المالك وحماية الحساب</h3>
+                        <p class="text-[11px] sm:text-xs text-slate-400">ضبط العمولة، حساب PayPal، قناة الدعم، حد النقد، Webhook، ورمز PIN</p>
+                    </div>
+                </div>
+                <button type="button" onclick="toggleOwnerModal(false)" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- PIN Lock Gate -->
+            <div id="owner-pin-lock-box" class="hidden p-4 rounded-2xl bg-obsidian-950 border border-amber-500/30 space-y-3">
+                <div class="flex items-center gap-2 text-xs font-black text-amber-300">
+                    <i data-lucide="shield-lock" class="w-4 h-4 text-amber-400"></i>
+                    <span>إعدادات المالك محمية برمز PIN</span>
+                </div>
+                <p class="text-xs text-slate-400">أدخل رمز PIN المكوّن من 4 أرقام لفتح لوحة إعدادات المالك.</p>
+                <div class="flex gap-2">
+                    <input type="password" id="owner-pin-unlock-input" maxlength="4" inputmode="numeric" placeholder="••••" class="flex-1 px-4 py-2.5 rounded-xl bg-obsidian-900 border border-white/15 text-sm text-white tracking-widest focus:outline-none focus:border-amber-400" />
+                    <button type="button" onclick="unlockOwnerPanel()" class="px-4 py-2.5 rounded-xl primary-gradient text-slate-950 font-black text-xs">فتح القفل</button>
+                </div>
+                <p id="owner-pin-error" class="hidden text-[11px] font-bold text-rose-400">رمز PIN غير صحيح. حاول مرة أخرى.</p>
+            </div>
+
+            <!-- Unlocked Owner Settings Body -->
+            <div id="owner-settings-body" class="space-y-4">
+                <!-- Commission Rate Slider -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between text-xs sm:text-sm font-bold">
+                        <label for="owner-commission-range" class="text-slate-200">نسبة عمولتك الصافية (Service Fee %)</label>
+                        <span id="owner-commission-val" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-extrabold">15%</span>
+                    </div>
+                    <input id="owner-commission-range" type="range" min="0" max="40" step="1" value="15" oninput="updateOwnerSettings(this.value)" class="w-full accent-amber-500 cursor-pointer" />
+                    <div class="flex justify-between text-[11px] text-slate-500">
+                        <span>0%</span>
+                        <span>15% (افتراضي)</span>
+                        <span>40%</span>
+                    </div>
+                </div>
+
+                <!-- PayPal Account / PayPal.me Configuration -->
+                <div class="space-y-1.5">
+                    <label for="owner-paypal-input" class="block text-xs sm:text-sm font-bold text-slate-200">حساب أو رابط PayPal الخاص بك (Business Email / PayPal.Me)</label>
+                    <input id="owner-paypal-input" type="text" oninput="handlePaypalAccountInput(this.value)" placeholder="مثال: payments@motolink.global أو paypal.me/MotoLinkGlobal" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400" />
+                    <p id="owner-paypal-status" class="text-[11px] text-slate-400">سيتم توليد رابط دفع مباشر بالمبلغ الإجمالي ومرجع الطلب تلقائياً عند اختيار PayPal.</p>
+                </div>
+
+                <!-- Cash-on-Delivery Maximum Limit -->
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between text-xs sm:text-sm font-bold">
+                        <label for="owner-cash-limit-input" class="text-slate-200">الحد الأقصى المسموح للدفع نقداً (Cash Limit USD)</label>
+                        <span class="text-[11px] text-emerald-400 font-extrabold">0 = بدون حد</span>
+                    </div>
+                    <input id="owner-cash-limit-input" type="number" min="0" max="50000" step="10" oninput="handleCashLimitInput(this.value)" placeholder="مثال: 500" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400" />
+                    <p class="text-[11px] text-slate-500">إذا تجاوز المبلغ الإجمالي هذا الحد، يتم قفل الدفع النقدي تلقائياً وحصر الدفع في PayPal.</p>
+                </div>
+
+                <!-- Official Support Email / WhatsApp Contact -->
+                <div class="space-y-1.5">
+                    <label for="owner-support-input" class="block text-xs sm:text-sm font-bold text-slate-200">بريد أو واتساب الدعم الرسمي للعملاء</label>
+                    <input id="owner-support-input" type="text" oninput="handleSupportContactInput(this.value)" placeholder="مثال: support@motolink.global أو +973..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400" />
+                </div>
+
+                <!-- Android APK Download URL -->
+                <div class="space-y-1.5">
+                    <label for="owner-apk-input" class="block text-xs sm:text-sm font-bold text-slate-200">رابط تحميل تطبيق الأندرويد الاختياري (APK URL)</label>
+                    <input id="owner-apk-input" type="url" oninput="handleApkUrlInput(this.value)" placeholder="https://www.appcreator24.com/app3919026-978488" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400" />
+                </div>
+
+                <!-- Webhook URL + Test Webhook Button -->
+                <div class="space-y-1.5">
+                    <label for="owner-webhook-input" class="block text-xs sm:text-sm font-bold text-slate-200">رابط Webhook لاستلام الطلبات آلياً (اختياري)</label>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input id="owner-webhook-input" type="url" oninput="handleWebhookUrlInput(this.value)" placeholder="https://hook.make.com/... أو https://your-n8n-webhook..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400" />
+                        <button type="button" onclick="testOwnerWebhook()" class="px-3.5 py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/35 text-cyan-200 font-extrabold text-xs shrink-0 flex items-center justify-center gap-1.5">
+                            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                            <span>اختبار Webhook</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Optional 4-Digit Owner PIN Lock -->
+                <div class="space-y-1.5">
+                    <label for="owner-pin-set-input" class="block text-xs sm:text-sm font-bold text-slate-200">رمز PIN من 4 أرقام لحماية الإعدادات (اختياري)</label>
+                    <input id="owner-pin-set-input" type="password" maxlength="4" inputmode="numeric" oninput="handleOwnerPinSetInput(this.value)" placeholder="اتركه فارغاً لإلغاء القفل" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/15 text-xs sm:text-sm text-white tracking-widest focus:outline-none focus:border-amber-400" />
+                </div>
+
+                <!-- Live PayPal Fee Breakdown Preview -->
+                <div class="p-4 rounded-2xl bg-obsidian-950/90 border border-white/10 space-y-2 text-xs">
+                    <div class="font-extrabold text-amber-300 flex items-center justify-between">
+                        <span>معاينة حاسبة PayPal (قطعة $100 + شحن $25)</span>
+                        <span class="text-slate-400">4.90% + $0.30</span>
+                    </div>
+                    <div class="flex justify-between text-slate-400">
+                        <span>التكلفة الأساسية (قطعة + شحن):</span>
+                        <span id="sim-base-cost" class="text-slate-200 font-bold">$125.00</span>
+                    </div>
+                    <div class="flex justify-between text-slate-400">
+                        <span>عمولتك الصافية (<span id="sim-comm-pct-label">15%</span>):</span>
+                        <span id="sim-comm-amount" class="text-emerald-400 font-bold">$18.75</span>
+                    </div>
+                    <div class="flex justify-between text-slate-400">
+                        <span>رسوم معالجة PayPal المضافة آلياً:</span>
+                        <span id="sim-paypal-fee" class="text-amber-300 font-bold">$7.65</span>
+                    </div>
+                    <div class="pt-2 border-t border-white/10 flex justify-between text-sm font-black text-white">
+                        <span>المبلغ الإجمالي في فاتورة العميل:</span>
+                        <span id="sim-gross-total" class="text-amber-400">$151.40</span>
+                    </div>
+                </div>
+
+                <button type="button" onclick="toggleOwnerModal(false)" class="w-full py-3.5 rounded-2xl primary-gradient text-slate-950 font-black text-sm shadow-lg shadow-orange-500/20 hover:brightness-110 transition-all">
+                    <span data-i18n="ownerSaveBtn">حفظ الإعدادات وتطبيقها فوراً</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comprehensive 5-Tab Legal & Terms Modal -->
+    <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass-card w-full max-w-3xl rounded-3xl p-5 sm:p-7 border border-amber-500/35 flex flex-col max-h-[90vh] relative">
+            <div class="flex items-center justify-between pb-4 border-b border-white/10 shrink-0 gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="scale" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 data-i18n="legalModalTitle" class="text-base sm:text-lg font-black text-white">الشروط والأحكام القانونية وسياسة الخصوصية</h3>
+                        <p data-i18n="legalModalSub" class="text-[11px] sm:text-xs text-slate-400">الإطار القانوني المنظّم لخدمة الوساطة العالمية والطلبات الآلية في MotoLink Global</p>
+                    </div>
+                </div>
+                <button type="button" onclick="toggleLegalModal(false)" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 transition-colors shrink-0">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="legal-tabs-bar" class="flex flex-wrap gap-1.5 py-3.5 border-b border-white/10 shrink-0">
+                <button type="button" id="legal-tab-btn-1" onclick="switchLegalTab(1)" class="px-3 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all bg-amber-500 text-slate-950">
+                    <span data-i18n="legalTab1Short">1. نطاق خدمة الوساطة</span>
+                </button>
+                <button type="button" id="legal-tab-btn-2" onclick="switchLegalTab(2)" class="px-3 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all bg-white/5 text-slate-300 hover:bg-white/10">
+                    <span data-i18n="legalTab2Short">2. مسؤولية VIN والمطابقة</span>
+                </button>
+                <button type="button" id="legal-tab-btn-3" onclick="switchLegalTab(3)" class="px-3 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all bg-white/5 text-slate-300 hover:bg-white/10">
+                    <span data-i18n="legalTab3Short">3. الدفع (PayPal ونقداً) والاسترجاع</span>
+                </button>
+                <button type="button" id="legal-tab-btn-4" onclick="switchLegalTab(4)" class="px-3 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all bg-white/5 text-slate-300 hover:bg-white/10">
+                    <span data-i18n="legalTab4Short">4. الجمارك وضرائب الاستيراد</span>
+                </button>
+                <button type="button" id="legal-tab-btn-5" onclick="switchLegalTab(5)" class="px-3 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all bg-white/5 text-slate-300 hover:bg-white/10">
+                    <span data-i18n="legalTab5Short">5. الخصوصية وحماية البيانات</span>
+                </button>
+            </div>
+
+            <div id="legal-tab-content" class="flex-1 overflow-y-auto py-4 space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed"></div>
+
+            <div class="pt-4 border-t border-white/10 space-y-3 shrink-0">
+                <div class="p-3 rounded-2xl bg-cyan-500/10 border border-cyan-500/25 text-[11px] text-cyan-200 leading-relaxed flex items-start gap-2">
+                    <i data-lucide="info" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
+                    <span data-i18n="legalAdvisorNotice">تنويه قانوني: صيغت هذه البنود وفق معايير التجارة الإلكترونية وخدمات الوساطة اللوجستية العالمية، ويُوصى بمراجعتها واعتمادها من قِبل مستشار قانوني مرخص في نطاق الاختصاص القضائي لمشغّل الخدمة.</span>
+                </div>
+                <div class="flex flex-col sm:flex-row items-center justify-end gap-2.5">
+                    <button type="button" onclick="acceptLegalFromModal()" class="w-full sm:w-auto px-5 py-3 rounded-2xl primary-gradient text-slate-950 font-black text-xs sm:text-sm hover:brightness-110 transition-all">
+                        <span data-i18n="legalModalAcceptBtn">أوافق على الشروط (I Accept Terms)</span>
+                    </button>
+                    <button type="button" onclick="toggleLegalModal(false)" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs sm:text-sm transition-all">
+                        <span data-i18n="legalModalCloseBtn">إغلاق</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 glass-card border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            <!-- Brand Identity -->
+            <a href="#top" onclick="resetAutomatedFlow()" class="flex items-center gap-2.5 group shrink-0">
+                <div class="w-10 h-10 rounded-2xl primary-gradient flex items-center justify-center text-slate-950 font-black shadow-lg shadow-orange-500/20 group-hover:scale-105 transition-transform">
+                    <i data-lucide="cpu" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-lg font-black tracking-tight text-white">MotoLink</span>
+                        <span class="px-1.5 py-0.5 text-[10px] font-extrabold rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/30">GLOBAL</span>
+                    </div>
+                    <p data-i18n="brandSub" class="text-[10px] text-slate-400 hidden sm:block">تعمل فوراً على جميع الهواتف</p>
+                </div>
+            </a>
+
+            <!-- Center Web-First Status Pill -->
+            <div class="hidden xl:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-slate-300">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span data-i18n="navGlobalPill">يعمل مباشرة على Android و iPhone بدون تثبيت إجباري</span>
+            </div>
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <!-- My Orders / Tracking -->
+                <button type="button" onclick="toggleOrdersModal(true)" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-xs font-extrabold text-cyan-300 transition-all active:scale-95">
+                    <i data-lucide="package-search" class="w-4 h-4"></i>
+                    <span data-i18n="navOrdersBtn" class="hidden lg:inline">طلباتي</span>
+                    <span id="orders-count-badge" class="px-1.5 py-0.2 rounded-full bg-cyan-500/25 text-[10px] text-cyan-200">0</span>
+                </button>
+
+                <!-- Legal Terms Quick Button -->
+                <button type="button" onclick="toggleLegalModal(true, 1)" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-extrabold text-slate-200 transition-all active:scale-95" title="Legal Terms">
+                    <i data-lucide="scale" class="w-4 h-4 text-amber-400"></i>
+                    <span data-i18n="navLegalBtn" class="hidden md:inline">الشروط القانونية</span>
+                </button>
+
+                <!-- Owner Settings Button (hidden from public visitors; visible with ?admin=1) -->
+                <button id="header-owner-btn" type="button" onclick="toggleOwnerModal(true)" style="display:none" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-xs font-extrabold text-amber-300 transition-all active:scale-95" title="Owner Settings">
+                    <i data-lucide="settings" class="w-4 h-4"></i>
+                    <span data-i18n="navOwnerBtn" class="hidden sm:inline">إعدادات المالك</span>
+                </button>
+
+                <!-- Second-Option Quick Switcher: Always keeps English paired with user's native language -->
+                <button type="button" onclick="toggleNativeAndEnglish()" id="second-lang-btn" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-extrabold text-white transition-all active:scale-95">
+                    <i data-lucide="languages" class="w-4 h-4 text-amber-400"></i>
+                    <span id="second-lang-label">English</span>
+                </button>
+
+                <!-- All 15 World Languages Picker Trigger -->
+                <button type="button" onclick="toggleLangModal(true)" id="all-langs-btn" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-xs font-extrabold text-amber-300 transition-all active:scale-95" title="World Languages">
+                    <i data-lucide="globe" class="w-4 h-4"></i>
+                    <span id="active-lang-code" class="uppercase text-[11px]">AR</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Hero & 4-Step Automated Concierge Engine -->
+    <main id="top" class="relative flex-1 hero-glow">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-16">
+
+            <!-- Hero Header -->
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-8">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs font-bold">
+                    <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                    <span data-i18n="heroPill">دخول فوري من جميع الهواتف (Android • iPhone • Desktop) بدون تثبيت إجباري</span>
+                </div>
+
+                <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight text-white">
+                    <span data-i18n="heroTitle1">اطلب أي قطعة غيار في العالم</span>
+                    <span data-i18n="heroTitle2" class="block bg-gradient-to-r from-amber-300 via-amber-400 to-orange-500 bg-clip-text text-transparent mt-1">
+                        بتسعير وشحن آلي بالكامل.
+                    </span>
+                </h1>
+
+                <p data-i18n="heroDesc" class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+                    أدخل رقم هيكل مركبتك (VIN) والقطعة المطلوبة ووجهة التوصيل في أي دولة؛ سيقوم نظامنا الآلي بمطابقة القطعة وحساب الشحن الدولي وتجهيز الدفع الفوري عبر PayPal أو نقداً خلال ثوانٍ.
+                </p>
+
+                <!-- Zero-Friction Web-First & Home Screen Guide Pill -->
+                <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-2xl bg-obsidian-900/90 border border-white/10 text-[11px] sm:text-xs text-slate-300">
+                    <i data-lucide="plus-square" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                    <span data-i18n="homeScreenHint">نصيحة للهواتف: افتح القائمة في Safari (iPhone) أو Chrome (Android) واختر «إضافة إلى الشاشة الرئيسية» لتثبيت أيقونة MotoLink فوراً.</span>
+                </div>
+            </div>
+
+            <!-- 4-Step Progress Bar -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-6">
+                <div id="step-pill-1" class="step-pill-active border rounded-2xl px-3 py-2.5 flex items-center gap-2 text-xs font-extrabold transition-all">
+                    <span class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center font-black shrink-0">1</span>
+                    <span data-i18n="step1Label" class="truncate">بيانات الطلب والـ VIN</span>
+                </div>
+                <div id="step-pill-2" class="bg-obsidian-900/70 border border-white/10 text-slate-400 rounded-2xl px-3 py-2.5 flex items-center gap-2 text-xs font-bold transition-all">
+                    <span class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center font-black shrink-0">2</span>
+                    <span data-i18n="step2Label" class="truncate">المطابقة الآلية</span>
+                </div>
+                <div id="step-pill-3" class="bg-obsidian-900/70 border border-white/10 text-slate-400 rounded-2xl px-3 py-2.5 flex items-center gap-2 text-xs font-bold transition-all">
+                    <span class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center font-black shrink-0">3</span>
+                    <span data-i18n="step3Label" class="truncate">التسعير والدفع</span>
+                </div>
+                <div id="step-pill-4" class="bg-obsidian-900/70 border border-white/10 text-slate-400 rounded-2xl px-3 py-2.5 flex items-center gap-2 text-xs font-bold transition-all">
+                    <span class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center font-black shrink-0">4</span>
+                    <span data-i18n="step4Label" class="truncate">التأكيد والتتبع</span>
+                </div>
+            </div>
+
+            <!-- Main Interactive Automation Card -->
+            <div class="glass-card rounded-3xl p-5 sm:p-8 shadow-2xl relative overflow-hidden">
+                <div class="absolute -top-24 -end-24 w-64 h-64 rounded-full bg-amber-500/10 blur-3xl animate-pulse-slow pointer-events-none"></div>
+
+                <!-- STEP 1: Vehicle & Part Request -->
+                <div id="view-step-1" class="space-y-5 relative">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+                        <div>
+                            <h2 data-i18n="s1Title" class="text-lg sm:text-xl font-black text-white">ابدأ طلباً آلياً جديداً</h2>
+                            <p data-i18n="s1Sub" class="text-xs sm:text-sm text-slate-400">يعمل النظام تلقائياً مباشرة في متصفح هاتفك</p>
+                        </div>
+                        <button type="button" onclick="fillDemoRequest()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-amber-300 transition-all">
+                            <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="btnDemoFill">تجربة تلقائية سريعة</span>
+                        </button>
+                    </div>
+
+                    <form id="automated-form" onsubmit="startAutomatedPipeline(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- VIN Input with live 0/17 counter & gentle non-blocking warning -->
+                            <div class="space-y-1.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <label for="vin-input" data-i18n="lblVin" class="block text-xs sm:text-sm font-bold text-slate-200">رقم هيكل المركبة (VIN)</label>
+                                    <span id="vin-counter" class="text-[11px] font-black px-2 py-0.5 rounded-md bg-white/5 text-slate-400 border border-white/10">0 / 17</span>
+                                </div>
+                                <input id="vin-input" type="text" maxlength="20" required oninput="handleVinInput(this.value)" placeholder="مثال: WDBUF56X58B123456" class="w-full px-4 py-3 rounded-2xl bg-obsidian-950/90 border border-white/15 text-sm text-white uppercase tracking-wider focus:outline-none focus:border-amber-400 transition-colors" />
+                                <p id="vin-guidance" data-i18n="vinGuidanceDefault" class="text-[11px] text-slate-400">رقم الهيكل القياسي يتكوّن من 17 خانة ولا يحتوي غالباً على الأحرف I أو O أو Q.</p>
+                            </div>
+
+                            <!-- Part Needed -->
+                            <div class="space-y-1.5">
+                                <label for="part-input" data-i18n="lblPart" class="block text-xs sm:text-sm font-bold text-slate-200">القطعة المطلوبة أو رقم القطعة (OEM)</label>
+                                <input id="part-input" type="text" required placeholder="مثال: طرمبة ماء أو Water Pump أو رقم القطعة" class="w-full px-4 py-3 rounded-2xl bg-obsidian-950/90 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400 transition-colors" />
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <!-- Destination Country & City -->
+                            <div class="space-y-1.5">
+                                <label for="dest-input" data-i18n="lblDest" class="block text-xs sm:text-sm font-bold text-slate-200">الدولة والمدينة للتوصيل</label>
+                                <input id="dest-input" type="text" required placeholder="مثال: البحرين - المنامة / ألمانيا - برلين" class="w-full px-4 py-3 rounded-2xl bg-obsidian-950/90 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400 transition-colors" />
+                            </div>
+
+                            <!-- Preferred Part Grade -->
+                            <div class="space-y-1.5">
+                                <label for="grade-pref-select" data-i18n="lblGradePref" class="block text-xs sm:text-sm font-bold text-slate-200">فئة القطعة</label>
+                                <select id="grade-pref-select" class="w-full px-4 py-3 rounded-2xl bg-obsidian-950/90 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400 transition-colors">
+                                    <option value="oem" data-i18n="optGradeOem">أصلي (Genuine OEM)</option>
+                                    <option value="aftermarket" data-i18n="optGradeAftermarket">بديل معتمد (Certified Tier-1)</option>
+                                </select>
+                            </div>
+
+                            <!-- Customer Contact -->
+                            <div class="space-y-1.5">
+                                <label for="contact-input" data-i18n="lblContact" class="block text-xs sm:text-sm font-bold text-slate-200">البريد الإلكتروني أو واتساب للتتبع</label>
+                                <input id="contact-input" type="text" required placeholder="name@example.com أو +973..." class="w-full px-4 py-3 rounded-2xl bg-obsidian-950/90 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400 transition-colors" />
+                            </div>
+                        </div>
+
+                        <!-- VIN Verification & Customs Notice Banner -->
+                        <div class="p-3.5 rounded-2xl bg-cyan-500/10 border border-cyan-500/25 text-xs text-cyan-200 flex items-start gap-2.5">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
+                            <span data-i18n="vinCustomsNotice">تنويه: يتم التحقق من مطابقة القطعة عبر رقم الهيكل (VIN)، وتخضع أي رسوم جمركية أو ضرائب استيراد في بلد الوصول—إن وُجدت—لأنظمة دولة المستلم.</span>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 px-6 rounded-2xl primary-gradient text-slate-950 font-black text-sm sm:text-base shadow-xl shadow-orange-500/20 hover:brightness-110 transition-all active:scale-[0.99] flex items-center justify-center gap-2">
+                            <i data-lucide="bot" class="w-5 h-5"></i>
+                            <span data-i18n="btnStartAuto">تشغيل البحث والتسعير الآلي الآن</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- STEP 2: Automated Pipeline Execution -->
+                <div id="view-step-2" class="hidden py-6 space-y-6 text-center relative">
+                    <div class="w-16 h-16 mx-auto rounded-3xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                        <i data-lucide="loader-2" class="w-8 h-8 animate-spin"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <h2 data-i18n="s2Title" class="text-xl font-black text-white">جارٍ تنفيذ المسار الآلي...</h2>
+                        <p data-i18n="s2Sub" class="text-xs sm:text-sm text-slate-400">يرجى الانتظار ثوانٍ بينما يقوم النظام بإتمام الخطوات تلقائياً</p>
+                    </div>
+
+                    <div class="max-w-md mx-auto space-y-3 text-start">
+                        <div id="proc-task-1" class="p-3.5 rounded-2xl bg-obsidian-950/80 border border-white/10 flex items-center justify-between">
+                            <span data-i18n="proc1" class="text-xs sm:text-sm font-bold text-slate-200">1. فك تشفير بيانات المركبة من رقم الهيكل (VIN)</span>
+                            <span id="proc-badge-1" class="text-xs font-extrabold text-amber-400">...</span>
+                        </div>
+                        <div id="proc-task-2" class="p-3.5 rounded-2xl bg-obsidian-950/80 border border-white/10 flex items-center justify-between opacity-50">
+                            <span data-i18n="proc2" class="text-xs sm:text-sm font-bold text-slate-200">2. مطابقة القطعة لدى الموردين العالميين</span>
+                            <span id="proc-badge-2" class="text-xs font-extrabold text-slate-500">...</span>
+                        </div>
+                        <div id="proc-task-3" class="p-3.5 rounded-2xl bg-obsidian-950/80 border border-white/10 flex items-center justify-between opacity-50">
+                            <span data-i18n="proc3" class="text-xs sm:text-sm font-bold text-slate-200">3. احتساب الشحن الدولي وعمولة الخدمة</span>
+                            <span id="proc-badge-3" class="text-xs font-extrabold text-slate-500">...</span>
+                        </div>
+                        <div id="proc-task-4" class="p-3.5 rounded-2xl bg-obsidian-950/80 border border-white/10 flex items-center justify-between opacity-50">
+                            <span data-i18n="proc4" class="text-xs sm:text-sm font-bold text-slate-200">4. تجهيز الفاتورة وبوابة الدفع الفورية</span>
+                            <span id="proc-badge-4" class="text-xs font-extrabold text-slate-500">...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 3: Instant Quote & Restricted Payment Selection (PayPal or Cash ONLY) -->
+                <div id="view-step-3" class="hidden space-y-6 relative">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-400 mb-1">
+                                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                                <span data-i18n="s3Badge">تمت المطابقة وحساب التكلفة آلياً</span>
+                            </span>
+                            <h2 data-i18n="s3Title" class="text-lg sm:text-xl font-black text-white">عرض السعر الفوري وإتمام الدفع</h2>
+                        </div>
+                        <button type="button" onclick="goToStep(1)" class="text-xs font-bold text-slate-400 hover:text-white underline">
+                            <span data-i18n="btnEditRequest">تعديل بيانات الطلب</span>
+                        </button>
+                    </div>
+
+                    <!-- Decoded Vehicle & Destination Summary -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-obsidian-950/90 border border-white/10 text-xs sm:text-sm">
+                        <div>
+                            <span data-i18n="sumVehicleLbl" class="text-slate-400 block text-xs">المركبة المكتشفة (VIN):</span>
+                            <strong id="sum-vehicle-val" class="text-white font-extrabold">—</strong>
+                        </div>
+                        <div>
+                            <span data-i18n="sumPartLbl" class="text-slate-400 block text-xs">القطعة المطابقة:</span>
+                            <strong id="sum-part-val" class="text-amber-300 font-extrabold">—</strong>
+                        </div>
+                        <div>
+                            <span data-i18n="sumDestLbl" class="text-slate-400 block text-xs">التوصيل الدولي إلى:</span>
+                            <strong id="sum-dest-val" class="text-cyan-300 font-extrabold">—</strong>
+                        </div>
+                    </div>
+
+                    <!-- Part Grade Option Selector -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button type="button" id="opt-oem" onclick="selectPartGrade('oem')" class="p-4 rounded-2xl border-2 border-amber-400 bg-amber-500/10 text-start transition-all">
+                            <div class="flex items-center justify-between">
+                                <span data-i18n="gradeOemTitle" class="font-black text-sm text-white">أصلي وكالة (Genuine OEM)</span>
+                                <span id="price-oem-tag" class="text-sm font-black text-amber-300">$110.00</span>
+                            </div>
+                            <p data-i18n="gradeOemDesc" class="text-xs text-slate-400 mt-1">مطابق لمواصفات المصنع الأصلي مع شحن دولي سريع</p>
+                        </button>
+
+                        <button type="button" id="opt-aftermarket" onclick="selectPartGrade('aftermarket')" class="p-4 rounded-2xl border border-white/10 bg-obsidian-950/70 hover:border-white/25 text-start transition-all">
+                            <div class="flex items-center justify-between">
+                                <span data-i18n="gradeAfterTitle" class="font-black text-sm text-white">بديل معتمد عالي الجودة</span>
+                                <span id="price-after-tag" class="text-sm font-black text-slate-200">$78.00</span>
+                            </div>
+                            <p data-i18n="gradeAfterDesc" class="text-xs text-slate-400 mt-1">خيار اقتصادي موثوق من موردين عالميين معتمدين</p>
+                        </button>
+                    </div>
+
+                    <!-- Payment Method Selector: Strictly PayPal or Cash ONLY -->
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span data-i18n="payMethodTitle" class="text-xs sm:text-sm font-extrabold text-slate-200">اختر طريقة الدفع المعتمدة (PayPal أو نقداً فقط)</span>
+                            <span data-i18n="payMethodBadge" class="text-[11px] font-bold text-amber-300 bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 rounded-full">PayPal • Cash</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <button type="button" id="pay-tab-paypal" onclick="selectPaymentMethod('paypal')" class="p-3.5 rounded-2xl border-2 border-amber-400 bg-amber-500/10 text-start transition-all flex items-center justify-between gap-2">
+                                <div>
+                                    <div data-i18n="payCardTitle" class="font-black text-sm text-white">بطاقات الدفع العالمية</div>
+                                    <div data-i18n="payPaypalSub" class="text-[11px] text-slate-400">Visa • Mastercard • Apple Pay (رابط دفع آمن بعد التسعير)</div>
+                                </div>
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white shadow-sm shrink-0">
+                                    <span class="font-black text-xs text-[#1A1F71] tracking-tight">VISA</span>
+                                    <svg class="w-5 h-3.5 shrink-0" viewBox="0 0 32 20" aria-hidden="true"><circle cx="11" cy="10" r="8" fill="#EB001B"/><circle cx="21" cy="10" r="8" fill="#F79E1B" fill-opacity="0.9"/></svg>
+                                </span>
+                            </button>
+
+                            <button type="button" id="pay-tab-cash" onclick="selectPaymentMethod('cash')" class="p-3.5 rounded-2xl border border-white/10 bg-obsidian-950/70 hover:border-white/25 text-start transition-all flex items-center justify-between disabled:opacity-45 disabled:cursor-not-allowed">
+                                <div>
+                                    <div id="pay-cash-title-el" data-i18n="payCashTitle" class="font-black text-sm text-white">نقداً عند الاستلام (Cash)</div>
+                                    <div id="pay-cash-sub-el" data-i18n="payCashSub" class="text-[11px] text-slate-400">سداد نقدي عند الاستلام وفق الشروط</div>
+                                </div>
+                                <i data-lucide="banknote" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Automated Price Breakdown Box -->
+                    <div class="p-4 sm:p-5 rounded-2xl bg-obsidian-950 border border-white/10 space-y-2.5 text-xs sm:text-sm">
+                        <div class="flex justify-between text-slate-400">
+                            <span data-i18n="invPartLabel">سعر القطعة الأساسي:</span>
+                            <span id="inv-part-val" class="text-slate-200 font-bold">$110.00</span>
+                        </div>
+                        <div class="flex justify-between text-slate-400">
+                            <span data-i18n="invShipLabel">الشحن الدولي السريع:</span>
+                            <span id="inv-ship-val" class="text-slate-200 font-bold">$24.00</span>
+                        </div>
+                        <div class="flex justify-between text-slate-400">
+                            <span data-i18n="invFeeLabel">عمولة الخدمة الآلية:</span>
+                            <span id="inv-fee-val" class="text-slate-200 font-bold">$16.50</span>
+                        </div>
+                        <div id="inv-paypal-row" class="flex justify-between text-slate-400">
+                            <span data-i18n="invPaypalFeeLabel">تغطية رسوم معالجة PayPal (4.90% + $0.30):</span>
+                            <span id="inv-paypal-fee-val" class="text-amber-300 font-bold">$8.07</span>
+                        </div>
+                        <div class="pt-3 border-t border-white/10 flex items-center justify-between text-base sm:text-lg font-black">
+                            <span data-i18n="invTotalLabel" class="text-white">المجموع النهائي شامل التوصيل:</span>
+                            <span id="inv-total-val" class="text-amber-400 text-xl">$158.57 USD</span>
+                        </div>
+                    </div>
+
+                    <!-- Customs & VIN Fitment Disclaimer -->
+                    <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 text-[11px] text-slate-300 leading-relaxed flex items-start gap-2.5">
+                        <i data-lucide="info" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                        <span data-i18n="quoteDisclaimersNote">إخلاء مسؤولية المطابقة والجمارك: تعتمد المطابقة الفنية على صحة رقم الهيكل (VIN) المُدخل، ولا تشمل الأسعار الرسوم الجمركية أو ضرائب الاستيراد المحلية في بلد الوصول.</span>
+                    </div>
+
+                    <!-- Mandatory Legal Terms & Conditions Consent Box -->
+                    <div id="legal-consent-box" class="p-4 rounded-2xl bg-obsidian-950 border border-amber-500/30 space-y-2.5 transition-all">
+                        <label class="flex items-start gap-3 cursor-pointer select-none">
+                            <input type="checkbox" id="legal-consent-checkbox" onchange="handleLegalConsentChange()" class="w-4 h-4 mt-1 accent-amber-500 rounded shrink-0 cursor-pointer" />
+                            <span class="text-xs sm:text-[13px] text-slate-200 leading-relaxed font-bold">
+                                <span data-i18n="legalConsentText">أقرّ وأوافق على</span>
+                                <button type="button" onclick="event.preventDefault(); toggleLegalModal(true, 1);" data-i18n="legalLinkTerms" class="text-amber-400 hover:underline font-black mx-0.5">نطاق الخدمة</button>
+                                <span data-i18n="legalComma1">، و</span>
+                                <button type="button" onclick="event.preventDefault(); toggleLegalModal(true, 2);" data-i18n="legalLinkVin" class="text-cyan-300 hover:underline font-black mx-0.5">مسؤولية VIN</button>
+                                <span data-i18n="legalComma2">، و</span>
+                                <button type="button" onclick="event.preventDefault(); toggleLegalModal(true, 3);" data-i18n="legalLinkRefund" class="text-amber-400 hover:underline font-black mx-0.5">سياسة الدفع والجمارك والخصوصية (5 بنود)</button>
+                                <span class="text-rose-400 font-black">*</span>
+                            </span>
+                        </label>
+                        <p id="legal-consent-error" data-i18n="legalConsentRequiredMsg" class="hidden text-[11px] font-extrabold text-rose-400 flex items-center gap-1.5">
+                            <i data-lucide="alert-circle" class="w-3.5 h-3.5 shrink-0"></i>
+                            <span>يجب الموافقة على الشروط القانونية وسياسة الخصوصية أولاً قبل تأكيد الطلب أو الدفع.</span>
+                        </p>
+                    </div>
+
+                    <!-- Global Card Checkout Box (Tap / Visa / Mastercard / Apple Pay) -->
+                    <div id="checkout-paypal-box" class="space-y-2.5 pt-1">
+                        <!-- Global Cards Visual Banner -->
+                        <div class="p-3 rounded-2xl bg-gradient-to-r from-amber-500/15 via-cyan-500/10 to-obsidian-950 border border-amber-400/30 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5">
+                                <div class="px-3 py-1.5 rounded-xl bg-white shadow-sm flex items-center gap-2 shrink-0">
+                                    <span class="font-black text-xs text-[#1A1F71]">VISA</span>
+                                    <svg class="w-5 h-3.5 shrink-0" viewBox="0 0 32 20" aria-hidden="true"><circle cx="11" cy="10" r="8" fill="#EB001B"/><circle cx="21" cy="10" r="8" fill="#F79E1B" fill-opacity="0.9"/></svg>
+                                    <span class="font-black text-[11px] text-slate-900">Apple Pay</span>
+                                </div>
+                                <span class="text-[11px] sm:text-xs font-bold text-slate-200">Global Cards • Tap / BenefitPay Ready</span>
+                            </div>
+                            <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/35 text-[10px] font-black text-emerald-300 shrink-0">SSL Secure</span>
+                        </div>
+                        <div id="paypal-recipient-banner" class="hidden">
+                            <span id="paypal-recipient-label"></span>
+                            <strong id="paypal-recipient-value"></strong>
+                            <a id="paypal-direct-link" href="#"></a>
+                        </div>
+
+                        <button type="button" onclick="processCheckout('paypal')" id="paypal-pay-btn" disabled class="w-full py-4 px-6 rounded-2xl primary-gradient hover:brightness-110 disabled:opacity-45 disabled:cursor-not-allowed text-slate-950 font-black text-base sm:text-lg shadow-xl shadow-amber-500/15 transition-all active:scale-[0.99] flex items-center justify-center gap-2.5">
+                            <i data-lucide="credit-card" class="w-5 h-5"></i>
+                            <span data-i18n="btnPayPaypal" class="text-sm sm:text-base font-black">• إرسال الطلب (الدفع ببطاقة عالمية بعد تأكيد السعر)</span>
+                        </button>
+                        <p data-i18n="paypalTrustNote" class="text-center text-[11px] text-slate-400 flex items-center justify-center gap-1.5">
+                            <i data-lucide="lock" class="w-3.5 h-3.5 text-emerald-400"></i>
+                            <span>يتم التحقق من توفر القطعة وسعرها الحقيقي أولاً ثم إرسال رابط الدفع الآمن بالبطاقة</span>
+                        </p>
+                    </div>
+
+                    <!-- Cash Checkout Box -->
+                    <div id="checkout-cash-box" class="hidden space-y-2.5 pt-1">
+                        <div id="cash-policy-banner" class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-200 font-bold flex items-start gap-2">
+                            <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                            <span id="cash-policy-text" data-i18n="cashCrossBorderNote">ملاحظة الدفع النقدي: يُفضّل الدفع عبر PayPal للطلبات العابرة للحدود، ويُتاح الدفع النقدي (Cash) وفق الحد المعتمد وإمكانية التسليم المباشر.</span>
+                        </div>
+                        <button type="button" onclick="processCheckout('cash')" id="cash-pay-btn" disabled class="w-full py-4 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-45 disabled:cursor-not-allowed text-slate-950 font-black text-base sm:text-lg shadow-xl shadow-emerald-500/15 transition-all active:scale-[0.99] flex items-center justify-center gap-2.5">
+                            <i data-lucide="banknote" class="w-5 h-5"></i>
+                            <span data-i18n="btnConfirmCash">تأكيد الطلب والدفع نقداً (Cash)</span>
+                        </button>
+                        <p data-i18n="cashTrustNote" class="text-center text-[11px] text-slate-400 flex items-center justify-center gap-1.5">
+                            <i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-400"></i>
+                            <span>خيار الدفع النقدي (Cash) متاح بجانب PayPal دون أي خيارات دفع أخرى</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- STEP 4: Order Confirmation, Direct PayPal Redirect & Tracking -->
+                <div id="view-step-4" class="hidden py-4 space-y-6 text-center relative">
+                    <div class="w-16 h-16 mx-auto rounded-3xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                        <i data-lucide="package-check" class="w-8 h-8"></i>
+                    </div>
+
+                    <div class="space-y-1">
+                        <h2 data-i18n="s4Title" class="text-xl sm:text-2xl font-black text-white">تم تأكيد الطلب وتنفيذه آلياً!</h2>
+                        <p data-i18n="s4Sub" class="text-xs sm:text-sm text-slate-400">تم حفظ الطلب وتوليد رقم التتبع الدولي وتوثيق الموافقة القانونية</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg mx-auto text-start">
+                        <div class="p-3.5 rounded-2xl bg-obsidian-950 border border-white/10">
+                            <span data-i18n="confOrderLbl" class="text-[11px] text-slate-400 block">رقم الطلب (Order ID)</span>
+                            <strong id="conf-order-id" class="text-sm font-black text-amber-300 font-mono">MLG-2026-8492</strong>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-obsidian-950 border border-white/10">
+                            <span data-i18n="confTrackLbl" class="text-[11px] text-slate-400 block">رقم التتبع الدولي (Tracking)</span>
+                            <strong id="conf-tracking-id" class="text-sm font-black text-emerald-400 font-mono">EXP-774920815GL</strong>
+                        </div>
+                    </div>
+
+                    <!-- Direct PayPal Payment Button in Confirmation Step -->
+                    <div id="conf-paypal-action-wrap" class="hidden max-w-lg mx-auto">
+                        <a id="conf-paypal-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-5 rounded-2xl bg-[#FFC439] hover:bg-[#f5b82e] text-[#003087] font-black text-sm shadow-lg flex items-center justify-center gap-2 transition-all">
+                            <span class="italic font-black text-base"><span class="text-[#003087]">Pay</span><span class="text-[#0079C1]">Pal</span></span>
+                            <span id="conf-paypal-btn-text">فتح بوابة الدفع في PayPal بالمبلغ المحدد</span>
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <pre id="receipt-box" class="max-w-lg mx-auto p-4 rounded-2xl bg-obsidian-950 border border-white/10 text-start text-xs text-slate-300 whitespace-pre-wrap leading-relaxed font-mono"></pre>
+
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <button type="button" onclick="copyReceipt()" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 text-white text-xs sm:text-sm font-extrabold transition-all">
+                            <i data-lucide="copy" class="w-4 h-4 text-amber-400"></i>
+                            <span data-i18n="btnCopyReceipt">نسخ الإيصال ورقم التتبع</span>
+                        </button>
+                        <button type="button" onclick="toggleOrdersModal(true)" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/35 text-cyan-200 text-xs sm:text-sm font-extrabold transition-all">
+                            <i data-lucide="package-search" class="w-4 h-4"></i>
+                            <span data-i18n="btnViewOrders">عرض سجل الطلبات</span>
+                        </button>
+                        <button type="button" onclick="resetAutomatedFlow()" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl primary-gradient text-slate-950 text-xs sm:text-sm font-black transition-all">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                            <span data-i18n="btnNewOrder">طلب آلي جديد</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Web-First Cross-Device Guide + Optional Android APK Card -->
+    <section id="app-download" class="border-t border-white/10 bg-obsidian-900/60 py-10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="space-y-2 text-center md:text-start">
+                <span data-i18n="appBadge" class="text-xs font-extrabold text-amber-400">متوافق مع جميع الهواتف • خيار APK إضافي للأندرويد</span>
+                <h2 data-i18n="appTitle" class="text-lg sm:text-xl font-black text-white">استخدم المنصة مباشرة على iPhone و Android، أو حمّل نسخة APK الاختيارية</h2>
+                <p id="app-runtime-context" class="text-xs sm:text-sm text-slate-400 max-w-xl">
+                    يعمل هذا الرابط فوراً على جميع المتصفحات (Safari على iPhone و Chrome على Android) دون تحذيرات تثبيت، مع توفر ملف APK كخيار إضافي لمستخدمي Android فقط.
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+                <div class="flex flex-col gap-2">
+                    <a id="apk-download-link" href="https://www.appcreator24.com/app3919026-978488" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-amber-500/35 text-amber-300 font-black text-xs sm:text-sm transition-all">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span data-i18n="btnDownloadApk">تحميل نسخة Android APK (خيار إضافي لأندرويد فقط)</span>
+                    </a>
+                    <button type="button" onclick="copyAppLink()" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-300 transition-all">
+                        <i data-lucide="link" class="w-3.5 h-3.5 text-amber-400"></i>
+                        <span data-i18n="btnCopyAppLink">نسخ رابط المنصة المباشر</span>
+                    </button>
+
+                    <div class="p-3.5 rounded-2xl bg-obsidian-950/90 border border-white/10 text-[11px] text-slate-400 space-y-1 max-w-xs">
+                        <div data-i18n="apkInstallTitle" class="font-extrabold text-slate-200">ملاحظة لمستخدمي iPhone و Android:</div>
+                        <p data-i18n="apkInstallSteps">• iPhone (iOS): استخدم المتصفح مباشرة واضغط مشاركة ← «إضافة إلى الشاشة الرئيسية». • Android: يمكنك الطلب مباشرة من المتصفح أو تحميل ملف APK الاختياري والسماح بالتثبيت من المتصفح.</p>
+                    </div>
+                </div>
+
+                <!-- QR Code Box -->
+                <div class="p-4 rounded-2xl bg-white text-slate-950 text-center space-y-2 shrink-0 shadow-xl">
+                    <div id="app-qrcode" class="w-[92px] h-[92px] mx-auto flex items-center justify-center"></div>
+                    <p data-i18n="appQrHint" class="text-[10px] font-extrabold text-slate-700 max-w-[140px] leading-snug">امسح الرمز لفتح المنصة أو تحميل APK لأندرويد</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dedicated Legal & Compliance Overview Section -->
+    <section id="legal-section" class="border-t border-white/10 bg-obsidian-900/90 py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <span data-i18n="legalSecBadge" class="text-xs font-extrabold text-amber-400">الشفافية والحوكمة القانونية</span>
+                    <h2 data-i18n="legalSecTitle" class="text-lg sm:text-xl font-black text-white mt-0.5">الإطار القانوني وشروط الاستخدام لخدمة MotoLink Global</h2>
+                </div>
+                <button type="button" onclick="toggleLegalModal(true, 1)" class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-xs font-extrabold text-amber-300 transition-all">
+                    <i data-lucide="file-text" class="w-4 h-4"></i>
+                    <span data-i18n="legalSecOpenAll">قراءة النص القانوني الكامل</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                <button type="button" onclick="toggleLegalModal(true, 1)" class="p-4 rounded-2xl bg-obsidian-950/90 hover:bg-obsidian-800 border border-white/10 hover:border-amber-500/40 text-start space-y-1.5 transition-all">
+                    <div class="text-xs font-black text-amber-400">01</div>
+                    <div data-i18n="legalCard1Title" class="text-xs sm:text-sm font-black text-white">نطاق خدمة الوساطة</div>
+                    <p data-i18n="legalCard1Desc" class="text-[11px] text-slate-400 leading-relaxed">توضيح صفة MotoLink كوسيط توريد وشحن آلي وليس مصنّعاً أو متجر تجزئة.</p>
+                </button>
+
+                <button type="button" onclick="toggleLegalModal(true, 2)" class="p-4 rounded-2xl bg-obsidian-950/90 hover:bg-obsidian-800 border border-white/10 hover:border-amber-500/40 text-start space-y-1.5 transition-all">
+                    <div class="text-xs font-black text-cyan-400">02</div>
+                    <div data-i18n="legalCard2Title" class="text-xs sm:text-sm font-black text-white">مسؤولية VIN والمطابقة</div>
+                    <p data-i18n="legalCard2Desc" class="text-[11px] text-slate-400 leading-relaxed">مسؤولية العميل عن صحة 17 خانة وإخلاء المسؤولية عن التركيب لدى الغير.</p>
+                </button>
+
+                <button type="button" onclick="toggleLegalModal(true, 3)" class="p-4 rounded-2xl bg-obsidian-950/90 hover:bg-obsidian-800 border border-white/10 hover:border-amber-500/40 text-start space-y-1.5 transition-all">
+                    <div class="text-xs font-black text-emerald-400">03</div>
+                    <div data-i18n="legalCard3Title" class="text-xs sm:text-sm font-black text-white">الدفع والاسترجاع</div>
+                    <p data-i18n="legalCard3Desc" class="text-[11px] text-slate-400 leading-relaxed">أحكام PayPal والنقد فقط، شروط استرجاع القطع المعيبة، وتسوية النزاعات.</p>
+                </button>
+
+                <button type="button" onclick="toggleLegalModal(true, 4)" class="p-4 rounded-2xl bg-obsidian-950/90 hover:bg-obsidian-800 border border-white/10 hover:border-amber-500/40 text-start space-y-1.5 transition-all">
+                    <div class="text-xs font-black text-purple-400">04</div>
+                    <div data-i18n="legalCard4Title" class="text-xs sm:text-sm font-black text-white">الجمارك وضرائب الاستيراد</div>
+                    <p data-i18n="legalCard4Desc" class="text-[11px] text-slate-400 leading-relaxed">تحمّل المستلم لرسوم الاستيراد والضرائب المحلية وتأخيرات التخليص والقوة القاهرة.</p>
+                </button>
+
+                <button type="button" onclick="toggleLegalModal(true, 5)" class="p-4 rounded-2xl bg-obsidian-950/90 hover:bg-obsidian-800 border border-white/10 hover:border-amber-500/40 text-start space-y-1.5 transition-all">
+                    <div class="text-xs font-black text-amber-400">05</div>
+                    <div data-i18n="legalCard5Title" class="text-xs sm:text-sm font-black text-white">الخصوصية وحماية البيانات</div>
+                    <p data-i18n="legalCard5Desc" class="text-[11px] text-slate-400 leading-relaxed">حماية بيانات VIN والعنوان واستخدامها حصراً لتنفيذ الطلب والدفع دون بيعها.</p>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-obsidian-950 py-6 text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
+            <span data-i18n="footerCopy">© 2026 MotoLink Global. جميع الحقوق محفوظة.</span>
+            <div class="flex flex-wrap items-center justify-center gap-3 text-[11px] font-bold text-slate-400">
+                <button type="button" onclick="toggleLegalModal(true, 1)" data-i18n="footerTermsLink" class="hover:text-amber-400 transition-colors">نطاق الخدمة</button>
+                <span>•</span>
+                <button type="button" onclick="toggleLegalModal(true, 3)" data-i18n="footerRefundLink" class="hover:text-amber-400 transition-colors">الدفع والاسترجاع</button>
+                <span>•</span>
+                <button type="button" onclick="toggleLegalModal(true, 4)" data-i18n="footerCustomsLink" class="hover:text-amber-400 transition-colors">الجمارك والشحن</button>
+                <span>•</span>
+                <button type="button" onclick="toggleLegalModal(true, 5)" data-i18n="footerPrivacyLink" class="hover:text-amber-400 transition-colors">سياسة الخصوصية</button>
+                <span>•</span>
+                <button id="footer-owner-btn" type="button" onclick="toggleOwnerModal(true)" data-i18n="navOwnerBtn" style="display:none" class="hover:text-amber-400 transition-colors">إعدادات المالك</button>
+            </div>
+            <span data-i18n="footerNote" class="text-slate-400">نظام طلب وتوصيل قطع غيار آلي يغطي جميع دول العالم 🌍</span>
+        </div>
+    </footer>
+
+    <!-- Floating Interactive Support Auto-Responder Widget -->
+    <div id="ar-widget" class="fixed bottom-5 end-5 z-50 flex flex-col items-end gap-3">
+        <div id="ar-panel" class="hidden glass-card w-[92vw] max-w-sm rounded-3xl border border-amber-500/35 shadow-2xl overflow-hidden flex flex-col max-h-[75vh]">
+            <div class="px-4 py-3.5 bg-obsidian-900/95 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-2xl primary-gradient text-slate-950 flex items-center justify-center shadow-md">
+                        <i data-lucide="bot" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div id="ar-title-text" class="text-sm font-black text-white">المجيب الآلي • MotoLink</div>
+                        <div class="flex items-center gap-1.5 text-[11px] text-emerald-400 font-bold">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            <span id="ar-status-text">متصل ويرد فوراً (24/7)</span>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" onclick="toggleAutoResponder(false)" class="p-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 transition-colors">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div id="ar-messages" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs sm:text-sm"></div>
+
+            <div class="px-3 py-2 border-t border-white/10 bg-obsidian-950/60">
+                <div id="ar-quick-chips" class="flex gap-1.5 overflow-x-auto pb-1"></div>
+            </div>
+
+            <form id="ar-form" onsubmit="handleAutoResponderSubmit(event)" class="p-3 border-t border-white/10 bg-obsidian-900/95 flex items-center gap-2">
+                <input id="ar-input" type="text" required placeholder="اكتب استفسارك هنا..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400" />
+                <button type="submit" class="p-2.5 rounded-xl primary-gradient text-slate-950 font-black hover:brightness-110 transition-all shrink-0">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+            </form>
+        </div>
+
+        <button type="button" onclick="toggleAutoResponder()" id="ar-launcher-btn" class="inline-flex items-center gap-2 px-4 py-3 rounded-full primary-gradient text-slate-950 font-black text-xs sm:text-sm shadow-xl shadow-orange-500/25 hover:brightness-110 transition-all active:scale-95">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+            <span id="ar-launcher-label">المجيب الآلي</span>
+        </button>
+    </div>
+
+    <script>
+        let apkDownloadUrl = "https://www.appcreator24.com/app3919026-978488";
+        const STORAGE_KEYS = {
+            LANG: "motolink_active_lang_v2",
+            NATIVE_LANG: "motolink_native_lang_v2",
+            OWNER_CONFIG: "motolink_owner_config_v2",
+            ORDERS_HISTORY: "motolink_orders_history_v2"
+        };
+
+        // 15 Supported World Languages
+        const WORLD_LANGUAGES = {
+            ar: { code: "ar", nativeName: "العربية", englishName: "Arabic", dir: "rtl" },
+            en: { code: "en", nativeName: "English", englishName: "English", dir: "ltr" },
+            fr: { code: "fr", nativeName: "Français", englishName: "French", dir: "ltr" },
+            es: { code: "es", nativeName: "Español", englishName: "Spanish", dir: "ltr" },
+            de: { code: "de", nativeName: "Deutsch", englishName: "German", dir: "ltr" },
+            tr: { code: "tr", nativeName: "Türkçe", englishName: "Turkish", dir: "ltr" },
+            fa: { code: "fa", nativeName: "فارسی", englishName: "Persian", dir: "rtl" },
+            ur: { code: "ur", nativeName: "اردو", englishName: "Urdu", dir: "rtl" },
+            zh: { code: "zh", nativeName: "中文", englishName: "Chinese", dir: "ltr" },
+            ja: { code: "ja", nativeName: "日本語", englishName: "Japanese", dir: "ltr" },
+            ko: { code: "ko", nativeName: "한국어", englishName: "Korean", dir: "ltr" },
+            pt: { code: "pt", nativeName: "Português", englishName: "Portuguese", dir: "ltr" },
+            ru: { code: "ru", nativeName: "Русский", englishName: "Russian", dir: "ltr" },
+            it: { code: "it", nativeName: "Italiano", englishName: "Italian", dir: "ltr" },
+            hi: { code: "hi", nativeName: "हिन्दी", englishName: "Hindi", dir: "ltr" }
+        };
+
+        function detectNativeLanguageCode() {
+            const candidates = Array.isArray(navigator.languages) && navigator.languages.length
+                ? navigator.languages
+                : [navigator.language || "ar"];
+            for (const raw of candidates) {
+                const base = String(raw || "").toLowerCase().split(/[-_]/)[0];
+                if (WORLD_LANGUAGES[base]) {
+                    return base;
+                }
+            }
+            return "ar";
+        }
+
+        let nativeLangCode = detectNativeLanguageCode();
+        let currentLang = nativeLangCode;
+        let currentOrderData = null;
+        let selectedGrade = "oem";
+        let selectedPaymentMethod = "paypal";
+        let ownerCommissionPct = 15;
+        let ownerPaypalAccount = "";
+        let ownerSupportContact = "supportmotolinkglobal@gmail.com";
+        let ownerCashLimitUsd = 500;
+        let ownerWebhookUrl = "https://formsubmit.co/ajax/supportmotolinkglobal@gmail.com";
+        let ownerPinCode = "6580";
+        let isOwnerUnlocked = true;
+        let lastReceiptText = "";
+        let arHistory = [];
+        let arOpen = false;
+        let activeLegalTab = 1;
+        let legalAcceptedTimestamp = null;
+        let ordersHistory = [];
+
+        const SUPABASE_URL = "https://iobhtakgfabnfilhvyss.supabase.co";
+        const SUPABASE_KEY = "sb_publishable_ODzT_1WNS-RXtrCdVLnAnw_JRsqBt90";
+
+        async function saveOrderToSupabase(entry) {
+            if (!SUPABASE_URL || !SUPABASE_KEY || !entry) return;
+            try {
+                await fetch(`${SUPABASE_URL}/rest/v1/orders`, {
+                    method: "POST",
+                    headers: {
+                        "apikey": SUPABASE_KEY,
+                        "Authorization": `Bearer ${SUPABASE_KEY}`,
+                        "Content-Type": "application/json",
+                        "Prefer": "return=minimal"
+                    },
+                    body: JSON.stringify({
+                        order_id: entry.orderId,
+                        tracking_id: entry.trackingId,
+                        vin: entry.vin,
+                        vehicle: entry.vehicle,
+                        part: entry.part,
+                        grade: entry.grade,
+                        destination: entry.destination,
+                        contact: entry.contact,
+                        payment_method: entry.paymentMethod,
+                        estimated_total_usd: entry.grossTotal,
+                        status: "pending_supplier_quote",
+                        receipt_text: entry.receiptText
+                    }),
+                    keepalive: true
+                });
+            } catch (_) {}
+        }
+
+        async function lookupOrderInSupabase(query) {
+            const q = String(query || "").trim();
+            if (!q || !SUPABASE_URL || !SUPABASE_KEY) return [];
+            try {
+                const enc = encodeURIComponent(q);
+                const url = `${SUPABASE_URL}/rest/v1/orders?or=(order_id.ilike.*${enc}*,tracking_id.ilike.*${enc}*,vin.ilike.*${enc}*)&order=created_at.desc&limit=10`;
+                const res = await fetch(url, {
+                    headers: {
+                        "apikey": SUPABASE_KEY,
+                        "Authorization": `Bearer ${SUPABASE_KEY}`
+                    }
+                });
+                if (!res.ok) return [];
+                const rows = await res.json();
+                return Array.isArray(rows) ? rows.map(r => ({
+                    orderId: r.order_id,
+                    trackingId: r.tracking_id,
+                    vin: r.vin,
+                    vehicle: r.vehicle,
+                    part: r.part,
+                    grade: r.grade,
+                    destination: r.destination,
+                    contact: r.contact,
+                    paymentMethod: r.payment_method,
+                    grossTotal: r.estimated_total_usd,
+                    status: r.status,
+                    receiptText: r.receipt_text,
+                    createdAt: r.created_at
+                })) : [];
+            } catch (_) {
+                return [];
+            }
+        }
+
+        const PAYPAL_FEE_RATE = 0.049;
+        const PAYPAL_FEE_FIXED = 0.30;
+
+        // UI Dictionary for Arabic & English + overrides for all 15 world languages
+        const i18n = {
+            ar: {
+                pageTitle: "MotoLink Global | المساعد العالمي الآلي لطلب وتوصيل قطع غيار السيارات",
+                brandSub: "تعمل فوراً على جميع الهواتف",
+                navGlobalPill: "يعمل مباشرة على Android و iPhone بدون تثبيت إجباري",
+                navOrdersBtn: "طلباتي",
+                navLegalBtn: "الشروط القانونية",
+                navOwnerBtn: "إعدادات المالك",
+                heroPill: "دخول فوري من جميع الهواتف (Android • iPhone • Desktop) بدون تثبيت إجباري",
+                heroTitle1: "اطلب أي قطعة غيار في العالم",
+                heroTitle2: " بتسعير وشحن آلي بالكامل.",
+                heroDesc: "أدخل رقم هيكل مركبتك (VIN) والقطعة المطلوبة ووجهة التوصيل في أي دولة؛ سيقوم نظامنا الآلي بمطابقة القطعة وحساب الشحن الدولي وتجهيز الدفع الفوري عبر PayPal أو نقداً خلال ثوانٍ.",
+                homeScreenHint: "نصيحة للهواتف: افتح القائمة في Safari (iPhone) أو Chrome (Android) واختر «إضافة إلى الشاشة الرئيسية» لتثبيت أيقونة MotoLink فوراً.",
+                step1Label: "بيانات الطلب والـ VIN",
+                step2Label: "المطابقة الآلية",
+                step3Label: "التسعير والدفع",
+                step4Label: "التأكيد والتتبع",
+                s1Title: "ابدأ طلباً آلياً جديداً",
+                s1Sub: "يعمل النظام تلقائياً مباشرة في متصفح هاتفك",
+                btnDemoFill: "تجربة تلقائية سريعة",
+                lblVin: "رقم هيكل المركبة (VIN)",
+                vinGuidanceDefault: "رقم الهيكل القياسي يتكوّن من 17 خانة ولا يحتوي غالباً على الأحرف I أو O أو Q.",
+                vinGuidanceValid17: "ممتاز: رقم الهيكل مكوّن من 17 خانة متوافقة مع المعيار الدولي.",
+                vinGuidanceLength: "تنبيه لطيف: رقم الهيكل القياسي يتكوّن عادةً من 17 خانة (يمكنك المتابعة إذا كان إدخالاً مخصصاً).",
+                vinGuidanceIOQ: "ملاحظة لطيفة: يحتوي الرقم على الأحرف (I / O / Q) التي لا تُستخدم غالباً في أرقام VIN القياسية؛ تأكد من صحتها.",
+                lblPart: "القطعة المطلوبة أو رقم القطعة (OEM)",
+                lblDest: "الدولة والمدينة للتوصيل",
+                lblGradePref: "فئة القطعة",
+                optGradeOem: "أصلي (Genuine OEM)",
+                optGradeAftermarket: "بديل معتمد (Certified Tier-1)",
+                lblContact: "البريد الإلكتروني أو واتساب للتتبع",
+                vinCustomsNotice: "تنويه: يتم التحقق من مطابقة القطعة عبر رقم الهيكل (VIN)، وتخضع أي رسوم جمركية أو ضرائب استيراد في بلد الوصول—إن وُجدت—لأنظمة دولة المستلم.",
+                btnStartAuto: "تشغيل البحث والتسعير الآلي الآن",
+                s2Title: "جارٍ تنفيذ المسار الآلي...",
+                s2Sub: "يرجى الانتظار ثوانٍ بينما يقوم النظام بإتمام الخطوات تلقائياً",
+                proc1: "1. فك تشفير بيانات المركبة من رقم الهيكل (VIN)",
+                proc2: "2. مطابقة القطعة لدى الموردين العالميين",
+                proc3: "3. احتساب الشحن الدولي وعمولة الخدمة",
+                proc4: "4. تجهيز الفاتورة وبوابة الدفع الفورية",
+                s3Badge: "تقدير مبدئي — السعر النهائي يُعتمد بعد فحص المورد",
+                s3Title: "مراجعة الطلب وإرسال طلب التسعيرة الحقيقية",
+                btnEditRequest: "تعديل بيانات الطلب",
+                sumVehicleLbl: "المركبة المكتشفة (VIN):",
+                sumPartLbl: "القطعة المطابقة:",
+                sumDestLbl: "التوصيل الدولي إلى:",
+                gradeOemTitle: "أصلي وكالة (Genuine OEM)",
+                gradeOemDesc: "مطابق لمواصفات المصنع الأصلي مع شحن دولي سريع",
+                gradeAfterTitle: "بديل معتمد عالي الجودة",
+                gradeAfterDesc: "خيار اقتصادي موثوق من موردين عالميين معتمدين",
+                payMethodTitle: "اختر طريقة الدفع المعتمدة (بطاقات عالمية أو نقداً)",
+                payMethodBadge: "Visa / Mastercard • Cash",
+                payPaypalSub: "Visa • Mastercard • Apple Pay (بعد تأكيد التسعيرة)",
+                payCashTitle: "نقداً عند الاستلام (Cash)",
+                payCashSub: "سداد نقدي عند الاستلام وفق الشروط",
+                invPartLabel: "سعر القطعة الأساسي:",
+                invShipLabel: "الشحن الدولي السريع:",
+                invFeeLabel: "عمولة الخدمة الآلية:",
+                invPaypalFeeLabel: "تغطية رسوم الدفع بالبطاقة العالمية:",
+                invTotalLabel: "التكلفة التقديرية المبدئية (للمراجعة):",
+                quoteDisclaimersNote: "إخلاء مسؤولية المطابقة والجمارك: تعتمد المطابقة الفنية على صحة رقم الهيكل (VIN) المُدخل، ولا تشمل الأسعار الرسوم الجمركية أو ضرائب الاستيراد المحلية في بلد الوصول.",
+                btnPayPaypal: "• إرسال الطلب (الدفع ببطاقة عالمية بعد التسعير)",
+                btnConfirmCash: "إرسال الطلب (الدفع نقداً عند الاستلام)",
+                paypalTrustNote: "حماية المشتري من PayPal • يتم توجيه الطلب للمورد آلياً فور تأكيد الدفع",
+                cashTrustNote: "خيار الدفع النقدي (Cash) متاح بجانب PayPal دون أي خيارات دفع أخرى",
+                cashCrossBorderNote: "ملاحظة الدفع النقدي: يُفضّل الدفع عبر PayPal للطلبات العابرة للحدود، ويُتاح الدفع النقدي (Cash) وفق الحد المعتمد وإمكانية التسليم المباشر.",
+                legalConsentText: "أقرّ وأوافق على",
+                legalLinkTerms: "نطاق الخدمة",
+                legalComma1: "، و",
+                legalLinkVin: "مسؤولية VIN",
+                legalComma2: "، و",
+                legalLinkRefund: "سياسة الدفع والجمارك والخصوصية (5 بنود)",
+                legalConsentRequiredMsg: "يجب الموافقة على الشروط القانونية وسياسة الخصوصية أولاً قبل تأكيد الطلب أو الدفع.",
+                legalModalTitle: "الشروط والأحكام القانونية وسياسة الخصوصية",
+                legalModalSub: "الإطار القانوني المنظّم لخدمة الوساطة العالمية والطلبات الآلية في MotoLink Global",
+                legalTab1Short: "1. نطاق خدمة الوساطة",
+                legalTab2Short: "2. مسؤولية VIN والمطابقة",
+                legalTab3Short: "3. الدفع (PayPal ونقداً) والاسترجاع",
+                legalTab4Short: "4. الجمارك وضرائب الاستيراد",
+                legalTab5Short: "5. الخصوصية وحماية البيانات",
+                legalAdvisorNotice: "تنويه قانوني: صيغت هذه البنود وفق معايير التجارة الإلكترونية وخدمات الوساطة اللوجستية العالمية، ويُوصى بمراجعتها واعتمادها من قِبل مستشار قانوني مرخص في نطاق الاختصاص القضائي لمشغّل الخدمة.",
+                legalModalAcceptBtn: "أوافق على الشروط (I Accept Terms)",
+                legalModalCloseBtn: "إغلاق",
+                legalSecBadge: "الشفافية والحوكمة القانونية",
+                legalSecTitle: "الإطار القانوني وشروط الاستخدام لخدمة MotoLink Global",
+                legalSecOpenAll: "قراءة النص القانوني الكامل",
+                legalCard1Title: "نطاق خدمة الوساطة",
+                legalCard1Desc: "توضيح صفة MotoLink كوسيط توريد وشحن آلي وليس مصنّعاً أو متجر تجزئة.",
+                legalCard2Title: "مسؤولية VIN والمطابقة",
+                legalCard2Desc: "مسؤولية العميل عن صحة 17 خانة وإخلاء المسؤولية عن التركيب لدى الغير.",
+                legalCard3Title: "الدفع والاسترجاع",
+                legalCard3Desc: "أحكام PayPal والنقد فقط، شروط استرجاع القطع المعيبة، وتسوية النزاعات.",
+                legalCard4Title: "الجمارك وضرائب الاستيراد",
+                legalCard4Desc: "تحمّل المستلم لرسوم الاستيراد والضرائب المحلية وتأخيرات التخليص والقوة القاهرة.",
+                legalCard5Title: "الخصوصية وحماية البيانات",
+                legalCard5Desc: "حماية بيانات VIN والعنوان واستخدامها حصراً لتنفيذ الطلب والدفع دون بيعها.",
+                footerTermsLink: "نطاق الخدمة",
+                footerRefundLink: "الدفع والاسترجاع",
+                footerCustomsLink: "الجمارك والشحن",
+                footerPrivacyLink: "سياسة الخصوصية",
+                s4Title: "تم استلام طلبك وإرساله للمراجعة!",
+                s4Sub: "سيتحقق فريقنا من السعر الفعلي وتوفر القطعة عند المورد ويرسل لك الفاتورة النهائية ورابط الدفع",
+                confOrderLbl: "رقم الطلب (Order ID)",
+                confTrackLbl: "رقم التتبع الدولي (Tracking)",
+                btnCopyReceipt: "نسخ الإيصال ورقم التتبع",
+                btnViewOrders: "عرض سجل الطلبات",
+                btnNewOrder: "طلب آلي جديد",
+                appBadge: "متوافق مع جميع الهواتف • خيار APK إضافي للأندرويد",
+                appTitle: "استخدم المنصة مباشرة على iPhone و Android، أو حمّل نسخة APK الاختيارية",
+                btnDownloadApk: "تحميل نسخة Android APK (خيار إضافي لأندرويد فقط)",
+                btnCopyAppLink: "نسخ رابط المنصة المباشر",
+                apkInstallTitle: "ملاحظة لمستخدمي iPhone و Android:",
+                apkInstallSteps: "• iPhone (iOS): استخدم المتصفح مباشرة واضغط مشاركة ← «إضافة إلى الشاشة الرئيسية». • Android: يمكنك الطلب مباشرة من المتصفح أو تحميل ملف APK الاختياري والسماح بالتثبيت من المتصفح.",
+                appQrHint: "امسح الرمز لفتح المنصة أو تحميل APK لأندرويد",
+                ownerSaveBtn: "حفظ الإعدادات وتطبيقها فوراً",
+                footerCopy: "© 2026 MotoLink Global. جميع الحقوق محفوظة.",
+                footerNote: "نظام طلب وتوصيل قطع غيار آلي يغطي جميع دول العالم 🌍",
+                toastDemoFilled: "تمت تعبئة نموذج طلب تجريبي جاهز للتشغيل الآلي.",
+                toastPaymentDone: "تم تأكيد الطلب وحفظه في سجل طلباتك بنجاح.",
+                toastCopied: "تم النسخ إلى الحافظة بنجاح.",
+                arLauncherLabel: "المجيب الآلي",
+                arTitle: "المجيب الآلي • MotoLink",
+                arStatus: "متصل ويرد فوراً (24/7)",
+                arGreeting: "مرحباً بك في المجيب الآلي لمنصة MotoLink العالمية. كيف يمكنني مساعدتك اليوم؟ (طرق الدفع المعتمدة لدينا هي PayPal ونقداً فقط، وتخضع الطلبات لشروط الخدمة وسياسة الخصوصية)."
+            },
+            en: {
+                pageTitle: "MotoLink Global | Automated Global Auto Parts Concierge",
+                brandSub: "Instant on All Phones",
+                navGlobalPill: "Works Instantly on Android & iPhone • No Mandatory Install",
+                navOrdersBtn: "My Orders",
+                navLegalBtn: "Legal Terms",
+                navOwnerBtn: "Owner Settings",
+                heroPill: "Instant Access on All Phones (Android • iPhone • Desktop) • Zero Friction",
+                heroTitle1: "Order Any Auto Part Worldwide",
+                heroTitle2: " with 100% Automated Pricing & Shipping.",
+                heroDesc: "Enter your vehicle's VIN, required part, and delivery destination in any country. Our automated engine matches the part, calculates international shipping, and supports instant PayPal or Cash checkout in seconds.",
+                homeScreenHint: "Mobile Tip: Open Share in Safari (iPhone) or Menu in Chrome (Android) and tap 'Add to Home Screen' to pin MotoLink immediately.",
+                step1Label: "Order & VIN",
+                step2Label: "Auto Matching",
+                step3Label: "Quote & Pay",
+                step4Label: "Tracking",
+                s1Title: "Start a New Automated Request",
+                s1Sub: "Runs automatically right inside your mobile browser",
+                btnDemoFill: "Quick Demo Fill",
+                lblVin: "Vehicle Identification Number (VIN)",
+                vinGuidanceDefault: "Standard VINs are 17 characters long and typically exclude the letters I, O, and Q.",
+                vinGuidanceValid17: "Great: 17-character VIN format detected.",
+                vinGuidanceLength: "Gentle Note: Standard VINs are typically 17 characters (you may still proceed if using a custom reference).",
+                vinGuidanceIOQ: "Gentle Note: Contains I / O / Q characters, which are uncommon in standard 17-character VINs; please double-check.",
+                lblPart: "Required Part or OEM Part Number",
+                lblDest: "Destination Country & City",
+                lblGradePref: "Part Grade",
+                optGradeOem: "Genuine OEM",
+                optGradeAftermarket: "Certified Tier-1 Aftermarket",
+                lblContact: "Email or WhatsApp for Tracking",
+                vinCustomsNotice: "Notice: Fitment is verified via VIN, and any destination customs duties or import taxes—if applicable—are governed by the recipient country's regulations.",
+                btnStartAuto: "Run Automated Search & Quote",
+                s2Title: "Running Automated Pipeline...",
+                s2Sub: "Please wait a few seconds while the system processes your request",
+                proc1: "1. Decoding vehicle specs from VIN",
+                proc2: "2. Matching part across global suppliers",
+                proc3: "3. Calculating international shipping & service fee",
+                proc4: "4. Generating invoice & checkout readiness",
+                s3Badge: "Preliminary Estimate — Final Price Confirmed by Supplier",
+                s3Title: "Review & Submit Real Quote Request",
+                btnEditRequest: "Edit Request",
+                sumVehicleLbl: "Decoded Vehicle (VIN):",
+                sumPartLbl: "Matched Part:",
+                sumDestLbl: "International Delivery To:",
+                gradeOemTitle: "Genuine OEM",
+                gradeOemDesc: "Factory-spec part with fast international shipping",
+                gradeAfterTitle: "Certified Tier-1 Aftermarket",
+                gradeAfterDesc: "Reliable value option from vetted global suppliers",
+                payMethodTitle: "Select Approved Payment Method (Global Cards or Cash)",
+                payMethodBadge: "Visa / Mastercard • Cash",
+                payPaypalSub: "Visa • Mastercard • Apple Pay (After Quote Confirmation)",
+                payCashTitle: "Cash on Delivery (Cash)",
+                payCashSub: "Cash payment upon delivery per policy",
+                invPartLabel: "Base Part Price:",
+                invShipLabel: "International Express Shipping:",
+                invFeeLabel: "Automated Service Fee:",
+                invPaypalFeeLabel: "Global Card Processing Coverage:",
+                invTotalLabel: "Estimated Total (Pending Supplier Confirmation):",
+                quoteDisclaimersNote: "Fitment & Customs Disclaimer: Technical matching relies on the submitted VIN; quotes exclude destination customs duties or local import taxes.",
+                btnPayPaypal: "• Submit Request (Global Card After Quote)",
+                btnConfirmCash: "Submit Request (Cash on Delivery)",
+                paypalTrustNote: "PayPal Buyer Protection • Dispatched to supplier automatically upon payment",
+                cashTrustNote: "Cash is available alongside PayPal—no other payment methods are offered",
+                cashCrossBorderNote: "Cash Policy Note: PayPal is recommended for cross-border shipments; Cash is available within the configured Cash limit.",
+                legalConsentText: "I acknowledge and agree to the",
+                legalLinkTerms: "Scope of Service",
+                legalComma1: ", ",
+                legalLinkVin: "VIN Liability",
+                legalComma2: ", and ",
+                legalLinkRefund: "Payments, Customs & Privacy Policy (5 Tabs)",
+                legalConsentRequiredMsg: "You must agree to the Legal Terms & Privacy Policy before confirming or paying for an order.",
+                legalModalTitle: "Legal Terms of Service, Privacy & Policies",
+                legalModalSub: "Governing legal framework for MotoLink Global automated sourcing and concierge services",
+                legalTab1Short: "1. Scope of Concierge Service",
+                legalTab2Short: "2. VIN & Fitment Liability",
+                legalTab3Short: "3. Payments (PayPal & Cash) & Refunds",
+                legalTab4Short: "4. International Customs & Duties",
+                legalTab5Short: "5. Privacy & Data Handling",
+                legalAdvisorNotice: "Legal Notice: This framework is structured for global e-commerce and logistics concierge operations and should be reviewed and validated by a licensed legal advisor in the operator's jurisdiction.",
+                legalModalAcceptBtn: "I Accept Terms",
+                legalModalCloseBtn: "Close",
+                legalSecBadge: "Transparency & Legal Governance",
+                legalSecTitle: "Legal Framework & Terms of Use for MotoLink Global",
+                legalSecOpenAll: "Read Full Legal Text",
+                legalCard1Title: "Scope of Concierge Service",
+                legalCard1Desc: "Clarifies MotoLink's role as an automated sourcing & logistics intermediary, not a manufacturer.",
+                legalCard2Title: "VIN & Fitment Liability",
+                legalCard2Desc: "User responsibility for accurate 17-character VIN and disclaimer for third-party installation.",
+                legalCard3Title: "Payments & Refunds",
+                legalCard3Desc: "PayPal & Cash only rules, non-refundable dispatched fees, defective-only returns, and disputes.",
+                legalCard4Title: "International Customs & Duties",
+                legalCard4Desc: "Buyer responsibility for import duties, local VAT/taxes, clearance delays, and force majeure.",
+                legalCard5Title: "Privacy & Data Handling",
+                legalCard5Desc: "How VIN, address, and order data are processed solely for fulfillment without selling data.",
+                footerTermsLink: "Scope of Service",
+                footerRefundLink: "Payments & Refunds",
+                footerCustomsLink: "Customs & Shipping",
+                footerPrivacyLink: "Privacy Policy",
+                s4Title: "Request Received & Sent for Supplier Verification!",
+                s4Sub: "Our team will verify real supplier pricing & stock and send your final PayPal invoice shortly",
+                confOrderLbl: "Order ID",
+                confTrackLbl: "Express Tracking",
+                btnCopyReceipt: "Copy Receipt & Tracking",
+                btnViewOrders: "View Order History",
+                btnNewOrder: "New Automated Order",
+                appBadge: "Works on All Phones • Optional Android APK",
+                appTitle: "Use Directly on iPhone & Android, or Download Optional Android APK",
+                btnDownloadApk: "Download Android APK (Optional for Android Only)",
+                btnCopyAppLink: "Copy Direct Platform Link",
+                apkInstallTitle: "Note for iPhone & Android Users:",
+                apkInstallSteps: "• iPhone (iOS): Use your browser directly and tap Share → 'Add to Home Screen'. • Android: Order instantly in your browser or download the optional APK and allow browser installation.",
+                appQrHint: "Scan to open platform or download Android APK",
+                ownerSaveBtn: "Save & Apply Settings Immediately",
+                footerCopy: "© 2026 MotoLink Global. All rights reserved.",
+                footerNote: "Automated worldwide auto parts ordering & delivery concierge 🌍",
+                toastDemoFilled: "Sample automated request filled and ready.",
+                toastPaymentDone: "Order confirmed and saved to your order history.",
+                toastCopied: "Copied to clipboard.",
+                arLauncherLabel: "Auto-Responder",
+                arTitle: "Auto-Responder • MotoLink",
+                arStatus: "Online • Instant Replies (24/7)",
+                arGreeting: "Welcome to the MotoLink Global Auto-Responder. How can I help you today? (Accepted payment methods are strictly PayPal and Cash, governed by our Terms of Service & Privacy Policy.)"
+            }
+        };
+
+        // Localized overrides for the remaining 13 world languages
+        const worldLanguageOverrides = {
+            es: {
+                pageTitle: "MotoLink Global | Concierge Global Automatizado de Autopartes",
+                heroPill: "Acceso inmediato en todos los teléfonos (Android • iPhone • Desktop)",
+                heroTitle1: "Pide cualquier autoparte en el mundo",
+                heroTitle2: " con cotización y envío 100% automatizados.",
+                btnStartAuto: "Iniciar búsqueda y cotización automática",
+                btnPayPaypal: "• Pagar con PayPal ahora",
+                btnConfirmCash: "Confirmar pedido y pagar en efectivo (Cash)"
+            },
+            fr: {
+                pageTitle: "MotoLink Global | Conciergerie Mondiale Automatisée de Pièces Auto",
+                heroPill: "Accès instantané sur tous les téléphones (Android • iPhone • Desktop)",
+                heroTitle1: "Commandez toute pièce auto dans le monde",
+                heroTitle2: " avec devis et livraison 100% automatisés.",
+                btnStartAuto: "Lancer la recherche et le devis auto",
+                btnPayPaypal: "• Payer via PayPal maintenant",
+                btnConfirmCash: "Confirmer et payer en espèces (Cash)"
+            },
+            de: {
+                pageTitle: "MotoLink Global | Automatisierter Weltweiter Ersatzteil-Concierge",
+                heroPill: "Sofortiger Zugriff auf allen Smartphones (Android • iPhone • Desktop)",
+                heroTitle1: "Jedes Kfz-Ersatzteil weltweit bestellen",
+                heroTitle2: " mit vollautomatischer Preis- & Versandberechnung.",
+                btnStartAuto: "Automatische Suche & Kalkulation starten",
+                btnPayPaypal: "• Jetzt mit PayPal bezahlen",
+                btnConfirmCash: "Bestellen & bar bezahlen (Cash)"
+            },
+            tr: {
+                pageTitle: "MotoLink Global | Küresel Otomatik Oto Yedek Parça Asistanı",
+                heroPill: "Tüm telefonlarda anında erişim (Android • iPhone • Masaüstü)",
+                heroTitle1: "Dünyadaki her oto yedek parçasını sipariş edin",
+                heroTitle2: " tam otomatik fiyatlandırma ve kargo ile.",
+                btnStartAuto: "Otomatik Arama ve Teklifi Başlat",
+                btnPayPaypal: "• PayPal ile Hemen Öde",
+                btnConfirmCash: "Siparişi Onayla ve Nakit Öde (Cash)"
+            },
+            pt: {
+                pageTitle: "MotoLink Global | Concierge Global Automatizado de Autopeças",
+                heroPill: "Acesso instantâneo em todos os celulares (Android • iPhone • Desktop)",
+                heroTitle1: "Peça qualquer autopeça no mundo",
+                heroTitle2: " com cotação e envio 100% automatizados.",
+                btnStartAuto: "Iniciar busca e cotação automática",
+                btnPayPaypal: "• Pagar com PayPal agora",
+                btnConfirmCash: "Confirmar pedido e pagar em dinheiro (Cash)"
+            },
+            ru: {
+                pageTitle: "MotoLink Global | Автоматизированный Глобальный Сервис Автозапчастей",
+                heroPill: "Мгновенный доступ на всех телефонах (Android • iPhone • ПК)",
+                heroTitle1: "Закажите любую автозапчасть в мире",
+                heroTitle2: " с полностью автоматическим расчётом и доставкой.",
+                btnStartAuto: "Запустить автопоиск и расчёт",
+                btnPayPaypal: "• Оплатить через PayPal",
+                btnConfirmCash: "Подтвердить и оплатить наличными (Cash)"
+            },
+            zh: {
+                pageTitle: "MotoLink Global | 全球自动化汽车配件代购与配送平台",
+                heroPill: "支持所有手机即开即用 (Android • iPhone • 电脑)",
+                heroTitle1: "一键订购全球任意汽车配件",
+                heroTitle2: " 全自动报价、计费与国际配送。",
+                btnStartAuto: "立即启动自动查询与报价",
+                btnPayPaypal: "• 立即通过 PayPal 支付",
+                btnConfirmCash: "确认订单并使用现金支付 (Cash)"
+            },
+            ja: {
+                pageTitle: "MotoLink Global | 全自動グローバル自動車部品コンシェルジュ",
+                heroPill: "すべてのスマホで即座に利用可能 (Android • iPhone • PC)",
+                heroTitle1: "世界中の自動車部品を簡単オーダー",
+                heroTitle2: " 見積もりから国際配送まで完全自動化。",
+                btnStartAuto: "自動検索と見積もりを開始",
+                btnPayPaypal: "• 今すぐ PayPal で支払う",
+                btnConfirmCash: "注文を確定して現金で支払う (Cash)"
+            },
+            ko: {
+                pageTitle: "MotoLink Global | 글로벌 자동화 자동차 부품 컨시어지",
+                heroPill: "모든 스마트폰에서 즉시 접속 (Android • iPhone • 데스크톱)",
+                heroTitle1: "전 세계 모든 자동차 부품을 간편 주문",
+                heroTitle2: " 견적부터 해외배송까지 100% 자동화.",
+                btnStartAuto: "자동 검색 및 견적 시작",
+                btnPayPaypal: "• PayPal로 바로 결제",
+                btnConfirmCash: "주문 확정 및 현금 결제 (Cash)"
+            },
+            hi: {
+                pageTitle: "MotoLink Global | स्वचालित वैश्विक ऑटो पार्ट्स कॉन्सिएर्ज",
+                heroPill: "सभी फोन पर तुरंत उपलब्ध (Android • iPhone • डेस्कटॉप)",
+                heroTitle1: "दुनिया में कहीं भी कोई भी ऑटो पार्ट ऑर्डर करें",
+                heroTitle2: " पूरी तरह स्वचालित मूल्य निर्धारण और शिपिंग के साथ।",
+                btnStartAuto: "स्वचालित खोज और कोटेशन शुरू करें",
+                btnPayPaypal: "• अभी PayPal से भुगतान करें",
+                btnConfirmCash: "ऑर्डर पक्का करें और नकद भुगतान करें (Cash)"
+            },
+            fa: {
+                pageTitle: "MotoLink Global | دستیار هوشمند و خودکار تهیه و ارسال قطعات خودرو",
+                heroPill: "دسترسی فوری در همه گوشی‌ها (Android • iPhone • دسکتاپ)",
+                heroTitle1: "هر قطعه خودرویی را در جهان سفارش دهید",
+                heroTitle2: " با محاسبه و ارسال کاملاً خودکار.",
+                btnStartAuto: "شروع جستجو و محاسبه خودکار",
+                btnPayPaypal: "• پرداخت آنی با PayPal",
+                btnConfirmCash: "ثبت سفارش و پرداخت نقدی (Cash)"
+            },
+            ur: {
+                pageTitle: "MotoLink Global | خودکار عالمی آٹو پارٹس کنسیئرج",
+                heroPill: "تمام فونز پر فوری رسائی (Android • iPhone • ڈیسک ٹاپ)",
+                heroTitle1: "دنیا میں کہیں بھی کوئی آٹو پارٹ آرڈر کریں",
+                heroTitle2: " مکمل خودکار قیمت اور شپنگ کے ساتھ۔",
+                btnStartAuto: "خودکار تلاش اور کوٹیشن شروع کریں",
+                btnPayPaypal: "• PayPal سے فوراً ادائیگی کریں",
+                btnConfirmCash: "آرڈر کی تصدیق اور کیش ادائیگی (Cash)"
+            },
+            it: {
+                pageTitle: "MotoLink Global | Concierge Globale Automatizzato Ricambi Auto",
+                heroPill: "Accesso immediato su tutti gli smartphone (Android • iPhone • Desktop)",
+                heroTitle1: "Ordina qualsiasi ricambio auto nel mondo",
+                heroTitle2: " con preventivo e spedizione 100% automatizzati.",
+                btnStartAuto: "Avvia ricerca e preventivo automatico",
+                btnPayPaypal: "• Paga ora con PayPal",
+                btnConfirmCash: "Conferma ordine e paga in contanti (Cash)"
+            }
+        };
+
+        function getActiveDict() {
+            const base = WORLD_LANGUAGES[currentLang]?.dir === "rtl" ? i18n.ar : i18n.en;
+            if (currentLang === "ar") return i18n.ar;
+            if (currentLang === "en") return i18n.en;
+            return { ...base, ...(worldLanguageOverrides[currentLang] || {}) };
+        }
+
+        // 5-Tab Legal Framework Data
+        const legalClausesData = {
+            1: {
+                titleAr: "أولاً: نطاق خدمة الوساطة والكونسيرج الآلي",
+                titleEn: "1. Scope of Concierge Service & Automated Brokerage Role",
+                pointsAr: [
+                    "1.1 صفة المنصة: تعمل منصة MotoLink Global بصفتها وسيطاً تقنياً ولوجستياً آلياً للبحث عن قطع غيار المركبات وشرائها وتنسيق شحنها الدولي لحساب العميل بناءً على طلبه الصريح.",
+                    "1.2 نفي صفة المُصنِّع أو المتجر التقليدي: لا تُعد MotoLink شركة مصنّعة لقطع الغيار، ولا تمتلك مخازن تجزئة ثابتة؛ وإنما ترتبط آلياً بموردين وشبكات توزيع معتمدة حول العالم لتوفير القطعة المطلوبة عند الطلب.",
+                    "1.3 الأهلية القانونية: باستخدامك للمنصة وإرسال أي طلب، فإنك تقرّ بأنك بلغت السن القانوني الرشيد في بلد إقامتك وتتمتع بالأهلية الكاملة لإبرام العقود.",
+                    "1.4 نطاق الضمان: تخضع القطع الأصلية (OEM) والبديلة المعتمدة (Tier-1) لضمان الشركة المصنّعة أو المورّد الأصلي فقط وفق شروط كل علامة تجارية."
+                ],
+                pointsEn: [
+                    "1.1 Platform Role: MotoLink Global operates as an automated global sourcing, procurement, and logistics concierge acting upon the user's explicit request.",
+                    "1.2 Not a Manufacturer or Physical Retailer: MotoLink is neither an automotive parts manufacturer nor a physical retail store with static inventory; it connects dynamically to global suppliers on demand.",
+                    "1.3 Legal Capacity: By using the platform and submitting an order, you confirm that you are of legal age in your jurisdiction and capable of entering into binding obligations.",
+                    "1.4 Warranty Scope: Genuine OEM and Certified Tier-1 parts carry only the respective manufacturer's or supplier's warranty terms."
+                ]
+            },
+            2: {
+                titleAr: "ثانياً: مسؤولية رقم الهيكل (VIN) والمطابقة الفنية والتركيب",
+                titleEn: "2. VIN & Fitment Liability and Installation Disclaimer",
+                pointsAr: [
+                    "2.1 دقة رقم الهيكل (17 خانة): يتحمل العميل وحده المسؤولية القانونية والفنية الكاملة عن إدخال رقم الهيكل الصحيح المكوّن من 17 خانة (VIN) ووصف القطعة المطلوبة بدقة.",
+                    "2.2 حدود المطابقة الآلية: تعتمد المطابقة الآلية على رقم الهيكل المُدخل؛ وفي حال إدخال رقم غير صحيح أو لمركبة معدّلة دون الإفصاح المسبق، فلا تتحمل MotoLink مسؤولية عدم التطابق.",
+                    "2.3 التركيب لدى ورش الصيانة: يجب أن يتم تركيب جميع قطع الغيار بواسطة فنيين وورش صيانة مؤهلة ومرخصة، وتُخلي MotoLink مسؤوليتها عن أي تلف ناتج عن سوء التركيب أو الاستخدام الخاطئ.",
+                    "2.4 حدود المسؤولية المالية: لا تتجاوز المسؤولية الإجمالية لـ MotoLink عن أي مطالبة مرتبطة بطلب معين صافي رسوم الخدمة المحصّلة عن ذلك الطلب."
+                ],
+                pointsEn: [
+                    "2.1 17-Character VIN Accuracy: The customer bears sole responsibility for entering an accurate 17-character VIN and clear part description.",
+                    "2.2 Automated Matching Scope: Matching relies on the submitted VIN. MotoLink is not liable for fitment issues caused by an incorrect VIN or undisclosed vehicle modifications.",
+                    "2.3 Third-Party Installation Disclaimer: All parts must be installed by qualified technicians. MotoLink disclaims liability for damage resulting from improper installation or misuse.",
+                    "2.4 Limitation of Liability: MotoLink's aggregate liability for any claim arising out of an order shall not exceed the net service commission collected for that order."
+                ]
+            },
+            3: {
+                titleAr: "ثالثاً: المدفوعات (PayPal ونقداً فقط) والإلغاء والاسترجاع",
+                titleEn: "3. Payments (PayPal & Cash Only), Cancellations & Refunds",
+                pointsAr: [
+                    "3.1 وسائل الدفع المعتمدة حصراً: تقتصر وسائل الدفع في المنصة على بوابة PayPal أو الدفع نقداً عند الاستلام (Cash) ضمن الحد الأقصى المعتمد.",
+                    "3.2 شفافية الرسوم والعمولة: يشمل العرض الفوري سعر القطعة الأساسي وتكلفة الشحن الدولي وعمولة الخدمة وتغطية رسوم معالجة PayPal التجارية (4.90% + $0.30) عند الدفع عبر PayPal.",
+                    "3.3 سياسة الإلغاء: يمكن طلب الإلغاء فقط قبل إصدار أمر الشراء الآلي للمورّد أو تسليم الشحنة لشركة النقل؛ وبعد التنفيذ تصبح رسوم التوريد والشحن غير قابلة للاسترداد.",
+                    "3.4 شروط الاسترجاع: يُقبل الاسترجاع أو الاستبدال حصراً إذا وصلت القطعة تالفة مصنعياً أو مخالفة لرقم القطعة المعتمد، بشرط الإبلاغ خلال 7 أيام من الاستلام وبحالتها الأصلية غير المستخدمة."
+                ],
+                pointsEn: [
+                    "3.1 Accepted Payment Methods: Payments are accepted exclusively via PayPal or Cash on Delivery within the configured Cash limit.",
+                    "3.2 Transparent Fee Structure: Quotes itemize base part cost, international shipping, concierge fee, and PayPal commercial processing coverage (4.90% + $0.30) when paying via PayPal.",
+                    "3.3 Cancellation Policy: Orders may be canceled only prior to supplier procurement dispatch; once procured or shipped, sourcing and freight fees are non-refundable.",
+                    "3.4 Refund Conditions: Returns/replacements apply solely to factory-defective or mismatched parts reported within 7 days of delivery in unused original condition."
+                ]
+            },
+            4: {
+                titleAr: "رابعاً: الشحن الدولي والرسوم الجمركية وضرائب الاستيراد",
+                titleEn: "4. International Customs, Import Duties & Shipping",
+                pointsAr: [
+                    "4.1 الرسوم الجمركية وضرائب الاستيراد: تغطي الأسعار قيمة القطعة والشحن الدولي حتى بلد الوصول، ولا تشمل الرسوم الجمركية أو ضريبة القيمة المضافة أو رسوم التخليص المحلية.",
+                    "4.2 مسؤولية المستلم: يتحمل المستلم سداد أي رسوم جمركية أو ضرائب محلية وتقديم مستندات التخليص المطلوبة في بلده.",
+                    "4.3 مواعيد التسليم والتخليص: مدد الشحن تقديرية وتخضع لجداول شركات النقل وإجراءات الجمارك ولا تتحمل MotoLink تأخيرات التخليص الجمركي.",
+                    "4.4 القوة القاهرة: تُعفى MotoLink من المسؤولية عن أي تأخير ناتج عن ظروف خارجة عن السيطرة المعقولة كالكوارث الطبيعية أو القيود الجمركية الطارئة."
+                ],
+                pointsEn: [
+                    "4.1 Customs Duties & Import Taxes: Quotes cover part cost and international freight to destination, excluding local customs duties, VAT, or brokerage fees.",
+                    "4.2 Buyer Responsibility: The recipient is responsible for paying destination customs duties/taxes and providing clearance documents.",
+                    "4.3 Transit & Clearance Timelines: Transit estimates depend on couriers and customs inspections; MotoLink is not liable for customs delays.",
+                    "4.4 Force Majeure: MotoLink is not liable for delays caused by events beyond reasonable control such as natural disasters or sudden embargoes."
+                ]
+            },
+            5: {
+                titleAr: "خامساً: سياسة الخصوصية وحماية البيانات الشخصية",
+                titleEn: "5. Privacy & Data Handling Policy",
+                pointsAr: [
+                    "5.1 البيانات التي نجمعها: نجمع الحد الأدنى اللازم لتنفيذ الطلب، ويشمل رقم الهيكل (VIN)، وصف القطعة، عنوان التوصيل، ووسيلة التواصل للتتبع.",
+                    "5.2 الغرض من المعالجة: تُستخدم البيانات حصراً لفك تشفير مواصفات المركبة، مطابقة القطعة، إصدار بوليصة الشحن، وتسهيل الدفع عبر PayPal.",
+                    "5.3 عدم بيع البيانات: لا تقوم MotoLink ببيع أو تأجير بياناتك لأي طرف ثالث، وتقتصر المشاركة على الموردين وشركات الشحن وبوابة PayPal بالقدر اللازم لإتمام الطلب.",
+                    "5.4 التخزين والأمان: تُحفظ إعدادات الجلسة وسجل الطلبات محلياً في متصفحك، وتتم المدفوعات عبر بيئة PayPal المشفّرة."
+                ],
+                pointsEn: [
+                    "5.1 Data We Collect: We collect only the minimum information required to fulfill your order, including VIN, part details, destination address, and contact info for tracking.",
+                    "5.2 Purpose of Processing: Data is used strictly to decode vehicle specs, match parts, arrange shipping, and process PayPal checkout.",
+                    "5.3 No Sale of Data: MotoLink never sells or rents user data to third parties; sharing is limited to suppliers, couriers, and PayPal as needed for fulfillment.",
+                    "5.4 Storage & Security: Session preferences and local order history stay in your browser, while online payments run through PayPal's encrypted checkout."
+                ]
+            }
+        };
+
+        // Support Auto-Responder Topics
+        const arQuickTopics = [
+            {
+                id: "payment",
+                labelAr: "الدفع (PayPal ونقداً)",
+                labelEn: "PayPal vs Cash",
+                replyAr: "نقبل الدفع عبر PayPal أو نقداً عند الاستلام (Cash) فقط. عند اختيار PayPal تُضاف تغطية رسوم المعالجة التجارية (4.90% + $0.30) آلياً، ويُقفل خيار الدفع النقدي تلقائياً إذا تجاوز الطلب الحد النقدي المعتمد.",
+                replyEn: "We accept PayPal and Cash on Delivery only. PayPal includes automated processing coverage (4.90% + $0.30), and Cash is automatically locked if an order exceeds the configured Cash limit."
+            },
+            {
+                id: "shipping",
+                labelAr: "مدة الشحن والجمارك",
+                labelEn: "Shipping & Customs",
+                replyAr: "يتم حساب الشحن الدولي السريع تلقائياً حسب الوجهة. يرجى ملاحظة أن أي رسوم جمركية أو ضرائب استيراد محلية في بلد الوصول تخضع لأنظمة دولة المستلم.",
+                replyEn: "International express shipping is calculated automatically by destination. Please note that local customs duties or import taxes in the destination country are governed by recipient-country rules."
+            },
+            {
+                id: "vin",
+                labelAr: "التحقق من رقم الهيكل (VIN)",
+                labelEn: "VIN Verification",
+                replyAr: "أدخل رقم الهيكل المكوّن من 17 خانة لضمان دقة المطابقة الفنية. ينبهك النظام بلطف إذا اختلف طول الرقم أو احتوى على الأحرف I أو O أو Q دون منع إرسال طلبك.",
+                replyEn: "Enter the 17-character VIN for accurate technical fitment. Our form provides a gentle non-blocking tip if length differs or if I, O, or Q characters are entered."
+            },
+            {
+                id: "phones",
+                labelAr: "التشغيل على iPhone و Android",
+                labelEn: "iPhone & Android Access",
+                replyAr: "تعمل منصة MotoLink مباشرة في متصفح جميع الهواتف (Safari على iPhone و Chrome على Android) دون حاجة لتثبيت ملفات خارجية، ويمكنك إضافتها للشاشة الرئيسية أو تحميل APK الاختياري لأندرويد.",
+                replyEn: "MotoLink runs directly in all phone browsers (Safari on iPhone & Chrome on Android) with zero mandatory downloads. You can pin it to your Home Screen or use the optional Android APK."
+            },
+            {
+                id: "human",
+                labelAr: "التواصل مع الدعم البشري",
+                labelEn: "Human Support",
+                replyAr: `للتواصل المباشر مع فريق الدعم الرسمي، راسلنا عبر: ${ownerSupportContact || "support@motolink.global"} مع إرفاق رقم الطلب (Order ID) إن وُجد.`,
+                replyEn: `For direct human assistance, contact our official support channel at: ${ownerSupportContact || "support@motolink.global"} and include your Order ID if available.`
+            }
+        ];
+
+        document.addEventListener("DOMContentLoaded", () => {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                if (params.get("admin") === "1") {
+                    const hb = document.getElementById("header-owner-btn");
+                    const fb = document.getElementById("footer-owner-btn");
+                    if (hb) hb.style.display = "";
+                    if (fb) fb.style.display = "";
+                }
+            } catch (_) {}
+            loadSavedPreferences();
+            loadOrdersHistory();
+            renderQRCode();
+            updateAppRuntimeContext();
+            applyLanguage(currentLang, false);
+            updateOwnerSettings(ownerCommissionPct);
+            refreshPaypalAccountUI();
+            handleLegalConsentChange();
+            switchLegalTab(1);
+            initAutoResponder();
+            lucide.createIcons();
+        });
+
+        function loadSavedPreferences() {
+            nativeLangCode = detectNativeLanguageCode();
+            try {
+                localStorage.setItem(STORAGE_KEYS.NATIVE_LANG, nativeLangCode);
+                const savedLang = localStorage.getItem(STORAGE_KEYS.LANG);
+                currentLang = (savedLang && WORLD_LANGUAGES[savedLang]) ? savedLang : nativeLangCode;
+            } catch (_) {
+                currentLang = nativeLangCode;
+            }
+
+            try {
+                const rawCfg = localStorage.getItem(STORAGE_KEYS.OWNER_CONFIG);
+                if (rawCfg) {
+                    const cfg = JSON.parse(rawCfg);
+                    if (typeof cfg.commissionPct === "number") ownerCommissionPct = cfg.commissionPct;
+                    if (typeof cfg.paypalAccount === "string" && cfg.paypalAccount.trim()) ownerPaypalAccount = cfg.paypalAccount.trim();
+                    if (typeof cfg.supportContact === "string" && cfg.supportContact.trim()) ownerSupportContact = cfg.supportContact.trim();
+                    if (typeof cfg.cashLimitUsd === "number" && cfg.cashLimitUsd >= 0) ownerCashLimitUsd = cfg.cashLimitUsd;
+                    if (typeof cfg.webhookUrl === "string" && cfg.webhookUrl.trim()) ownerWebhookUrl = cfg.webhookUrl.trim();
+                    if (typeof cfg.pinCode === "string" && cfg.pinCode.trim()) ownerPinCode = cfg.pinCode.trim();
+                    if (typeof cfg.apkUrl === "string" && cfg.apkUrl.trim()) apkDownloadUrl = cfg.apkUrl.trim();
+                }
+            } catch (_) {}
+
+            isOwnerUnlocked = !ownerPinCode;
+
+            document.getElementById("owner-commission-range").value = ownerCommissionPct;
+            document.getElementById("owner-paypal-input").value = ownerPaypalAccount;
+            document.getElementById("owner-support-input").value = ownerSupportContact;
+            document.getElementById("owner-cash-limit-input").value = ownerCashLimitUsd;
+            document.getElementById("owner-webhook-input").value = ownerWebhookUrl;
+            document.getElementById("owner-pin-set-input").value = ownerPinCode;
+            document.getElementById("owner-apk-input").value = apkDownloadUrl;
+            document.getElementById("apk-download-link").href = apkDownloadUrl;
+        }
+
+        function persistOwnerConfig() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.OWNER_CONFIG, JSON.stringify({
+                    commissionPct: ownerCommissionPct,
+                    paypalAccount: ownerPaypalAccount,
+                    supportContact: ownerSupportContact,
+                    cashLimitUsd: ownerCashLimitUsd,
+                    webhookUrl: ownerWebhookUrl,
+                    pinCode: ownerPinCode,
+                    apkUrl: apkDownloadUrl
+                }));
+            } catch (_) {}
+        }
+
+        // Language Management: Native language first, English always second option + 15 World Languages Modal
+        function applyLanguage(langCode, saveOverride = true) {
+            if (!WORLD_LANGUAGES[langCode]) langCode = "en";
+            currentLang = langCode;
+
+            if (saveOverride) {
+                try {
+                    localStorage.setItem(STORAGE_KEYS.LANG, currentLang);
+                } catch (_) {}
+            }
+
+            const meta = WORLD_LANGUAGES[currentLang];
+            const dict = getActiveDict();
+            const html = document.documentElement;
+            html.setAttribute("lang", currentLang);
+            html.setAttribute("dir", meta.dir);
+
+            document.title = dict.pageTitle;
+            document.getElementById("active-lang-code").textContent = currentLang.toUpperCase();
+
+            // Prominent quick-toggle pairing user's detected native language with English as constant second option
+            const secondBtnLabel = document.getElementById("second-lang-label");
+            if (currentLang !== "en") {
+                secondBtnLabel.textContent = "English";
+            } else if (nativeLangCode !== "en") {
+                secondBtnLabel.textContent = WORLD_LANGUAGES[nativeLangCode].nativeName;
+            } else {
+                secondBtnLabel.textContent = "العربية";
+            }
+
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (dict[key]) el.textContent = dict[key];
+            });
+
+            updateAppRuntimeContext();
+            refreshPaypalAccountUI();
+            switchLegalTab(activeLegalTab);
+            renderOrdersHistory();
+            renderWorldLanguagesModal();
+
+            if (currentOrderData) {
+                renderQuoteDetails();
+                if (!document.getElementById("view-step-4").classList.contains("hidden")) {
+                    renderConfirmationReceipt();
+                }
+            }
+
+            renderAutoResponder();
+            lucide.createIcons();
+        }
+
+        function toggleNativeAndEnglish() {
+            if (currentLang !== "en") {
+                applyLanguage("en", true);
+            } else {
+                const fallback = nativeLangCode !== "en" ? nativeLangCode : "ar";
+                applyLanguage(fallback, true);
+            }
+        }
+
+        function applyNativeLanguage() {
+            applyLanguage(nativeLangCode, true);
+            toggleLangModal(false);
+        }
+
+        function toggleLangModal(show) {
+            const modal = document.getElementById("lang-modal");
+            if (!modal) return;
+            if (show) {
+                renderWorldLanguagesModal();
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+            } else {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+            }
+            lucide.createIcons();
+        }
+
+        function renderWorldLanguagesModal() {
+            const grid = document.getElementById("world-languages-grid");
+            const nativeVal = document.getElementById("detected-native-value");
+            if (!grid) return;
+
+            const nativeMeta = WORLD_LANGUAGES[nativeLangCode] || WORLD_LANGUAGES.ar;
+            if (nativeVal) {
+                nativeVal.textContent = `${nativeMeta.nativeName} (${nativeMeta.englishName})`;
+            }
+
+            const orderedCodes = Array.from(new Set([
+                nativeLangCode,
+                "en",
+                ...Object.keys(WORLD_LANGUAGES)
+            ]));
+
+            grid.innerHTML = orderedCodes.map(code => {
+                const info = WORLD_LANGUAGES[code];
+                const isActive = code === currentLang;
+                const isNative = code === nativeLangCode;
+                return `
+                    <button type="button" onclick="applyLanguage('${code}', true); toggleLangModal(false);" class="p-3 rounded-2xl border text-start transition-all flex items-center justify-between gap-2 ${
+                        isActive
+                            ? "border-amber-400 bg-amber-500/15 text-white"
+                            : "border-white/10 bg-obsidian-950/80 hover:border-white/25 text-slate-200"
+                    }">
+                        <div>
+                            <div class="text-xs sm:text-sm font-black">${escapeHtml(info.nativeName)}</div>
+                            <div class="text-[11px] text-slate-400">${escapeHtml(info.englishName)}</div>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            ${isNative ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold">Native</span>` : ""}
+                            ${isActive ? `<i data-lucide="check" class="w-4 h-4 text-amber-400"></i>` : ""}
+                        </div>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function isRunningInsideWebView() {
+            const ua = navigator.userAgent || "";
+            return /wv|WebView|AppCreator24/i.test(ua) || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+        }
+
+        function updateAppRuntimeContext() {
+            const el = document.getElementById("app-runtime-context");
+            if (!el) return;
+            const inApp = isRunningInsideWebView();
+            if (WORLD_LANGUAGES[currentLang]?.dir === "rtl") {
+                el.textContent = inApp
+                    ? "أنت تستخدم MotoLink الآن داخل التطبيق؛ يمكنك أيضاً مشاركة الرابط المباشر أو رمز QR لفتحه على أي هاتف آخر."
+                    : "يعمل هذا الرابط فوراً على جميع المتصفحات (Safari على iPhone و Chrome على Android) دون تحذيرات تثبيت، مع توفر ملف APK كخيار إضافي لمستخدمي Android فقط.";
+            } else {
+                el.textContent = inApp
+                    ? "You are currently using MotoLink inside the app; share the direct link or QR code to open it on any other phone."
+                    : "Works instantly in all mobile browsers (Safari on iPhone & Chrome on Android) with zero install warnings, plus an optional APK for Android users.";
+            }
+        }
+
+        // VIN Input Live Counter (0/17) & Gentle Non-Blocking Warning
+        function handleVinInput(rawVal) {
+            const cleaned = String(rawVal || "").toUpperCase().replace(/\s+/g, "");
+            const counter = document.getElementById("vin-counter");
+            const guidance = document.getElementById("vin-guidance");
+            const dict = getActiveDict();
+
+            if (counter) {
+                counter.textContent = `${cleaned.length} / 17`;
+                if (cleaned.length === 17 && !/[IOQ]/.test(cleaned)) {
+                    counter.className = "text-[11px] font-black px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/35";
+                } else {
+                    counter.className = "text-[11px] font-black px-2 py-0.5 rounded-md bg-white/5 text-slate-400 border border-white/10";
+                }
+            }
+
+            if (!guidance) return;
+            if (!cleaned.length) {
+                guidance.textContent = dict.vinGuidanceDefault;
+                guidance.className = "text-[11px] text-slate-400";
+            } else if (/[IOQ]/.test(cleaned)) {
+                guidance.textContent = dict.vinGuidanceIOQ;
+                guidance.className = "text-[11px] text-amber-300 font-bold";
+            } else if (cleaned.length === 17) {
+                guidance.textContent = dict.vinGuidanceValid17;
+                guidance.className = "text-[11px] text-emerald-400 font-bold";
+            } else {
+                guidance.textContent = dict.vinGuidanceLength;
+                guidance.className = "text-[11px] text-amber-200";
+            }
+        }
+
+        // Owner Settings Modal & 4-Digit PIN Lock
+        function toggleOwnerModal(show) {
+            const modal = document.getElementById("owner-modal");
+            if (!modal) return;
+            if (show) {
+                if (ownerPinCode && !isOwnerUnlocked) {
+                    document.getElementById("owner-pin-lock-box").classList.remove("hidden");
+                    document.getElementById("owner-settings-body").classList.add("hidden");
+                    document.getElementById("owner-pin-unlock-input").value = "";
+                    document.getElementById("owner-pin-error").classList.add("hidden");
+                } else {
+                    document.getElementById("owner-pin-lock-box").classList.add("hidden");
+                    document.getElementById("owner-settings-body").classList.remove("hidden");
+                }
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+            } else {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+            }
+            lucide.createIcons();
+        }
+
+        function unlockOwnerPanel() {
+            const input = document.getElementById("owner-pin-unlock-input").value.trim();
+            const err = document.getElementById("owner-pin-error");
+            if (input === ownerPinCode) {
+                isOwnerUnlocked = true;
+                err.classList.add("hidden");
+                document.getElementById("owner-pin-lock-box").classList.add("hidden");
+                document.getElementById("owner-settings-body").classList.remove("hidden");
+            } else {
+                err.classList.remove("hidden");
+            }
+        }
+
+        function handleOwnerPinSetInput(val) {
+            ownerPinCode = String(val || "").replace(/\D/g, "").slice(0, 4);
+            document.getElementById("owner-pin-set-input").value = ownerPinCode;
+            isOwnerUnlocked = true;
+            persistOwnerConfig();
+        }
+
+        function handleSupportContactInput(val) {
+            ownerSupportContact = String(val || "").trim();
+            persistOwnerConfig();
+        }
+
+        function handleApkUrlInput(val) {
+            const trimmed = String(val || "").trim();
+            if (trimmed) {
+                apkDownloadUrl = trimmed;
+                const linkEl = document.getElementById("apk-download-link");
+                if (linkEl) linkEl.href = apkDownloadUrl;
+                renderQRCode();
+                persistOwnerConfig();
+            }
+        }
+
+        function handleCashLimitInput(val) {
+            const parsed = parseFloat(val);
+            ownerCashLimitUsd = (!Number.isNaN(parsed) && parsed >= 0) ? parsed : 0;
+            persistOwnerConfig();
+            if (currentOrderData) {
+                renderQuoteDetails();
+            }
+        }
+
+        function testOwnerWebhook() {
+            const isRtl = WORLD_LANGUAGES[currentLang]?.dir === "rtl";
+            if (!ownerWebhookUrl) {
+                showToast(isRtl ? "أدخل رابط Webhook أولاً قبل الاختبار." : "Please enter a Webhook URL before testing.");
+                return;
+            }
+            const samplePayload = {
+                event: "motolink_webhook_test",
+                orderId: "MLG-2026-TEST",
+                vin: "WDBUF56X58B123456",
+                part: "Test Webhook Ping",
+                paymentMethod: "paypal",
+                timestamp: new Date().toISOString()
+            };
+            fetch(ownerWebhookUrl, {
+                method: "POST",
+                headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                body: JSON.stringify(samplePayload)
+            }).then(() => {
+                showToast(isRtl ? "تم إرسال حزمة اختبار Webhook بنجاح." : "Test Webhook payload dispatched successfully.");
+            }).catch(() => {
+                showToast(isRtl ? "تمت محاولة الإرسال (قد تمنع قيود CORS قراءة الرد في المتصفح)." : "Test request sent (browser CORS may hide remote response).");
+            });
+        }
+
+        // Legal Modal & Mandatory Consent
+        function toggleLegalModal(show, tabIndex) {
+            const modal = document.getElementById("legal-modal");
+            if (!modal) return;
+            if (show) {
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+                switchLegalTab(tabIndex || activeLegalTab || 1);
+            } else {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+            }
+            lucide.createIcons();
+        }
+
+        function switchLegalTab(tabIndex) {
+            activeLegalTab = tabIndex;
+            [1, 2, 3, 4, 5].forEach(idx => {
+                const btn = document.getElementById(`legal-tab-btn-${idx}`);
+                if (!btn) return;
+                btn.className = idx === tabIndex
+                    ? "px-3 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all bg-amber-500 text-slate-950 shadow-md"
+                    : "px-3 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all bg-white/5 text-slate-300 hover:bg-white/10";
+            });
+
+            const container = document.getElementById("legal-tab-content");
+            const clause = legalClausesData[tabIndex];
+            if (!container || !clause) return;
+
+            const isRtl = WORLD_LANGUAGES[currentLang]?.dir === "rtl";
+            const title = isRtl ? clause.titleAr : clause.titleEn;
+            const points = isRtl ? clause.pointsAr : clause.pointsEn;
+
+            container.innerHTML = `
+                <div class="p-4 sm:p-5 rounded-2xl bg-obsidian-950/90 border border-white/10 space-y-3">
+                    <h4 class="text-sm sm:text-base font-black text-amber-400">${escapeHtml(title)}</h4>
+                    <div class="space-y-2.5">
+                        ${points.map(pt => `<p class="text-xs sm:text-[13px] text-slate-200 leading-relaxed">${escapeHtml(pt)}</p>`).join("")}
+                    </div>
+                </div>
+            `;
+            container.scrollTop = 0;
+        }
+
+        function handleLegalConsentChange() {
+            const chk = document.getElementById("legal-consent-checkbox");
+            const errEl = document.getElementById("legal-consent-error");
+            const boxEl = document.getElementById("legal-consent-box");
+            const ppBtn = document.getElementById("paypal-pay-btn");
+            const cashBtn = document.getElementById("cash-pay-btn");
+            const isChecked = chk ? Boolean(chk.checked) : false;
+
+            if (isChecked) {
+                if (!legalAcceptedTimestamp) legalAcceptedTimestamp = new Date().toISOString();
+                if (errEl) errEl.classList.add("hidden");
+                if (boxEl) {
+                    boxEl.classList.remove("border-rose-500/60");
+                    boxEl.classList.add("border-emerald-500/40");
+                }
+            } else {
+                legalAcceptedTimestamp = null;
+                if (boxEl) {
+                    boxEl.classList.remove("border-emerald-500/40");
+                    boxEl.classList.add("border-amber-500/30");
+                }
+            }
+
+            if (ppBtn) ppBtn.disabled = !isChecked;
+            if (cashBtn) cashBtn.disabled = !isChecked;
+        }
+
+        function acceptLegalFromModal() {
+            const chk = document.getElementById("legal-consent-checkbox");
+            if (chk) {
+                chk.checked = true;
+                handleLegalConsentChange();
+            }
+            toggleLegalModal(false);
+            showToast(WORLD_LANGUAGES[currentLang]?.dir === "rtl"
+                ? "تم تسجيل موافقتك على الشروط القانونية وسياسة الخصوصية."
+                : "Your agreement to the Legal Terms & Privacy Policy has been recorded.");
+        }
+
+        // Auto-Responder Logic
+        function initAutoResponder() {
+            arHistory = [{
+                sender: "bot",
+                text: getActiveDict().arGreeting
+            }];
+            renderAutoResponder();
+        }
+
+        function toggleAutoResponder(forceState) {
+            arOpen = typeof forceState === "boolean" ? forceState : !arOpen;
+            const panel = document.getElementById("ar-panel");
+            if (arOpen) {
+                panel.classList.remove("hidden");
+                renderAutoResponder();
+            } else {
+                panel.classList.add("hidden");
+            }
+            lucide.createIcons();
+        }
+
+        function renderAutoResponder() {
+            const dict = getActiveDict();
+            const isRtl = WORLD_LANGUAGES[currentLang]?.dir === "rtl";
+            document.getElementById("ar-launcher-label").textContent = dict.arLauncherLabel;
+            document.getElementById("ar-title-text").textContent = dict.arTitle;
+            document.getElementById("ar-status-text").textContent = dict.arStatus;
+            document.getElementById("ar-input").placeholder = isRtl ? "اكتب استفسارك هنا..." : "Type your question here...";
+
+            const chipsWrap = document.getElementById("ar-quick-chips");
+            chipsWrap.innerHTML = arQuickTopics.map(topic => {
+                const label = isRtl ? topic.labelAr : topic.labelEn;
+                return `<button type="button" onclick="sendQuickTopic('${topic.id}')" class="px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-500/40 text-[11px] font-bold text-slate-200 whitespace-nowrap transition-all">${escapeHtml(label)}</button>`;
+            }).join("");
+
+            const msgContainer = document.getElementById("ar-messages");
+            msgContainer.innerHTML = arHistory.map(item => {
+                const isBot = item.sender === "bot";
+                return `
+                    <div class="flex ${isBot ? "justify-start" : "justify-end"}">
+                        <div class="max-w-[85%] px-3.5 py-2.5 rounded-2xl leading-relaxed ${
+                            isBot
+                                ? "bg-obsidian-950/90 border border-white/10 text-slate-200"
+                                : "primary-gradient text-slate-950 font-bold"
+                        }">${escapeHtml(item.text)}</div>
+                    </div>
+                `;
+            }).join("");
+            msgContainer.scrollTop = msgContainer.scrollHeight;
+        }
+
+        function sendQuickTopic(topicId) {
+            const topic = arQuickTopics.find(t => t.id === topicId);
+            if (!topic) return;
+            const isRtl = WORLD_LANGUAGES[currentLang]?.dir === "rtl";
+            arHistory.push({ sender: "user", text: isRtl ? topic.labelAr : topic.labelEn });
+            arHistory.push({ sender: "bot", text: isRtl ? topic.replyAr : topic.replyEn });
+            renderAutoResponder();
+        }
+
+        function handleAutoResponderSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById("ar-input");
+            const text = input.value.trim();
+            if (!text) return;
+
+            arHistory.push({ sender: "user", text });
+            input.value = "";
+            renderAutoResponder();
+
+            const reply = generateBotReply(text);
+            setTimeout(() => {
+                arHistory.push({ sender: "bot", text: reply });
+                renderAutoResponder();
+            }, 350);
+        }
+
+        function generateBotReply(queryText) {
+            const q = queryText.toLowerCase();
+            const isRtl = WORLD_LANGUAGES[currentLang]?.dir === "rtl";
+            if (q.includes("paypal") || q.includes("cash") || q.includes("نقد") || q.includes("دفع") || q.includes("pay")) {
+                return arQuickTopics.find(t => t.id === "payment")[isRtl ? "replyAr" : "replyEn"];
+            }
+            if (q.includes("ship") || q.includes("custom") || q.includes("شحن") || q.includes("جمارك")) {
+                return arQuickTopics.find(t => t.id === "shipping")[isRtl ? "replyAr" : "replyEn"];
+            }
+            if (q.includes("vin") || q.includes("هيكل") || q.includes("شاصي")) {
+                return arQuickTopics.find(t => t.id === "vin")[isRtl ? "replyAr" : "replyEn"];
+            }
+            if (q.includes("iphone") || q.includes("android") || q.includes("apk") || q.includes("هاتف")) {
+                return arQuickTopics.find(t => t.id === "phones")[isRtl ? "replyAr" : "replyEn"];
+            }
+            if (q.includes("support") || q.includes("human") || q.includes("دعم") || q.includes("مسؤول")) {
+                return arQuickTopics.find(t => t.id === "human")[isRtl ? "replyAr" : "replyEn"];
+            }
+            return isRtl
+                ? `شكراً لاستفسارك. يدعم نظام MotoLink الطلب والتوصيل العالمي عبر PayPal أو نقداً مع تتبع تلقائي ورقم هيكل (VIN). وللمساعدة المباشرة يمكنك مراسلة ${ownerSupportContact || "support@motolink.global"}.`
+                : `Thanks for your message. MotoLink supports global auto-parts requests via PayPal or Cash with automated VIN matching and tracking. For direct help, reach ${ownerSupportContact || "support@motolink.global"}.`;
+        }
+
+        // Owner Commission & PayPal Calculations
+        function parsePaypalAccount(rawInput) {
+            const val = String(rawInput || "").trim();
+            if (!val) return { empty: true, valid: false, type: "none", display: "", href: "" };
+
+            const ppMeMatch = val.match(/^(?:https?:\/\/)?(?:www\.)?paypal\.me\/([A-Za-z0-9._-]+)\/?$/i);
+            if (ppMeMatch) {
+                const handle = ppMeMatch[1];
+                return { empty: false, valid: true, type: "paypalme", handle, display: `paypal.me/${handle}`, href: `https://www.paypal.me/${handle}` };
+            }
+
+            if (/^https?:\/\//i.test(val)) {
+                return { empty: false, valid: true, type: "url", display: val, href: val };
+            }
+
+            if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+                return { empty: false, valid: true, type: "email", display: val, href: "" };
+            }
+
+            return { empty: false, valid: false, type: "invalid", display: val, href: "" };
+        }
+
+        function buildPaypalCheckoutUrl(parsedPp, amountUsd, orderId) {
+            if (!parsedPp || !parsedPp.valid) return "";
+            const amt = Number(amountUsd || 0).toFixed(2);
+            if (parsedPp.type === "paypalme") {
+                return `https://www.paypal.me/${encodeURIComponent(parsedPp.handle)}/${amt}USD`;
+            }
+            if (parsedPp.type === "url") {
+                try {
+                    const u = new URL(parsedPp.href);
+                    if (orderId) u.searchParams.set("order_ref", orderId);
+                    u.searchParams.set("amount", amt);
+                    return u.toString();
+                } catch (_) {
+                    return parsedPp.href;
+                }
+            }
+            if (parsedPp.type === "email") {
+                const params = new URLSearchParams({
+                    cmd: "_xclick",
+                    business: parsedPp.display,
+                    item_name: `MotoLink Global Order ${orderId || ""}`.trim(),
+                    amount: amt,
+                    currency_code: "USD"
+                });
+                return `https://www.paypal.com/cgi-bin/webscr?${params.toString()}`;
+            }
+            return "";
+        }
+
+        function handlePaypalAccountInput(rawVal) {
+            ownerPaypalAccount = String(rawVal || "").trim();
+            persistOwnerConfig();
+            refreshPaypalAccountUI();
+        }
+
+        function handleWebhookUrlInput(rawVal) {
+            ownerWebhookUrl = String(rawVal || "").trim();
+            persistOwnerConfig();
+        }
+
+        function refreshPaypalAccountUI() {
+            const statusEl = document.getElementById("owner-paypal-status");
+            const recipientLbl = document.getElementById("paypal-recipient-label");
+            const recipientVal = document.getElementById("paypal-recipient-value");
+            const directLink = document.getElementById("paypal-direct-link");
+            const directLinkLbl = document.getElementById("paypal-direct-link-label");
+
+            const isRtl = WORLD_LANGUAGES[currentLang]?.dir === "rtl";
+            const parsed = parsePaypalAccount(ownerPaypalAccount);
+
+            if (statusEl) {
+                if (parsed.empty) {
+                    statusEl.className = "text-[11px] text-slate-400";
+                    statusEl.textContent = isRtl
+                        ? "أدخل بريد PayPal Business أو رابط paypal.me لتفعيل رابط الدفع المباشر للعملاء."
+                        : "Enter your PayPal Business email or paypal.me link to enable direct customer checkout links.";
+                } else if (parsed.valid) {
+                    statusEl.className = "text-[11px] text-emerald-400 font-bold";
+                    statusEl.textContent = isRtl
+                        ? `تم ربط حساب PayPal بنجاح: ${parsed.display}`
+                        : `PayPal account linked: ${parsed.display}`;
+                } else {
+                    statusEl.className = "text-[11px] text-amber-300 font-bold";
+                    statusEl.textContent = isRtl
+                        ? "أدخل بريداً إلكترونياً صحيحاً لـ PayPal أو رابط paypal.me/username"
+                        : "Enter a valid PayPal email or paypal.me/username URL";
+                }
+            }
+
+            if (recipientLbl) recipientLbl.textContent = isRtl ? "حساب PayPal المستلم:" : "PayPal Recipient:";
+            if (directLinkLbl) directLinkLbl.textContent = isRtl ? "فتح رابط الدفع المباشر" : "Open Direct Payment Link";
+
+            if (recipientVal && directLink) {
+                if (!parsed.empty && parsed.valid) {
+                    recipientVal.textContent = parsed.display;
+                    recipientVal.className = "text-emerald-300 font-black mx-1";
+                    const amount = currentOrderData?.latestPricing?.grossTotal || 0;
+                    const orderId = currentOrderData?.orderId || "";
+                    const href = buildPaypalCheckoutUrl(parsed, amount, orderId);
+                    if (href && amount > 0) {
+                        directLink.href = href;
+                        directLink.classList.remove("hidden");
+                        directLink.classList.add("inline-flex");
+                    } else {
+                        directLink.classList.add("hidden");
+                        directLink.classList.remove("inline-flex");
+                    }
+                } else {
+                    recipientVal.textContent = isRtl ? "غير مضبوط بعد" : "Not configured yet";
+                    recipientVal.className = "text-amber-300 font-black mx-1";
+                    directLink.classList.add("hidden");
+                    directLink.classList.remove("inline-flex");
+                }
+            }
+        }
+
+        function computeAutomatedPricing(basePartPrice, shippingCost, paymentMethod) {
+            const part = Number(basePartPrice) || 0;
+            const ship = Number(shippingCost) || 0;
+            const commission = Number((part * (ownerCommissionPct / 100)).toFixed(2));
+            const subtotalBeforeGateway = part + ship + commission;
+
+            let paypalFee = 0;
+            let grossTotal = subtotalBeforeGateway;
+
+            if (paymentMethod === "paypal") {
+                grossTotal = Number(((subtotalBeforeGateway + PAYPAL_FEE_FIXED) / (1 - PAYPAL_FEE_RATE)).toFixed(2));
+                paypalFee = Number((grossTotal - subtotalBeforeGateway).toFixed(2));
+            }
+
+            return {
+                partPrice: Number(part.toFixed(2)),
+                shippingCost: Number(ship.toFixed(2)),
+                commission: commission,
+                paypalFee: paypalFee,
+                grossTotal: Number(grossTotal.toFixed(2))
+            };
+        }
+
+        function updateOwnerSettings(pct) {
+            ownerCommissionPct = Number(pct) || 0;
+            persistOwnerConfig();
+
+            document.getElementById("owner-commission-val").textContent = `${ownerCommissionPct}%`;
+            document.getElementById("sim-comm-pct-label").textContent = `${ownerCommissionPct}%`;
+
+            const sim = computeAutomatedPricing(100, 25, "paypal");
+            document.getElementById("sim-base-cost").textContent = `$${(sim.partPrice + sim.shippingCost).toFixed(2)}`;
+            document.getElementById("sim-comm-amount").textContent = `$${sim.commission.toFixed(2)}`;
+            document.getElementById("sim-paypal-fee").textContent = `$${sim.paypalFee.toFixed(2)}`;
+            document.getElementById("sim-gross-total").textContent = `$${sim.grossTotal.toFixed(2)}`;
+
+            if (currentOrderData) {
+                renderQuoteDetails();
+            }
+        }
+
+        // Step Navigation
+        function goToStep(stepNum) {
+            [1, 2, 3, 4].forEach(n => {
+                document.getElementById(`view-step-${n}`).classList.toggle("hidden", n !== stepNum);
+                const pill = document.getElementById(`step-pill-${n}`);
+                pill.className = "rounded-2xl px-3 py-2.5 flex items-center gap-2 text-xs transition-all border ";
+                if (n < stepNum) {
+                    pill.className += "step-pill-done font-extrabold";
+                } else if (n === stepNum) {
+                    pill.className += "step-pill-active font-extrabold";
+                } else {
+                    pill.className += "bg-obsidian-900/70 border-white/10 text-slate-400 font-bold";
+                }
+            });
+            lucide.createIcons();
+        }
+
+        function fillDemoRequest() {
+            document.getElementById("vin-input").value = "WDBUF56X58B123456";
+            handleVinInput("WDBUF56X58B123456");
+            document.getElementById("part-input").value = "Water Pump Assembly";
+            document.getElementById("dest-input").value = "Bahrain - Manama";
+            document.getElementById("grade-pref-select").value = "oem";
+            document.getElementById("contact-input").value = "driver@example.com";
+            showToast(getActiveDict().toastDemoFilled);
+        }
+
+        function decodeVinHeuristic(vin) {
+            const prefix = vin.slice(0, 3).toUpperCase();
+            const map = {
+                WDB: "Mercedes-Benz Sedan (EU Spec)",
+                WBA: "BMW Executive Series (EU Spec)",
+                WVW: "Volkswagen Passenger Vehicle",
+                JTD: "Toyota Global Series (JP Spec)",
+                JHM: "Honda Global Series (JP Spec)",
+                KMH: "Hyundai Global Series",
+                "1FA": "Ford Global Series (US Spec)",
+                "5YJ": "Tesla EV Platform"
+            };
+            return map[prefix] || `Global Vehicle (${vin.slice(0, 6) || "VIN"})`;
+        }
+
+        async function decodeVinRealApi(vin) {
+            const cleanVin = String(vin || "").trim().toUpperCase();
+            if (cleanVin.length < 8) return decodeVinHeuristic(cleanVin);
+            try {
+                const ctrl = new AbortController();
+                const timer = setTimeout(() => ctrl.abort(), 4500);
+                const res = await fetch(`https://vpic.nhtsa.dot.gov/api/vehicles/decodevinvalues/${encodeURIComponent(cleanVin)}?format=json`, {
+                    signal: ctrl.signal
+                });
+                clearTimeout(timer);
+                if (!res.ok) return decodeVinHeuristic(cleanVin);
+                const data = await res.json();
+                const r = data && Array.isArray(data.Results) ? data.Results[0] : null;
+                if (!r) return decodeVinHeuristic(cleanVin);
+                const parts = [r.ModelYear, r.Make, r.Model].filter(v => v && String(v).trim() && String(v).trim() !== "Not Applicable");
+                if (!parts.length) return decodeVinHeuristic(cleanVin);
+                const extras = [
+                    r.BodyClass && r.BodyClass !== "Not Applicable" ? r.BodyClass.split("(")[0].trim() : "",
+                    r.DisplacementL && r.DisplacementL !== "Not Applicable" ? `${Number(r.DisplacementL).toFixed(1)}L` : "",
+                    r.FuelTypePrimary && r.FuelTypePrimary !== "Not Applicable" ? r.FuelTypePrimary : ""
+                ].filter(Boolean);
+                return extras.length ? `${parts.join(" ")} (${extras.join(" • ")})` : parts.join(" ");
+            } catch (_) {
+                return decodeVinHeuristic(cleanVin);
+            }
+        }
+
+        function startAutomatedPipeline(e) {
+            e.preventDefault();
+            const vin = document.getElementById("vin-input").value.trim().toUpperCase();
+            const part = document.getElementById("part-input").value.trim();
+            const dest = document.getElementById("dest-input").value.trim();
+            const gradePref = document.getElementById("grade-pref-select").value || "oem";
+            const contact = document.getElementById("contact-input").value.trim();
+
+            const seed = (vin + part + dest).split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+            const oemBase = 85 + (seed % 95);
+            const afterBase = Math.max(45, Math.round(oemBase * 0.72));
+            const shipCost = 18 + (seed % 24);
+            const shortCode = String(1000 + (seed * 73) % 8999);
+
+            currentOrderData = {
+                orderId: `MLG-2026-${shortCode}`,
+                trackingId: "EXP-" + (100000000 + (seed * 9173) % 899999999) + "GL",
+                vin,
+                decodedVehicle: `${decodeVinHeuristic(vin)} • ${vin}`,
+                part,
+                destination: dest,
+                contact,
+                oemBase,
+                afterBase,
+                shipCost,
+                paymentMethod: "paypal",
+                legalAcceptedAt: legalAcceptedTimestamp
+            };
+
+            selectPartGrade(gradePref === "aftermarket" ? "aftermarket" : "oem");
+            selectPaymentMethod("paypal");
+            handleLegalConsentChange();
+            goToStep(2);
+            decodeVinRealApi(vin).then(realLabel => {
+                if (currentOrderData && currentOrderData.vin === vin && realLabel) {
+                    currentOrderData.decodedVehicle = `${realLabel} • ${vin}`;
+                    const sumVeh = document.getElementById("sum-vehicle-val");
+                    if (sumVeh) sumVeh.textContent = currentOrderData.decodedVehicle;
+                }
+            });
+            runPipelineAnimation();
+        }
+
+        function runPipelineAnimation() {
+            const isRtl = WORLD_LANGUAGES[currentLang]?.dir === "rtl";
+            const tasks = [1, 2, 3, 4];
+            tasks.forEach(t => {
+                document.getElementById(`proc-task-${t}`).classList.add("opacity-50");
+                document.getElementById(`proc-badge-${t}`).textContent = "...";
+                document.getElementById(`proc-badge-${t}`).className = "text-xs font-extrabold text-slate-500";
+            });
+
+            tasks.forEach((t, idx) => {
+                setTimeout(() => {
+                    const row = document.getElementById(`proc-task-${t}`);
+                    const badge = document.getElementById(`proc-badge-${t}`);
+                    row.classList.remove("opacity-50");
+                    row.classList.add("border-emerald-500/35");
+                    badge.className = "text-xs font-black text-emerald-400";
+                    badge.textContent = isRtl ? "مكتمل ✓" : "DONE ✓";
+
+                    if (t === 4) {
+                        setTimeout(() => {
+                            renderQuoteDetails();
+                            goToStep(3);
+                        }, 450);
+                    }
+                }, (idx + 1) * 550);
+            });
+        }
+
+        function selectPartGrade(grade) {
+            selectedGrade = grade;
+            const oemBtn = document.getElementById("opt-oem");
+            const afterBtn = document.getElementById("opt-aftermarket");
+
+            if (grade === "oem") {
+                oemBtn.className = "p-4 rounded-2xl border-2 border-amber-400 bg-amber-500/10 text-start transition-all";
+                afterBtn.className = "p-4 rounded-2xl border border-white/10 bg-obsidian-950/70 hover:border-white/25 text-start transition-all";
+            } else {
+                afterBtn.className = "p-4 rounded-2xl border-2 border-amber-400 bg-amber-500/10 text-start transition-all";
+                oemBtn.className = "p-4 rounded-2xl border border-white/10 bg-obsidian-950/70 hover:border-white/25 text-start transition-all";
+            }
+            renderQuoteDetails();
+        }
+
+        function isCashLockedForCurrentQuote() {
+            if (!currentOrderData || ownerCashLimitUsd <= 0) return false;
+            const basePrice = selectedGrade === "oem" ? currentOrderData.oemBase : currentOrderData.afterBase;
+            const cashPricing = computeAutomatedPricing(basePrice, currentOrderData.shipCost, "cash");
+            return cashPricing.grossTotal > ownerCashLimitUsd;
+        }
+
+        function selectPaymentMethod(method) {
+            const cashLocked = isCashLockedForCurrentQuote();
+            selectedPaymentMethod = (method === "cash" && !cashLocked) ? "cash" : "paypal";
+            if (currentOrderData) {
+                currentOrderData.paymentMethod = selectedPaymentMethod;
+            }
+
+            const ppTab = document.getElementById("pay-tab-paypal");
+            const cashTab = document.getElementById("pay-tab-cash");
+            const ppBox = document.getElementById("checkout-paypal-box");
+            const cashBox = document.getElementById("checkout-cash-box");
+            const ppFeeRow = document.getElementById("inv-paypal-row");
+
+            cashTab.disabled = cashLocked;
+
+            if (selectedPaymentMethod === "paypal") {
+                ppTab.className = "p-3.5 rounded-2xl border-2 border-amber-400 bg-amber-500/10 text-start transition-all flex items-center justify-between";
+                cashTab.className = "p-3.5 rounded-2xl border border-white/10 bg-obsidian-950/70 hover:border-white/25 text-start transition-all flex items-center justify-between disabled:opacity-45 disabled:cursor-not-allowed";
+                ppBox.classList.remove("hidden");
+                cashBox.classList.add("hidden");
+                ppFeeRow.classList.remove("hidden");
+            } else {
+                cashTab.className = "p-3.5 rounded-2xl border-2 border-emerald-400 bg-emerald-500/10 text-start transition-all flex items-center justify-between disabled:opacity-45 disabled:cursor-not-allowed";
+                ppTab.className = "p-3.5 rounded-2xl border border-white/10 bg-obsidian-950/70 hover:border-white/25 text-start transition-all flex items-center justify-between";
+                cashBox.classList.remove("hidden");
+                ppBox.classList.add("hidden");
+                ppFeeRow.classList.add("hidden");
+            }
+
+            renderQuoteDetails();
+            lucide.createIcons();
+        }
+
+        function renderQuoteDetails() {
+            if (!currentOrderData) return;
+            const isRtl = WORLD_LANGUAGES[currentLang]?.dir === "rtl";
+            const dict = getActiveDict();
+
+            document.getElementById("sum-vehicle-val").textContent = currentOrderData.decodedVehicle;
+            document.getElementById("sum-part-val").textContent = currentOrderData.part;
+            document.getElementById("sum-dest-val").textContent = currentOrderData.destination;
+
+            document.getElementById("price-oem-tag").textContent = `$${currentOrderData.oemBase.toFixed(2)}`;
+            document.getElementById("price-after-tag").textContent = `$${currentOrderData.afterBase.toFixed(2)}`;
+
+            const basePrice = selectedGrade === "oem" ? currentOrderData.oemBase : currentOrderData.afterBase;
+            const cashLocked = isCashLockedForCurrentQuote();
+            const cashTab = document.getElementById("pay-tab-cash");
+            const cashSubEl = document.getElementById("pay-cash-sub-el");
+
+            if (cashTab) cashTab.disabled = cashLocked;
+            if (cashLocked && selectedPaymentMethod === "cash") {
+                selectedPaymentMethod = "paypal";
+                currentOrderData.paymentMethod = "paypal";
+                document.getElementById("checkout-paypal-box").classList.remove("hidden");
+                document.getElementById("checkout-cash-box").classList.add("hidden");
+                document.getElementById("inv-paypal-row").classList.remove("hidden");
+            }
+
+            if (cashSubEl) {
+                if (cashLocked) {
+                    cashSubEl.textContent = isRtl
+                        ? `مقفل تلقائياً لتجاوز الحد النقدي ($${ownerCashLimitUsd.toFixed(0)} USD)`
+                        : `Locked automatically: exceeds Cash limit ($${ownerCashLimitUsd.toFixed(0)} USD)`;
+                    cashSubEl.className = "text-[11px] text-rose-400 font-bold";
+                } else {
+                    cashSubEl.textContent = dict.payCashSub;
+                    cashSubEl.className = "text-[11px] text-slate-400";
+                }
+            }
+
+            const pricing = computeAutomatedPricing(basePrice, currentOrderData.shipCost, selectedPaymentMethod);
+            currentOrderData.latestPricing = pricing;
+
+            const gradeLabel = selectedGrade === "oem"
+                ? (isRtl ? "أصلي وكالة (Genuine OEM)" : "Genuine OEM")
+                : (isRtl ? "بديل معتمد (Certified Tier-1)" : "Certified Tier-1");
+
+            document.getElementById("inv-part-val").textContent = `$${pricing.partPrice.toFixed(2)} (${gradeLabel})`;
+            document.getElementById("inv-ship-val").textContent = `$${pricing.shippingCost.toFixed(2)}`;
+            document.getElementById("inv-fee-val").textContent = `$${pricing.commission.toFixed(2)} (${ownerCommissionPct}%)`;
+            document.getElementById("inv-paypal-fee-val").textContent = `$${pricing.paypalFee.toFixed(2)}`;
+            document.getElementById("inv-total-val").textContent = `$${pricing.grossTotal.toFixed(2)} USD`;
+
+            refreshPaypalAccountUI();
+        }
+
+        function processCheckout(method) {
+            const consentChk = document.getElementById("legal-consent-checkbox");
+            const consentErr = document.getElementById("legal-consent-error");
+            const consentBox = document.getElementById("legal-consent-box");
+            const dict = getActiveDict();
+
+            if (!consentChk || !consentChk.checked) {
+                if (consentErr) consentErr.classList.remove("hidden");
+                if (consentBox) {
+                    consentBox.classList.remove("border-amber-500/30");
+                    consentBox.classList.add("border-rose-500/70");
+                }
+                showToast(dict.legalConsentRequiredMsg);
+                return;
+            }
+
+            if (!legalAcceptedTimestamp) {
+                legalAcceptedTimestamp = new Date().toISOString();
+            }
+
+            const cashLocked = isCashLockedForCurrentQuote();
+            const activeMethod = (method === "cash" && !cashLocked) ? "cash" : "paypal";
+            selectedPaymentMethod = activeMethod;
+            if (currentOrderData) {
+                currentOrderData.paymentMethod = activeMethod;
+                currentOrderData.legalAcceptedAt = legalAcceptedTimestamp;
+            }
+
+            const activeBtn = document.getElementById(activeMethod === "cash" ? "cash-pay-btn" : "paypal-pay-btn");
+            const originalHTML = activeBtn.innerHTML;
+            activeBtn.disabled = true;
+            const isRtl = WORLD_LANGUAGES[currentLang]?.dir === "rtl";
+            const busyLabel = activeMethod === "cash"
+                ? (isRtl ? "جارٍ تسجيل الطلب النقدي..." : "Confirming Cash Order...")
+                : (isRtl ? "جارٍ تجهيز الدفع عبر PayPal..." : "Preparing PayPal Checkout...");
+            activeBtn.innerHTML = `<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i><span>${busyLabel}</span>`;
+            lucide.createIcons();
+
+            // Do not auto-redirect to PayPal on estimated prices; send real quote request first.
+
+            setTimeout(() => {
+                activeBtn.disabled = false;
+                activeBtn.innerHTML = originalHTML;
+                lucide.createIcons();
+
+                renderConfirmationReceipt();
+                saveOrderToHistory();
+                dispatchOrderWebhookIfConfigured();
+                goToStep(4);
+                showToast(dict.toastPaymentDone);
+            }, 900);
+        }
+
+        function dispatchOrderWebhookIfConfigured() {
+            if (!ownerWebhookUrl || !currentOrderData) return;
+            const payload = {
+                orderId: currentOrderData.orderId,
+                trackingId: currentOrderData.trackingId,
+                vin: currentOrderData.vin,
+                vehicle: currentOrderData.decodedVehicle,
+                part: currentOrderData.part,
+                grade: selectedGrade,
+                destination: currentOrderData.destination,
+                contact: currentOrderData.contact,
+                paymentMethod: currentOrderData.paymentMethod || selectedPaymentMethod,
+                legalConsentAccepted: true,
+                legalAcceptedAt: currentOrderData.legalAcceptedAt || legalAcceptedTimestamp || new Date().toISOString(),
+                pricing: currentOrderData.latestPricing || null,
+                receiptText: lastReceiptText,
+                timestamp: new Date().toISOString()
+            };
+
+            try {
+                fetch(ownerWebhookUrl, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                    body: JSON.stringify(payload),
+                    keepalive: true
+                }).catch(() => {});
+            } catch (_) {}
+        }
+
+        function renderConfirmationReceipt() {
+            if (!currentOrderData || !currentOrderData.latestPricing) return;
+
+            document.getElementById("conf-order-id").textContent = currentOrderData.orderId;
+            document.getElementById("conf-tracking-id").textContent = currentOrderData.trackingId;
+
+            const p = currentOrderData.latestPricing;
+            const isRtl = WORLD_LANGUAGES[currentLang]?.dir === "rtl";
+            const gradeLabel = selectedGrade === "oem"
+                ? (isRtl ? "أصلي (Genuine OEM)" : "Genuine OEM")
+                : (isRtl ? "بديل معتمد (Certified Tier-1)" : "Certified Tier-1");
+
+            const activePayMethod = currentOrderData.paymentMethod || selectedPaymentMethod;
+            const methodLabel = activePayMethod === "cash"
+                ? (isRtl ? "نقداً عند الاستلام (Cash)" : "Cash on Delivery")
+                : "PayPal";
+
+            const parsedPp = parsePaypalAccount(ownerPaypalAccount);
+            const ppLink = activePayMethod === "paypal"
+                ? buildPaypalCheckoutUrl(parsedPp, p.grossTotal, currentOrderData.orderId)
+                : "";
+            const consentTs = currentOrderData.legalAcceptedAt || legalAcceptedTimestamp || new Date().toISOString();
+
+            const confPpWrap = document.getElementById("conf-paypal-action-wrap");
+            const confPpBtn = document.getElementById("conf-paypal-btn");
+            const confPpBtnText = document.getElementById("conf-paypal-btn-text");
+            if (activePayMethod === "paypal" && ppLink && confPpWrap && confPpBtn) {
+                confPpBtn.href = ppLink;
+                if (confPpBtnText) {
+                    confPpBtnText.textContent = isRtl
+                        ? `الدفع الآن عبر PayPal ($${p.grossTotal.toFixed(2)} USD)`
+                        : `Pay Now via PayPal ($${p.grossTotal.toFixed(2)} USD)`;
+                }
+                confPpWrap.classList.remove("hidden");
+            } else if (confPpWrap) {
+                confPpWrap.classList.add("hidden");
+            }
+
+            if (isRtl) {
+                const lines = [
+                    "🧾 طلب تسعيرة قطعة غيار (قيد المراجعة) - MotoLink Global",
+                    "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
+                    `• رقم الطلب: ${currentOrderData.orderId}`,
+                    `• رقم التتبع الدولي: ${currentOrderData.trackingId}`,
+                    `• المركبة: ${currentOrderData.decodedVehicle}`,
+                    `• رقم الهيكل (VIN): ${currentOrderData.vin}`,
+                    `• القطعة المطلوبة: ${currentOrderData.part} [${gradeLabel}]`,
+                    `• وجهة التوصيل: ${currentOrderData.destination}`,
+                    `• طريقة الدفع المعتمدة: ${methodLabel}`
+                ];
+                if (activePayMethod === "paypal" && parsedPp.valid && !parsedPp.empty) {
+                    lines.push(`• حساب PayPal المستلم: ${parsedPp.display}`);
+                    if (ppLink) lines.push(`• رابط دفع PayPal: ${ppLink}`);
+                }
+                lines.push(`• التكلفة التقديرية المبدئية: $${p.grossTotal.toFixed(2)} USD (يُعتمد السعر النهائي بعد رد المورد)`);
+                lines.push(`• قناة إشعارات التتبع: ${currentOrderData.contact}`);
+                lines.push(`• توثيق الموافقة القانونية: معتمد (${consentTs})`);
+                lines.push("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+                lastReceiptText = lines.join("\n");
+            } else {
+                const lines = [
+                    "🧾 Spare Part Quote Request (Pending Verification) - MotoLink Global",
+                    "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
+                    `• Order ID: ${currentOrderData.orderId}`,
+                    `• Express Tracking: ${currentOrderData.trackingId}`,
+                    `• Vehicle: ${currentOrderData.decodedVehicle}`,
+                    `• VIN: ${currentOrderData.vin}`,
+                    `• Matched Part: ${currentOrderData.part} [${gradeLabel}]`,
+                    `• Destination: ${currentOrderData.destination}`,
+                    `• Payment Method: ${methodLabel}`
+                ];
+                if (activePayMethod === "paypal" && parsedPp.valid && !parsedPp.empty) {
+                    lines.push(`• PayPal Recipient: ${parsedPp.display}`);
+                    if (ppLink) lines.push(`• PayPal Checkout Link: ${ppLink}`);
+                }
+                lines.push(`• Preliminary Estimate: $${p.grossTotal.toFixed(2)} USD (Final price confirmed after supplier check)`);
+                lines.push(`• Tracking Notifications: ${currentOrderData.contact}`);
+                lines.push(`• Legal Terms Consent: Accepted (${consentTs})`);
+                lines.push("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+                lastReceiptText = lines.join("\n");
+            }
+
+            document.getElementById("receipt-box").textContent = lastReceiptText;
+        }
+
+        // Order History & Tracking Lookup ("My Orders")
+        function loadOrdersHistory() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.ORDERS_HISTORY);
+                ordersHistory = raw ? JSON.parse(raw) : [];
+                if (!Array.isArray(ordersHistory)) ordersHistory = [];
+            } catch (_) {
+                ordersHistory = [];
+            }
+            updateOrdersBadge();
+        }
+
+        function saveOrderToHistory() {
+            if (!currentOrderData) return;
+            const entry = {
+                orderId: currentOrderData.orderId,
+                trackingId: currentOrderData.trackingId,
+                vin: currentOrderData.vin,
+                vehicle: currentOrderData.decodedVehicle,
+                part: currentOrderData.part,
+                grade: selectedGrade,
+                destination: currentOrderData.destination,
+                contact: currentOrderData.contact,
+                paymentMethod: currentOrderData.paymentMethod || selectedPaymentMethod,
+                grossTotal: currentOrderData.latestPricing?.grossTotal || 0,
+                receiptText: lastReceiptText,
+                createdAt: new Date().toISOString()
+            };
+            ordersHistory = [entry, ...ordersHistory.filter(o => o.orderId !== entry.orderId)].slice(0, 50);
+            try {
+                localStorage.setItem(STORAGE_KEYS.ORDERS_HISTORY, JSON.stringify(ordersHistory));
+            } catch (_) {}
+            saveOrderToSupabase(entry);
+            updateOrdersBadge();
+            renderOrdersHistory();
+        }
+
+        function updateOrdersBadge() {
+            const badge = document.getElementById("orders-count-badge");
+            if (badge) badge.textContent = String(ordersHistory.length);
+        }
+
+        function toggleOrdersModal(show) {
+            const modal = document.getElementById("orders-modal");
+            if (!modal) return;
+            if (show) {
+                renderOrdersHistory();
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+            } else {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+            }
+            lucide.createIcons();
+        }
+
+        function renderOrdersHistory() {
+            const list = document.getElementById("orders-history-list");
+            const searchInput = document.getElementById("order-search-input");
+            if (!list) return;
+
+            const isRtl = WORLD_LANGUAGES[currentLang]?.dir === "rtl";
+            document.getElementById("orders-modal-title").textContent = isRtl ? "طلباتي وتتبع الشحنات" : "My Orders & Tracking Lookup";
+            document.getElementById("orders-modal-sub").textContent = isRtl
+                ? "ابحث برقم الطلب أو رقم الهيكل (VIN) واستعرض الإيصالات المحفوظة محلياً"
+                : "Search by Order ID or VIN and inspect locally saved receipts";
+            document.getElementById("clear-orders-label").textContent = isRtl ? "مسح السجل" : "Clear History";
+            if (searchInput) {
+                searchInput.placeholder = isRtl
+                    ? "ابحث برقم الطلب (MLG-...) أو رقم الهيكل (VIN)..."
+                    : "Search by Order ID (MLG-...) or VIN...";
+            }
+
+            const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+            const filtered = !q
+                ? ordersHistory
+                : ordersHistory.filter(item =>
+                    String(item.orderId || "").toLowerCase().includes(q) ||
+                    String(item.trackingId || "").toLowerCase().includes(q) ||
+                    String(item.vin || "").toLowerCase().includes(q) ||
+                    String(item.part || "").toLowerCase().includes(q)
+                );
+
+            if (!filtered.length) {
+                list.innerHTML = `<div class="p-6 rounded-2xl bg-obsidian-950/80 border border-white/10 text-center text-xs sm:text-sm text-slate-400">${
+                    isRtl ? "لا توجد طلبات محفوظة مطابقة للبحث حالياً." : "No matching saved orders found yet."
+                }</div>`;
+                return;
+            }
+
+            list.innerHTML = filtered.map((ord, idx) => `
+                <div class="p-4 rounded-2xl bg-obsidian-950/90 border border-white/10 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="text-xs font-black text-amber-300 font-mono">${escapeHtml(ord.orderId)}</span>
+                            <span class="mx-1.5 text-slate-600">•</span>
+                            <span class="text-xs font-black text-emerald-400 font-mono">${escapeHtml(ord.trackingId)}</span>
+                        </div>
+                        <span class="text-xs font-black text-white">$${Number(ord.grossTotal || 0).toFixed(2)} USD</span>
+                    </div>
+                    <div class="text-xs text-slate-300 font-bold">${escapeHtml(ord.part)} — <span class="text-cyan-300">${escapeHtml(ord.destination)}</span></div>
+                    <div class="text-[11px] text-slate-400 font-mono">VIN: ${escapeHtml(ord.vin)} • ${escapeHtml((ord.paymentMethod || "paypal").toUpperCase())}</div>
+                    <details class="text-[11px] text-slate-300">
+                        <summary class="cursor-pointer text-amber-300 font-bold select-none">${isRtl ? "عرض الإيصال الكامل" : "View Full Receipt"}</summary>
+                        <pre class="mt-2 p-3 rounded-xl bg-black/50 border border-white/10 whitespace-pre-wrap font-mono text-[11px]">${escapeHtml(ord.receiptText || "")}</pre>
+                    </details>
+                    <div class="flex flex-wrap items-center gap-2 pt-1">
+                        <button type="button" onclick="copySavedReceipt(${idx})" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-[11px] font-extrabold text-white inline-flex items-center gap-1">
+                            <i data-lucide="copy" class="w-3.5 h-3.5 text-amber-400"></i>
+                            <span>${isRtl ? "نسخ الإيصال" : "Copy Receipt"}</span>
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+            lucide.createIcons();
+        }
+
+        function copySavedReceipt(index) {
+            const ord = ordersHistory[index];
+            if (!ord || !ord.receiptText) return;
+            copyToClipboard(ord.receiptText);
+        }
+
+        function clearOrdersHistory() {
+            ordersHistory = [];
+            try {
+                localStorage.removeItem(STORAGE_KEYS.ORDERS_HISTORY);
+            } catch (_) {}
+            updateOrdersBadge();
+            renderOrdersHistory();
+            showToast(WORLD_LANGUAGES[currentLang]?.dir === "rtl" ? "تم مسح سجل الطلبات المحلي." : "Local order history cleared.");
+        }
+
+        function resetAutomatedFlow() {
+            document.getElementById("automated-form").reset();
+            handleVinInput("");
+            const consentChk = document.getElementById("legal-consent-checkbox");
+            if (consentChk) consentChk.checked = false;
+            handleLegalConsentChange();
+            currentOrderData = null;
+            selectPaymentMethod("paypal");
+            goToStep(1);
+        }
+
+        // Clipboard & Toast Helpers
+        function copyReceipt() {
+            if (!lastReceiptText) return;
+            copyToClipboard(lastReceiptText);
+        }
+
+        function copyAppLink() {
+            copyToClipboard(window.location.href || apkDownloadUrl);
+        }
+
+        function copyToClipboard(text) {
+            const dict = getActiveDict();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => showToast(dict.toastCopied)).catch(() => fallbackCopy(text, dict.toastCopied));
+            } else {
+                fallbackCopy(text, dict.toastCopied);
+            }
+        }
+
+        function fallbackCopy(text, msg) {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); } catch (_) {}
+            document.body.removeChild(ta);
+            showToast(msg);
+        }
+
+        let toastTimer = null;
+        function showToast(message) {
+            const box = document.getElementById("toast-box");
+            const msgEl = document.getElementById("toast-message");
+            msgEl.textContent = message;
+            box.classList.remove("hidden");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add("hidden");
+            }, 3200);
+        }
+
+        function renderQRCode() {
+            const container = document.getElementById("app-qrcode");
+            if (!container || typeof qrcode === "undefined") return;
+            try {
+                const qr = qrcode(0, "M");
+                qr.addData(apkDownloadUrl);
+                qr.make();
+                container.innerHTML = qr.createSvgTag({ scalable: true, margin: 0 });
+                const svg = container.querySelector("svg");
+                if (svg) {
+                    svg.setAttribute("width", "92");
+                    svg.setAttribute("height", "92");
+                }
+            } catch (_) {
+                container.innerHTML = `<span class="text-[10px] font-bold text-slate-600">MotoLink</span>`;
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+</html>
