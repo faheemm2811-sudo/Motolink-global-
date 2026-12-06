@@ -205,7 +205,7 @@
                 <!-- PayPal Account / PayPal.me Configuration -->
                 <div class="space-y-1.5">
                     <label for="owner-paypal-input" class="block text-xs sm:text-sm font-bold text-slate-200">حساب أو رابط PayPal الخاص بك (Business Email / PayPal.Me)</label>
-                    <input id="owner-paypal-input" type="text" oninput="handlePaypalAccountInput(this.value)" placeholder="مثال: payments@motolink.global أو paypal.me/MotoLinkGlobal" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400" />
+                    <input id="owner-paypal-input" type="text" oninput="handlePaypalAccountInput(this.value)" placeholder="مثال: payments@motolink.global" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400" />
                     <p id="owner-paypal-status" class="text-[11px] text-slate-400">سيتم توليد رابط دفع مباشر بالمبلغ الإجمالي ومرجع الطلب تلقائياً عند اختيار PayPal.</p>
                 </div>
 
@@ -413,7 +413,7 @@
                 </h1>
 
                 <p data-i18n="heroDesc" class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
-                    أدخل رقم هيكل مركبتك (VIN) والقطعة المطلوبة ووجهة التوصيل في أي دولة؛ سيقوم نظامنا الآلي بمطابقة القطعة وحساب الشحن الدولي وتجهيز الدفع الفوري عبر PayPal أو نقداً خلال ثوانٍ.
+                    أدخل رقم هيكل مركبتك (VIN) والقطعة المطلوبة ووجهة التوصيل في أي دولة؛ سيقوم نظامنا الآلي بمطابقة القطعة وحساب الشحن الدولي وتجهيز الدفع الآمن بالبطاقات العالمية أو نقداً عند الاستلام.
                 </p>
 
                 <!-- Zero-Friction Web-First & Home Screen Guide Pill -->
@@ -751,6 +751,16 @@
                         </a>
                     </div>
 
+
+                    <!-- Global Card Purchase via Amazon Associates -->
+                    <div id="conf-amazon-action-wrap" class="max-w-lg mx-auto mt-3">
+                        <a id="conf-amazon-btn" href="https://www.amazon.com/s?k=auto+spare+parts&i=automotive&tag=motolinkglobal-20" target="_blank" rel="noopener noreferrer nofollow" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-obsidian-950 font-black text-sm shadow-lg flex items-center justify-center gap-2 transition-all">
+                            <span id="conf-amazon-btn-text">شراء عالمي بالبطاقة عبر Amazon (بحث متوافق مع السيارة)</span>
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </a>
+                        <p id="conf-amazon-disclosure" class="text-[10px] text-slate-500 mt-1.5 text-center">بصفتنا شريكاً لبرنامج أمازون (Amazon Associate)، قد نربح عمولة من المشتريات المؤهلة.</p>
+                    </div>
+
                     <pre id="receipt-box" class="max-w-lg mx-auto p-4 rounded-2xl bg-obsidian-950 border border-white/10 text-start text-xs text-slate-300 whitespace-pre-wrap leading-relaxed font-mono"></pre>
 
                     <div class="flex flex-wrap items-center justify-center gap-3">
@@ -878,8 +888,8 @@
     </footer>
 
     <!-- Floating Interactive Support Auto-Responder Widget -->
-    <div id="ar-widget" class="fixed bottom-5 end-5 z-50 flex flex-col items-end gap-3">
-        <div id="ar-panel" class="hidden glass-card w-[92vw] max-w-sm rounded-3xl border border-amber-500/35 shadow-2xl overflow-hidden flex flex-col max-h-[75vh]">
+    <div id="ar-widget" class="fixed bottom-5 inset-x-3 sm:inset-x-auto sm:end-5 z-50 flex flex-col items-end gap-3">
+        <div id="ar-panel" class="hidden glass-card w-full sm:w-96 max-w-sm mx-auto sm:mx-0 rounded-3xl border border-amber-500/35 shadow-2xl overflow-hidden flex flex-col max-h-[75vh]">
             <div class="px-4 py-3.5 bg-obsidian-900/95 border-b border-white/10 flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
                     <div class="w-9 h-9 rounded-2xl primary-gradient text-slate-950 flex items-center justify-center shadow-md">
@@ -1111,9 +1121,9 @@
                 quoteDisclaimersNote: "إخلاء مسؤولية المطابقة والجمارك: تعتمد المطابقة الفنية على صحة رقم الهيكل (VIN) المُدخل، ولا تشمل الأسعار الرسوم الجمركية أو ضرائب الاستيراد المحلية في بلد الوصول.",
                 btnPayPaypal: "• إرسال الطلب (الدفع ببطاقة عالمية بعد التسعير)",
                 btnConfirmCash: "إرسال الطلب (الدفع نقداً عند الاستلام)",
-                paypalTrustNote: "حماية المشتري من PayPal • يتم توجيه الطلب للمورد آلياً فور تأكيد الدفع",
-                cashTrustNote: "خيار الدفع النقدي (Cash) متاح بجانب PayPal دون أي خيارات دفع أخرى",
-                cashCrossBorderNote: "ملاحظة الدفع النقدي: يُفضّل الدفع عبر PayPal للطلبات العابرة للحدود، ويُتاح الدفع النقدي (Cash) وفق الحد المعتمد وإمكانية التسليم المباشر.",
+                paypalTrustNote: "يتم التحقق من توفر القطعة وسعرها الحقيقي أولاً ثم إرسال رابط الدفع الآمن بالبطاقة",
+                cashTrustNote: "خيار الدفع النقدي (Cash) متاح بجانب بطاقات الدفع العالمية",
+                cashCrossBorderNote: "ملاحظة الدفع النقدي: يُفضّل الدفع بالبطاقات العالمية للطلبات الدولية، ويُتاح الدفع النقدي (Cash) وفق الحد المعتمد وإمكانية التسليم المباشر.",
                 legalConsentText: "أقرّ وأوافق على",
                 legalLinkTerms: "نطاق الخدمة",
                 legalComma1: "، و",
@@ -1125,7 +1135,7 @@
                 legalModalSub: "الإطار القانوني المنظّم لخدمة الوساطة العالمية والطلبات الآلية في MotoLink Global",
                 legalTab1Short: "1. نطاق خدمة الوساطة",
                 legalTab2Short: "2. مسؤولية VIN والمطابقة",
-                legalTab3Short: "3. الدفع (PayPal ونقداً) والاسترجاع",
+                legalTab3Short: "3. الدفع (البطاقات ونقداً) والاسترجاع",
                 legalTab4Short: "4. الجمارك وضرائب الاستيراد",
                 legalTab5Short: "5. الخصوصية وحماية البيانات",
                 legalAdvisorNotice: "تنويه قانوني: صيغت هذه البنود وفق معايير التجارة الإلكترونية وخدمات الوساطة اللوجستية العالمية، ويُوصى بمراجعتها واعتمادها من قِبل مستشار قانوني مرخص في نطاق الاختصاص القضائي لمشغّل الخدمة.",
@@ -1139,7 +1149,7 @@
                 legalCard2Title: "مسؤولية VIN والمطابقة",
                 legalCard2Desc: "مسؤولية العميل عن صحة 17 خانة وإخلاء المسؤولية عن التركيب لدى الغير.",
                 legalCard3Title: "الدفع والاسترجاع",
-                legalCard3Desc: "أحكام PayPal والنقد فقط، شروط استرجاع القطع المعيبة، وتسوية النزاعات.",
+                legalCard3Desc: "أحكام البطاقات العالمية والنقد، شروط استرجاع القطع المعيبة، وتسوية النزاعات.",
                 legalCard4Title: "الجمارك وضرائب الاستيراد",
                 legalCard4Desc: "تحمّل المستلم لرسوم الاستيراد والضرائب المحلية وتأخيرات التخليص والقوة القاهرة.",
                 legalCard5Title: "الخصوصية وحماية البيانات",
@@ -1171,7 +1181,7 @@
                 arLauncherLabel: "المجيب الآلي",
                 arTitle: "المجيب الآلي • MotoLink",
                 arStatus: "متصل ويرد فوراً (24/7)",
-                arGreeting: "مرحباً بك في المجيب الآلي لمنصة MotoLink العالمية. كيف يمكنني مساعدتك اليوم؟ (طرق الدفع المعتمدة لدينا هي PayPal ونقداً فقط، وتخضع الطلبات لشروط الخدمة وسياسة الخصوصية)."
+                arGreeting: "مرحباً بك في المجيب الآلي لمنصة MotoLink العالمية. كيف يمكنني مساعدتك اليوم؟ (طرق الدفع المعتمدة لدينا هي البطاقات العالمية أو نقداً عند الاستلام، وتخضع الطلبات لشروط الخدمة وسياسة الخصوصية)."
             },
             en: {
                 pageTitle: "MotoLink Global | Automated Global Auto Parts Concierge",
@@ -1183,7 +1193,7 @@
                 heroPill: "Instant Access on All Phones (Android • iPhone • Desktop) • Zero Friction",
                 heroTitle1: "Order Any Auto Part Worldwide",
                 heroTitle2: " with 100% Automated Pricing & Shipping.",
-                heroDesc: "Enter your vehicle's VIN, required part, and delivery destination in any country. Our automated engine matches the part, calculates international shipping, and supports instant PayPal or Cash checkout in seconds.",
+                heroDesc: "Enter your vehicle's VIN, required part, and delivery destination in any country. Our automated engine matches the part, calculates international shipping, and supports secure Global Cards or Cash on Delivery requests in seconds.",
                 homeScreenHint: "Mobile Tip: Open Share in Safari (iPhone) or Menu in Chrome (Android) and tap 'Add to Home Screen' to pin MotoLink immediately.",
                 step1Label: "Order & VIN",
                 step2Label: "Auto Matching",
@@ -1248,7 +1258,7 @@
                 legalModalSub: "Governing legal framework for MotoLink Global automated sourcing and concierge services",
                 legalTab1Short: "1. Scope of Concierge Service",
                 legalTab2Short: "2. VIN & Fitment Liability",
-                legalTab3Short: "3. Payments (PayPal & Cash) & Refunds",
+                legalTab3Short: "3. Payments (Cards & Cash) & Refunds",
                 legalTab4Short: "4. International Customs & Duties",
                 legalTab5Short: "5. Privacy & Data Handling",
                 legalAdvisorNotice: "Legal Notice: This framework is structured for global e-commerce and logistics concierge operations and should be reviewed and validated by a licensed legal advisor in the operator's jurisdiction.",
@@ -1262,7 +1272,7 @@
                 legalCard2Title: "VIN & Fitment Liability",
                 legalCard2Desc: "User responsibility for accurate 17-character VIN and disclaimer for third-party installation.",
                 legalCard3Title: "Payments & Refunds",
-                legalCard3Desc: "PayPal & Cash only rules, non-refundable dispatched fees, defective-only returns, and disputes.",
+                legalCard3Desc: "Global Cards & Cash rules, non-refundable dispatched fees, defective-only returns, and disputes.",
                 legalCard4Title: "International Customs & Duties",
                 legalCard4Desc: "Buyer responsibility for import duties, local VAT/taxes, clearance delays, and force majeure.",
                 legalCard5Title: "Privacy & Data Handling",
@@ -1461,17 +1471,17 @@
                 ]
             },
             3: {
-                titleAr: "ثالثاً: المدفوعات (PayPal ونقداً فقط) والإلغاء والاسترجاع",
-                titleEn: "3. Payments (PayPal & Cash Only), Cancellations & Refunds",
+                titleAr: "ثالثاً: المدفوعات (البطاقات العالمية ونقداً) والإلغاء والاسترجاع",
+                titleEn: "3. Payments (Global Cards & Cash), Cancellations & Refunds",
                 pointsAr: [
-                    "3.1 وسائل الدفع المعتمدة حصراً: تقتصر وسائل الدفع في المنصة على بوابة PayPal أو الدفع نقداً عند الاستلام (Cash) ضمن الحد الأقصى المعتمد.",
-                    "3.2 شفافية الرسوم والعمولة: يشمل العرض الفوري سعر القطعة الأساسي وتكلفة الشحن الدولي وعمولة الخدمة وتغطية رسوم معالجة PayPal التجارية (4.90% + $0.30) عند الدفع عبر PayPal.",
+                    "3.1 وسائل الدفع المعتمدة: تقبل المنصة الدفع عبر بطاقات الدفع العالمية (Visa / Mastercard / Apple Pay) بعد تأكيد التسعيرة، أو الدفع نقداً عند الاستلام (Cash) ضمن الحد الأقصى المعتمد.",
+                    "3.2 شفافية الرسوم والعمولة: يشمل العرض المبدئي سعر القطعة الأساسي وتكلفة الشحن الدولي وعمولة الخدمة ورسوم معالجة بوابة الدفع، ويُعتمد السعر النهائي بعد مراجعة المورد.",
                     "3.3 سياسة الإلغاء: يمكن طلب الإلغاء فقط قبل إصدار أمر الشراء الآلي للمورّد أو تسليم الشحنة لشركة النقل؛ وبعد التنفيذ تصبح رسوم التوريد والشحن غير قابلة للاسترداد.",
                     "3.4 شروط الاسترجاع: يُقبل الاسترجاع أو الاستبدال حصراً إذا وصلت القطعة تالفة مصنعياً أو مخالفة لرقم القطعة المعتمد، بشرط الإبلاغ خلال 7 أيام من الاستلام وبحالتها الأصلية غير المستخدمة."
                 ],
                 pointsEn: [
-                    "3.1 Accepted Payment Methods: Payments are accepted exclusively via PayPal or Cash on Delivery within the configured Cash limit.",
-                    "3.2 Transparent Fee Structure: Quotes itemize base part cost, international shipping, concierge fee, and PayPal commercial processing coverage (4.90% + $0.30) when paying via PayPal.",
+                    "3.1 Accepted Payment Methods: Payments are accepted via Global Cards (Visa / Mastercard / Apple Pay) after quote confirmation, or Cash on Delivery within the configured limit.",
+                    "3.2 Transparent Fee Structure: Preliminary quotes itemize part cost, international shipping, service fee, and card processing coverage; final pricing is confirmed after supplier verification.",
                     "3.3 Cancellation Policy: Orders may be canceled only prior to supplier procurement dispatch; once procured or shipped, sourcing and freight fees are non-refundable.",
                     "3.4 Refund Conditions: Returns/replacements apply solely to factory-defective or mismatched parts reported within 7 days of delivery in unused original condition."
                 ]
@@ -1497,14 +1507,14 @@
                 titleEn: "5. Privacy & Data Handling Policy",
                 pointsAr: [
                     "5.1 البيانات التي نجمعها: نجمع الحد الأدنى اللازم لتنفيذ الطلب، ويشمل رقم الهيكل (VIN)، وصف القطعة، عنوان التوصيل، ووسيلة التواصل للتتبع.",
-                    "5.2 الغرض من المعالجة: تُستخدم البيانات حصراً لفك تشفير مواصفات المركبة، مطابقة القطعة، إصدار بوليصة الشحن، وتسهيل الدفع عبر PayPal.",
-                    "5.3 عدم بيع البيانات: لا تقوم MotoLink ببيع أو تأجير بياناتك لأي طرف ثالث، وتقتصر المشاركة على الموردين وشركات الشحن وبوابة PayPal بالقدر اللازم لإتمام الطلب.",
+                    "5.2 الغرض من المعالجة: تُستخدم البيانات حصراً لفك تشفير مواصفات المركبة، مطابقة القطعة، إصدار بوليصة الشحن، وتسهيل إتمام الدفع عبر بوابات الدفع المعتمدة.",
+                    "5.3 عدم بيع البيانات: لا تقوم MotoLink ببيع أو تأجير بياناتك لأي طرف ثالث، وتقتصر المشاركة على الموردين وشركات الشحن ومزودي بوابات الدفع المعتمدة بالقدر اللازم لإتمام الطلب.",
                     "5.4 التخزين والأمان: تُحفظ إعدادات الجلسة وسجل الطلبات محلياً في متصفحك، وتتم المدفوعات عبر بيئة PayPal المشفّرة."
                 ],
                 pointsEn: [
                     "5.1 Data We Collect: We collect only the minimum information required to fulfill your order, including VIN, part details, destination address, and contact info for tracking.",
-                    "5.2 Purpose of Processing: Data is used strictly to decode vehicle specs, match parts, arrange shipping, and process PayPal checkout.",
-                    "5.3 No Sale of Data: MotoLink never sells or rents user data to third parties; sharing is limited to suppliers, couriers, and PayPal as needed for fulfillment.",
+                    "5.2 Purpose of Processing: Data is used strictly to decode vehicle specs, match parts, arrange shipping, and process authorized payment checkout.",
+                    "5.3 No Sale of Data: MotoLink never sells or rents user data to third parties; sharing is limited to suppliers, couriers, and authorized payment providers as needed for fulfillment.",
                     "5.4 Storage & Security: Session preferences and local order history stay in your browser, while online payments run through PayPal's encrypted checkout."
                 ]
             }
@@ -1514,9 +1524,9 @@
         const arQuickTopics = [
             {
                 id: "payment",
-                labelAr: "الدفع (PayPal ونقداً)",
-                labelEn: "PayPal vs Cash",
-                replyAr: "نقبل الدفع عبر PayPal أو نقداً عند الاستلام (Cash) فقط. عند اختيار PayPal تُضاف تغطية رسوم المعالجة التجارية (4.90% + $0.30) آلياً، ويُقفل خيار الدفع النقدي تلقائياً إذا تجاوز الطلب الحد النقدي المعتمد.",
+                labelAr: "طرق الدفع (البطاقات ونقداً)",
+                labelEn: "Cards vs Cash",
+                replyAr: "نقبل الدفع بالبطاقات العالمية (Visa / Mastercard / Apple Pay) بعد تأكيد التسعيرة، أو نقداً عند الاستلام (Cash) ضمن الحد المعتمد.",
                 replyEn: "We accept PayPal and Cash on Delivery only. PayPal includes automated processing coverage (4.90% + $0.30), and Cash is automatically locked if an order exceeds the configured Cash limit."
             },
             {
@@ -2029,7 +2039,7 @@
             renderAutoResponder();
         }
 
-        function handleAutoResponderSubmit(e) {
+        async function handleAutoResponderSubmit(e) {
             e.preventDefault();
             const input = document.getElementById("ar-input");
             const text = input.value.trim();
@@ -2039,11 +2049,28 @@
             input.value = "";
             renderAutoResponder();
 
-            const reply = generateBotReply(text);
-            setTimeout(() => {
-                arHistory.push({ sender: "bot", text: reply });
-                renderAutoResponder();
-            }, 350);
+            try {
+                const res = await fetch("/api/chat", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        message: text,
+                        history: arHistory.slice(0, -1),
+                        lang: currentLang
+                    })
+                });
+                const data = await res.json();
+                if (res.ok && data && data.reply) {
+                    arHistory.push({ sender: "bot", text: data.reply });
+                    renderAutoResponder();
+                    return;
+                }
+            } catch (_) {}
+
+            // Fallback to local auto-reply if /api/chat or GEMINI_API_KEY is not active yet
+            const fallback = generateBotReply(text);
+            arHistory.push({ sender: "bot", text: fallback });
+            renderAutoResponder();
         }
 
         function generateBotReply(queryText) {
@@ -2256,18 +2283,49 @@
         }
 
         function decodeVinHeuristic(vin) {
-            const prefix = vin.slice(0, 3).toUpperCase();
-            const map = {
-                WDB: "Mercedes-Benz Sedan (EU Spec)",
-                WBA: "BMW Executive Series (EU Spec)",
-                WVW: "Volkswagen Passenger Vehicle",
-                JTD: "Toyota Global Series (JP Spec)",
-                JHM: "Honda Global Series (JP Spec)",
-                KMH: "Hyundai Global Series",
-                "1FA": "Ford Global Series (US Spec)",
-                "5YJ": "Tesla EV Platform"
+            const v = String(vin || "").toUpperCase();
+            const p3 = v.slice(0, 3);
+            const p2 = v.slice(0, 2);
+            const wmi3 = {
+                // Japanese & GCC popular
+                JTD: "Toyota (Japan)", JTE: "Toyota SUV/4x4 (Japan)", JTF: "Toyota Commercial (Japan)",
+                JTJ: "Lexus (Japan)", JTH: "Lexus Sedan (Japan)", JTM: "Toyota/Lexus (Japan)",
+                JN1: "Nissan (Japan)", JN8: "Nissan SUV (Japan)", JNK: "Infiniti (Japan)",
+                JHM: "Honda (Japan)", JH4: "Acura (Japan)",
+                JA3: "Mitsubishi (Japan)", JA4: "Mitsubishi SUV (Japan)", MMB: "Mitsubishi (Thailand)",
+                JM1: "Mazda (Japan)", JMZ: "Mazda (EU Spec)",
+                JF1: "Subaru (Japan)", JF2: "Subaru SUV (Japan)",
+                JS2: "Suzuki (Japan)", JS3: "Suzuki SUV (Japan)",
+                // Korean
+                KMH: "Hyundai (Korea)", KM8: "Hyundai SUV (Korea)", KMT: "Genesis (Korea)",
+                KNA: "Kia (Korea)", KND: "Kia SUV (Korea)", KNE: "Kia (Korea)",
+                // German & European
+                WDB: "Mercedes-Benz", WDD: "Mercedes-Benz", WDC: "Mercedes-Benz SUV", W1K: "Mercedes-Benz", W1N: "Mercedes-Benz SUV",
+                WBA: "BMW", WBS: "BMW M", WBY: "BMW i", WBX: "BMW X-Series",
+                WAU: "Audi", WA1: "Audi SUV", WVW: "Volkswagen", WV1: "Volkswagen Commercial",
+                WP0: "Porsche", WP1: "Porsche SUV",
+                SAL: "Land Rover / Range Rover (UK)", SAJ: "Jaguar (UK)",
+                SCC: "Lotus (UK)", VF1: "Renault (France)", VF3: "Peugeot (France)", VF7: "Citroen (France)",
+                YV1: "Volvo (Sweden)", ZFF: "Ferrari (Italy)", ZAM: "Maserati (Italy)", ZHW: "Lamborghini (Italy)",
+                // American & EV
+                "1FA": "Ford (USA)", "1FM": "Ford SUV (USA)", "1FT": "Ford Truck (USA)",
+                "1G1": "Chevrolet (USA)", "1GC": "Chevrolet Truck (USA)", "1GN": "Chevrolet SUV (USA)",
+                "1GT": "GMC Truck (USA)", "1GK": "GMC SUV (USA)", "1GY": "Cadillac (USA)",
+                "1C4": "Jeep / Chrysler (USA)", "1C6": "RAM Truck (USA)", "2C3": "Dodge / Chrysler",
+                "5YJ": "Tesla (USA)", "7SA": "Tesla (USA)", LRW: "Tesla (China)",
+                // Chinese (GCC popular)
+                LSG: "MG / SAIC (China)", LSV: "SAIC Volkswagen (China)", LVV: "Chery (China)",
+                LB3: "Geely (China)", L6T: "Geely (China)", LGW: "Great Wall / Haval (China)",
+                LGX: "BYD (China)", LC0: "BYD (China)", LS5: "Changan (China)", LS4: "Changan (China)"
             };
-            return map[prefix] || `Global Vehicle (${vin.slice(0, 6) || "VIN"})`;
+            if (wmi3[p3]) return wmi3[p3];
+            const region2 = {
+                "1": "North America", "2": "Canada", "3": "Mexico", "4": "USA", "5": "USA",
+                "J": "Japan", "K": "South Korea", "L": "China", "M": "Thailand / Asia",
+                "S": "United Kingdom", "V": "France / Spain", "W": "Germany", "Y": "Sweden / EU", "Z": "Italy"
+            };
+            const reg = region2[p2[0]] || "Global";
+            return `${reg} Vehicle (${p3 || "VIN"})`;
         }
 
         async function decodeVinRealApi(vin) {
@@ -2559,6 +2617,17 @@
             } catch (_) {}
         }
 
+        const AMAZON_ASSOCIATE_TAG = "motolinkglobal-20";
+        function buildAmazonPartSearchUrl(vehicle, part) {
+            const cleanVehicle = String(vehicle || "").replace(/\(.*?\)/g, "").trim();
+            const query = [cleanVehicle, String(part || "").trim()].filter(Boolean).join(" ").trim() || "auto spare parts";
+            const params = new URLSearchParams({ k: query, i: "automotive" });
+            if (AMAZON_ASSOCIATE_TAG && AMAZON_ASSOCIATE_TAG.trim()) {
+                params.set("tag", AMAZON_ASSOCIATE_TAG.trim());
+            }
+            return `https://www.amazon.com/s?${params.toString()}`;
+        }
+
         function renderConfirmationReceipt() {
             if (!currentOrderData || !currentOrderData.latestPricing) return;
 
@@ -2574,7 +2643,7 @@
             const activePayMethod = currentOrderData.paymentMethod || selectedPaymentMethod;
             const methodLabel = activePayMethod === "cash"
                 ? (isRtl ? "نقداً عند الاستلام (Cash)" : "Cash on Delivery")
-                : "PayPal";
+                : (isRtl ? "البطاقات العالمية (Visa / Mastercard / Apple Pay)" : "Global Cards (Visa / Mastercard / Apple Pay)");
 
             const parsedPp = parsePaypalAccount(ownerPaypalAccount);
             const ppLink = activePayMethod === "paypal"
@@ -2595,6 +2664,23 @@
                 confPpWrap.classList.remove("hidden");
             } else if (confPpWrap) {
                 confPpWrap.classList.add("hidden");
+            }
+
+            const confAmzBtn = document.getElementById("conf-amazon-btn");
+            const confAmzBtnText = document.getElementById("conf-amazon-btn-text");
+            const confAmzDisc = document.getElementById("conf-amazon-disclosure");
+            if (confAmzBtn) {
+                confAmzBtn.href = buildAmazonPartSearchUrl(currentOrderData.decodedVehicle, currentOrderData.part);
+            }
+            if (confAmzBtnText) {
+                confAmzBtnText.textContent = isRtl
+                    ? "شراء عالمي بالبطاقة عبر Amazon (بحث متوافق مع السيارة)"
+                    : "Buy Globally with Card via Amazon (Vehicle Match Search)";
+            }
+            if (confAmzDisc) {
+                confAmzDisc.textContent = isRtl
+                    ? "بصفتنا شريكاً لبرنامج أمازون (Amazon Associate)، نربح من المشتريات المؤهلة."
+                    : "As an Amazon Associate, MotoLink Global earns from qualifying purchases.";
             }
 
             if (isRtl) {
@@ -2727,6 +2813,36 @@
                     String(item.part || "").toLowerCase().includes(q)
                 );
 
+            if (!filtered.length && q.length >= 3) {
+                list.innerHTML = `<div class="p-6 rounded-2xl bg-obsidian-950/80 border border-white/10 text-center text-xs sm:text-sm text-amber-300">${
+                    isRtl ? "جارٍ البحث في قاعدة البيانات السحابية..." : "Searching cloud database..."
+                }</div>`;
+                lookupOrderInSupabase(q).then(cloudRows => {
+                    const currentQ = (document.getElementById("order-search-input")?.value || "").trim().toLowerCase();
+                    if (currentQ !== q) return;
+                    if (!cloudRows.length) {
+                        list.innerHTML = `<div class="p-6 rounded-2xl bg-obsidian-950/80 border border-white/10 text-center text-xs sm:text-sm text-slate-400">${
+                            isRtl ? "لا توجد طلبات محفوظة مطابقة للبحث حالياً." : "No matching saved orders found yet."
+                        }</div>`;
+                        return;
+                    }
+                    list.innerHTML = cloudRows.map(ord => `
+                        <div class="p-4 rounded-2xl bg-obsidian-950/90 border border-cyan-500/30 space-y-2">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <span class="text-xs font-black text-amber-300 font-mono">${escapeHtml(ord.orderId)}</span>
+                                    <span class="mx-1.5 text-slate-600">•</span>
+                                    <span class="text-xs font-black text-emerald-400 font-mono">${escapeHtml(ord.trackingId || "")}</span>
+                                </div>
+                                <span class="text-xs font-black text-white">$${Number(ord.grossTotal || 0).toFixed(2)} USD</span>
+                            </div>
+                            <div class="text-xs text-slate-300 font-bold">${escapeHtml(ord.part || "")} — <span class="text-cyan-300">${escapeHtml(ord.destination || "")}</span></div>
+                            <div class="text-[11px] text-slate-400 font-mono">VIN: ${escapeHtml(ord.vin || "")} • ${escapeHtml(ord.status || "pending")}</div>
+                        </div>
+                    `).join("");
+                });
+                return;
+            }
             if (!filtered.length) {
                 list.innerHTML = `<div class="p-6 rounded-2xl bg-obsidian-950/80 border border-white/10 text-center text-xs sm:text-sm text-slate-400">${
                     isRtl ? "لا توجد طلبات محفوظة مطابقة للبحث حالياً." : "No matching saved orders found yet."
