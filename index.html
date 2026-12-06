@@ -468,7 +468,7 @@
                                     <label for="vin-input" data-i18n="lblVin" class="block text-xs sm:text-sm font-bold text-slate-200">رقم هيكل المركبة (VIN)</label>
                                     <span id="vin-counter" class="text-[11px] font-black px-2 py-0.5 rounded-md bg-white/5 text-slate-400 border border-white/10">0 / 17</span>
                                 </div>
-                                <input id="vin-input" type="text" maxlength="20" required oninput="handleVinInput(this.value)" placeholder="مثال: WDBUF56X58B123456" class="w-full px-4 py-3 rounded-2xl bg-obsidian-950/90 border border-white/15 text-sm text-white uppercase tracking-wider focus:outline-none focus:border-amber-400 transition-colors" />
+                                <input id="vin-input" type="text" maxlength="20" required oninput="handleVinInput(this.value)" placeholder="مثال: WDBUF56X58B123456" class="w-full px-4 py-4 rounded-2xl bg-obsidian-950/95 border-2 border-amber-400/55 text-base sm:text-lg font-mono font-bold text-white uppercase tracking-widest shadow-lg shadow-amber-500/10 focus:outline-none focus:border-amber-400 transition-all" />
                                 <p id="vin-guidance" data-i18n="vinGuidanceDefault" class="text-[11px] text-slate-400">رقم الهيكل القياسي يتكوّن من 17 خانة ولا يحتوي غالباً على الأحرف I أو O أو Q.</p>
                             </div>
 
@@ -508,7 +508,7 @@
                             <span data-i18n="vinCustomsNotice">تنويه: يتم التحقق من مطابقة القطعة عبر رقم الهيكل (VIN)، وتخضع أي رسوم جمركية أو ضرائب استيراد في بلد الوصول—إن وُجدت—لأنظمة دولة المستلم.</span>
                         </div>
 
-                        <button type="submit" class="w-full py-4 px-6 rounded-2xl primary-gradient text-slate-950 font-black text-sm sm:text-base shadow-xl shadow-orange-500/20 hover:brightness-110 transition-all active:scale-[0.99] flex items-center justify-center gap-2">
+                        <button type="submit" class="w-full py-5 px-6 rounded-2xl primary-gradient text-slate-950 font-black text-base sm:text-lg shadow-2xl shadow-orange-500/30 hover:brightness-110 transition-all active:scale-[0.99] flex items-center justify-center gap-2.5">
                             <i data-lucide="bot" class="w-5 h-5"></i>
                             <span data-i18n="btnStartAuto">تشغيل البحث والتسعير الآلي الآن</span>
                         </button>
@@ -593,6 +593,15 @@
                             </div>
                             <p data-i18n="gradeAfterDesc" class="text-xs text-slate-400 mt-1">خيار اقتصادي موثوق من موردين عالميين معتمدين</p>
                         </button>
+                    </div>
+
+                    <!-- Step 3 Indicative Price Notice & Live Amazon Check -->
+                    <div class="space-y-2">
+                        <p id="step3-price-note" class="text-[11px] text-amber-300/90 font-semibold text-center">الأسعار أعلاه تقريبية استرشادية فقط؛ السعر الفعلي يتحدد حسب التوفر أو عبر Amazon.</p>
+                        <a id="step3-amazon-btn" href="https://www.amazon.com/s?k=auto+spare+parts&i=automotive&tag=motolinkgloba-20" target="_blank" rel="noopener noreferrer nofollow" class="w-full py-3.5 px-4 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-amber-300 font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
+                            <span id="step3-amazon-btn-text">تحقق من السعر الفعلي والشراء بالبطاقة عبر Amazon</span>
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </a>
                     </div>
 
                     <!-- Payment Method Selector: Strictly PayPal or Cash ONLY -->
@@ -2490,8 +2499,14 @@
             document.getElementById("sum-part-val").textContent = currentOrderData.part;
             document.getElementById("sum-dest-val").textContent = currentOrderData.destination;
 
-            document.getElementById("price-oem-tag").textContent = `$${currentOrderData.oemBase.toFixed(2)}`;
-            document.getElementById("price-after-tag").textContent = `$${currentOrderData.afterBase.toFixed(2)}`;
+            document.getElementById("price-oem-tag").textContent = isRtl ? `تقديري ~$${currentOrderData.oemBase.toFixed(0)}` : `Est. ~$${currentOrderData.oemBase.toFixed(0)}`;
+            document.getElementById("price-after-tag").textContent = isRtl ? `تقديري ~$${currentOrderData.afterBase.toFixed(0)}` : `Est. ~$${currentOrderData.afterBase.toFixed(0)}`;
+            const s3AmzBtn = document.getElementById("step3-amazon-btn");
+            const s3AmzTxt = document.getElementById("step3-amazon-btn-text");
+            const s3AmzNote = document.getElementById("step3-price-note");
+            if (s3AmzBtn) s3AmzBtn.href = buildAmazonPartSearchUrl(currentOrderData.decodedVehicle, currentOrderData.part);
+            if (s3AmzTxt) s3AmzTxt.textContent = isRtl ? "تحقق من السعر الفعلي والشراء بالبطاقة عبر Amazon" : "Check Live Price & Buy with Card on Amazon";
+            if (s3AmzNote) s3AmzNote.textContent = isRtl ? "الأسعار أعلاه تقريبية استرشادية فقط؛ السعر الفعلي يتحدد حسب التوفر أو عبر Amazon." : "Prices above are rough estimates only; final price depends on supplier availability or Amazon.";
 
             const basePrice = selectedGrade === "oem" ? currentOrderData.oemBase : currentOrderData.afterBase;
             const cashLocked = isCashLockedForCurrentQuote();
