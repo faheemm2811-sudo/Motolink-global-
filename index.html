@@ -754,7 +754,7 @@
 
                     <!-- Global Card Purchase via Amazon Associates -->
                     <div id="conf-amazon-action-wrap" class="max-w-lg mx-auto mt-3">
-                        <a id="conf-amazon-btn" href="https://www.amazon.com/s?k=auto+spare+parts&i=automotive&tag=motolinkglobal-20" target="_blank" rel="noopener noreferrer nofollow" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-obsidian-950 font-black text-sm shadow-lg flex items-center justify-center gap-2 transition-all">
+                        <a id="conf-amazon-btn" href="https://www.amazon.com/s?k=auto+spare+parts&i=automotive&tag=motolinkgloba-20" target="_blank" rel="noopener noreferrer nofollow" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-obsidian-950 font-black text-sm shadow-lg flex items-center justify-center gap-2 transition-all">
                             <span id="conf-amazon-btn-text">شراء عالمي بالبطاقة عبر Amazon (بحث متوافق مع السيارة)</span>
                             <i data-lucide="external-link" class="w-4 h-4"></i>
                         </a>
@@ -2617,7 +2617,7 @@
             } catch (_) {}
         }
 
-        const AMAZON_ASSOCIATE_TAG = "motolinkglobal-20";
+        const AMAZON_ASSOCIATE_TAG = "motolinkgloba-20";
         function buildAmazonPartSearchUrl(vehicle, part) {
             const cleanVehicle = String(vehicle || "").replace(/\(.*?\)/g, "").trim();
             const query = [cleanVehicle, String(part || "").trim()].filter(Boolean).join(" ").trim() || "auto spare parts";
