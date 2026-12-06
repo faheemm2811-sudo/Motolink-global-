@@ -408,12 +408,12 @@
                 <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight text-white">
                     <span data-i18n="heroTitle1">اطلب أي قطعة غيار في العالم</span>
                     <span data-i18n="heroTitle2" class="block bg-gradient-to-r from-amber-300 via-amber-400 to-orange-500 bg-clip-text text-transparent mt-1">
-                        بتسعير وشحن آلي بالكامل.
+                        بفحص رقم الهيكل (VIN) بالذكاء الاصطناعي.
                     </span>
                 </h1>
 
                 <p data-i18n="heroDesc" class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
-                    أدخل رقم هيكل مركبتك (VIN) والقطعة المطلوبة ووجهة التوصيل في أي دولة؛ سيقوم نظامنا الآلي بمطابقة القطعة وحساب الشحن الدولي وتجهيز الدفع الآمن بالبطاقات العالمية أو نقداً عند الاستلام.
+                    أدخل رقم هيكل مركبتك (VIN) والقطعة المطلوبة ووجهة التوصيل في أي دولة؛ سيقوم نظامنا الآلي بمطابقة القطعة وحساب الشحن الدولي مع الدفع عبر Visa وMastercard وApple Pay أو نقداً عند الاستلام.
                 </p>
 
                 <!-- Zero-Friction Web-First & Home Screen Guide Pill -->
@@ -475,7 +475,35 @@
                             <!-- Part Needed -->
                             <div class="space-y-1.5">
                                 <label for="part-input" data-i18n="lblPart" class="block text-xs sm:text-sm font-bold text-slate-200">القطعة المطلوبة أو رقم القطعة (OEM)</label>
-                                <input id="part-input" type="text" required placeholder="مثال: طرمبة ماء أو Water Pump أو رقم القطعة" class="w-full px-4 py-3 rounded-2xl bg-obsidian-950/90 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400 transition-colors" />
+                                <input id="part-input" list="parts-quick-list" type="text" required placeholder="مثال: مضخة المياه أو Water Pump أو رقم القطعة" class="w-full px-4 py-3 rounded-2xl bg-obsidian-950/90 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400 transition-colors" />
+                                <datalist id="parts-quick-list">
+                                    <option value="وسادات المكابح الأمامية"></option>
+                                    <option value="أقراص المكابح"></option>
+                                    <option value="مضخة المياه"></option>
+                                    <option value="مرشح زيت المحرك"></option>
+                                    <option value="مرشح الهواء"></option>
+                                    <option value="شمعات الإشعال"></option>
+                                    <option value="وشيعة الإشعال"></option>
+                                    <option value="المولد الكهربائي"></option>
+                                    <option value="محرك بدء التشغيل"></option>
+                                    <option value="ضاغط المكيف"></option>
+                                    <option value="المبرد (الرادياتير)"></option>
+                                    <option value="مضخة الوقود"></option>
+                                    <option value="سير المحرك"></option>
+                                    <option value="ممتص الصدمات"></option>
+                                    <option value="حساس الأكسجين"></option>
+                                    <option value="بطارية السيارة"></option>
+                                </datalist>
+                                <div class="flex flex-wrap gap-1.5 pt-2">
+                                    <button type="button" onclick="selectQuickPart('وسادات المكابح الأمامية')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">وسادات المكابح الأمامية</button>
+                                    <button type="button" onclick="selectQuickPart('مضخة المياه')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">مضخة المياه</button>
+                                    <button type="button" onclick="selectQuickPart('مرشح زيت المحرك')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">مرشح زيت المحرك</button>
+                                    <button type="button" onclick="selectQuickPart('شمعات الإشعال')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">شمعات الإشعال</button>
+                                    <button type="button" onclick="selectQuickPart('المولد الكهربائي')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">المولد الكهربائي</button>
+                                    <button type="button" onclick="selectQuickPart('ضاغط المكيف')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">ضاغط المكيف</button>
+                                    <button type="button" onclick="selectQuickPart('المبرد (الرادياتير)')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">المبرد (الرادياتير)</button>
+                                    <button type="button" onclick="selectQuickPart('مضخة الوقود')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">مضخة الوقود</button>
+                                </div>
                             </div>
                         </div>
 
@@ -613,8 +641,8 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <button type="button" id="pay-tab-paypal" onclick="selectPaymentMethod('paypal')" class="p-3.5 rounded-2xl border-2 border-amber-400 bg-amber-500/10 text-start transition-all flex items-center justify-between gap-2">
                                 <div>
-                                    <div data-i18n="payCardTitle" class="font-black text-sm text-white">بطاقات الدفع العالمية</div>
-                                    <div data-i18n="payPaypalSub" class="text-[11px] text-slate-400">Visa • Mastercard • Apple Pay (رابط دفع آمن بعد التسعير)</div>
+                                    <div data-i18n="payCardTitle" class="font-black text-sm text-white">Visa / Mastercard / Apple Pay</div>
+                                    <div data-i18n="payPaypalSub" class="text-[11px] text-slate-400">للطلبات المخصصة بعد تأكيد السعر (أو ادفع فوراً عبر Amazon فوق)</div>
                                 </div>
                                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white shadow-sm shrink-0">
                                     <span class="font-black text-xs text-[#1A1F71] tracking-tight">VISA</span>
@@ -684,7 +712,7 @@
 
                     <!-- Global Card Checkout Box (Tap / Visa / Mastercard / Apple Pay) -->
                     <div id="checkout-paypal-box" class="space-y-2.5 pt-1">
-                        <!-- Global Cards Visual Banner -->
+                        <!-- Visa / Mastercard / Apple Pay Visual Banner -->
                         <div class="p-3 rounded-2xl bg-gradient-to-r from-amber-500/15 via-cyan-500/10 to-obsidian-950 border border-amber-400/30 flex items-center justify-between gap-3">
                             <div class="flex items-center gap-2.5">
                                 <div class="px-3 py-1.5 rounded-xl bg-white shadow-sm flex items-center gap-2 shrink-0">
@@ -692,7 +720,7 @@
                                     <svg class="w-5 h-3.5 shrink-0" viewBox="0 0 32 20" aria-hidden="true"><circle cx="11" cy="10" r="8" fill="#EB001B"/><circle cx="21" cy="10" r="8" fill="#F79E1B" fill-opacity="0.9"/></svg>
                                     <span class="font-black text-[11px] text-slate-900">Apple Pay</span>
                                 </div>
-                                <span class="text-[11px] sm:text-xs font-bold text-slate-200">Global Cards • Tap / BenefitPay Ready</span>
+                                <span class="text-[11px] sm:text-xs font-bold text-slate-200">Visa • Mastercard • Apple Pay (عبر Amazon أو التسعيرة)</span>
                             </div>
                             <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/35 text-[10px] font-black text-emerald-300 shrink-0">SSL Secure</span>
                         </div>
@@ -1078,7 +1106,7 @@
                 navOwnerBtn: "إعدادات المالك",
                 heroPill: "دخول فوري من جميع الهواتف (Android • iPhone • Desktop) بدون تثبيت إجباري",
                 heroTitle1: "اطلب أي قطعة غيار في العالم",
-                heroTitle2: " بتسعير وشحن آلي بالكامل.",
+                heroTitle2: " بفحص رقم الهيكل (VIN) بالذكاء الاصطناعي.",
                 heroDesc: "أدخل رقم هيكل مركبتك (VIN) والقطعة المطلوبة ووجهة التوصيل في أي دولة؛ سيقوم نظامنا الآلي بمطابقة القطعة وحساب الشحن الدولي وتجهيز الدفع الفوري عبر PayPal أو نقداً خلال ثوانٍ.",
                 homeScreenHint: "نصيحة للهواتف: افتح القائمة في Safari (iPhone) أو Chrome (Android) واختر «إضافة إلى الشاشة الرئيسية» لتثبيت أيقونة MotoLink فوراً.",
                 step1Label: "بيانات الطلب والـ VIN",
@@ -1119,7 +1147,7 @@
                 gradeAfterDesc: "خيار اقتصادي موثوق من موردين عالميين معتمدين",
                 payMethodTitle: "اختر طريقة الدفع المعتمدة (بطاقات عالمية أو نقداً)",
                 payMethodBadge: "Visa / Mastercard • Cash",
-                payPaypalSub: "Visa • Mastercard • Apple Pay (بعد تأكيد التسعيرة)",
+                payPaypalSub: "للطلبات المخصصة بعد تأكيد السعر (أو ادفع فوراً عبر Amazon فوق)",
                 payCashTitle: "نقداً عند الاستلام (Cash)",
                 payCashSub: "سداد نقدي عند الاستلام وفق الشروط",
                 invPartLabel: "سعر القطعة الأساسي:",
@@ -1131,8 +1159,8 @@
                 btnPayPaypal: "• إرسال الطلب (الدفع ببطاقة عالمية بعد التسعير)",
                 btnConfirmCash: "إرسال الطلب (الدفع نقداً عند الاستلام)",
                 paypalTrustNote: "يتم التحقق من توفر القطعة وسعرها الحقيقي أولاً ثم إرسال رابط الدفع الآمن بالبطاقة",
-                cashTrustNote: "خيار الدفع النقدي (Cash) متاح بجانب بطاقات الدفع العالمية",
-                cashCrossBorderNote: "ملاحظة الدفع النقدي: يُفضّل الدفع بالبطاقات العالمية للطلبات الدولية، ويُتاح الدفع النقدي (Cash) وفق الحد المعتمد وإمكانية التسليم المباشر.",
+                cashTrustNote: "خيار الدفع النقدي (Cash) متاح بجانب بطاقات Visa / Mastercard",
+                cashCrossBorderNote: "ملاحظة الدفع النقدي: يُفضّل الدفع ببطاقات Visa / Mastercard للطلبات الدولية، ويُتاح الدفع النقدي (Cash) وفق الحد المعتمد وإمكانية التسليم المباشر.",
                 legalConsentText: "أقرّ وأوافق على",
                 legalLinkTerms: "نطاق الخدمة",
                 legalComma1: "، و",
@@ -1158,7 +1186,7 @@
                 legalCard2Title: "مسؤولية VIN والمطابقة",
                 legalCard2Desc: "مسؤولية العميل عن صحة 17 خانة وإخلاء المسؤولية عن التركيب لدى الغير.",
                 legalCard3Title: "الدفع والاسترجاع",
-                legalCard3Desc: "أحكام البطاقات العالمية والنقد، شروط استرجاع القطع المعيبة، وتسوية النزاعات.",
+                legalCard3Desc: "أحكام Visa / Mastercard والنقد، شروط استرجاع القطع المعيبة، وتسوية النزاعات.",
                 legalCard4Title: "الجمارك وضرائب الاستيراد",
                 legalCard4Desc: "تحمّل المستلم لرسوم الاستيراد والضرائب المحلية وتأخيرات التخليص والقوة القاهرة.",
                 legalCard5Title: "الخصوصية وحماية البيانات",
@@ -1190,7 +1218,7 @@
                 arLauncherLabel: "المجيب الآلي",
                 arTitle: "المجيب الآلي • MotoLink",
                 arStatus: "متصل ويرد فوراً (24/7)",
-                arGreeting: "مرحباً بك في المجيب الآلي لمنصة MotoLink العالمية. كيف يمكنني مساعدتك اليوم؟ (طرق الدفع المعتمدة لدينا هي البطاقات العالمية أو نقداً عند الاستلام، وتخضع الطلبات لشروط الخدمة وسياسة الخصوصية)."
+                arGreeting: "مرحباً بك في المجيب الآلي لمنصة MotoLink العالمية. كيف يمكنني مساعدتك اليوم؟ (طرق الدفع المعتمدة لدينا هي Visa / Mastercard أو نقداً عند الاستلام، وتخضع الطلبات لشروط الخدمة وسياسة الخصوصية)."
             },
             en: {
                 pageTitle: "MotoLink Global | Automated Global Auto Parts Concierge",
@@ -1201,8 +1229,8 @@
                 navOwnerBtn: "Owner Settings",
                 heroPill: "Instant Access on All Phones (Android • iPhone • Desktop) • Zero Friction",
                 heroTitle1: "Order Any Auto Part Worldwide",
-                heroTitle2: " with 100% Automated Pricing & Shipping.",
-                heroDesc: "Enter your vehicle's VIN, required part, and delivery destination in any country. Our automated engine matches the part, calculates international shipping, and supports secure Global Cards or Cash on Delivery requests in seconds.",
+                heroTitle2: " with AI VIN Matching & Global Sourcing.",
+                heroDesc: "Enter your vehicle's VIN, required part, and delivery destination in any country. Our automated engine matches the part, calculates international shipping, and supports secure Visa / Mastercard / Apple Pay or Cash on Delivery requests in seconds.",
                 homeScreenHint: "Mobile Tip: Open Share in Safari (iPhone) or Menu in Chrome (Android) and tap 'Add to Home Screen' to pin MotoLink immediately.",
                 step1Label: "Order & VIN",
                 step2Label: "Auto Matching",
@@ -1240,9 +1268,9 @@
                 gradeOemDesc: "Factory-spec part with fast international shipping",
                 gradeAfterTitle: "Certified Tier-1 Aftermarket",
                 gradeAfterDesc: "Reliable value option from vetted global suppliers",
-                payMethodTitle: "Select Approved Payment Method (Global Cards or Cash)",
+                payMethodTitle: "Select Approved Payment Method (Visa / Mastercard / Apple Pay or Cash)",
                 payMethodBadge: "Visa / Mastercard • Cash",
-                payPaypalSub: "Visa • Mastercard • Apple Pay (After Quote Confirmation)",
+                payPaypalSub: "For custom quotes after confirmation (or pay instantly on Amazon above)",
                 payCashTitle: "Cash on Delivery (Cash)",
                 payCashSub: "Cash payment upon delivery per policy",
                 invPartLabel: "Base Part Price:",
@@ -1281,7 +1309,7 @@
                 legalCard2Title: "VIN & Fitment Liability",
                 legalCard2Desc: "User responsibility for accurate 17-character VIN and disclaimer for third-party installation.",
                 legalCard3Title: "Payments & Refunds",
-                legalCard3Desc: "Global Cards & Cash rules, non-refundable dispatched fees, defective-only returns, and disputes.",
+                legalCard3Desc: "Visa / Mastercard / Apple Pay & Cash rules, non-refundable dispatched fees, defective-only returns, and disputes.",
                 legalCard4Title: "International Customs & Duties",
                 legalCard4Desc: "Buyer responsibility for import duties, local VAT/taxes, clearance delays, and force majeure.",
                 legalCard5Title: "Privacy & Data Handling",
@@ -1480,16 +1508,16 @@
                 ]
             },
             3: {
-                titleAr: "ثالثاً: المدفوعات (البطاقات العالمية ونقداً) والإلغاء والاسترجاع",
-                titleEn: "3. Payments (Global Cards & Cash), Cancellations & Refunds",
+                titleAr: "ثالثاً: المدفوعات (Visa / Mastercard ونقداً) والإلغاء والاسترجاع",
+                titleEn: "3. Payments (Visa / Mastercard / Apple Pay & Cash), Cancellations & Refunds",
                 pointsAr: [
-                    "3.1 وسائل الدفع المعتمدة: تقبل المنصة الدفع عبر بطاقات الدفع العالمية (Visa / Mastercard / Apple Pay) بعد تأكيد التسعيرة، أو الدفع نقداً عند الاستلام (Cash) ضمن الحد الأقصى المعتمد.",
+                    "3.1 وسائل الدفع المعتمدة: تقبل المنصة الدفع عبر بطاقات Visa / Mastercard / Apple Pay بعد تأكيد التسعيرة، أو الدفع نقداً عند الاستلام (Cash) ضمن الحد الأقصى المعتمد.",
                     "3.2 شفافية الرسوم والعمولة: يشمل العرض المبدئي سعر القطعة الأساسي وتكلفة الشحن الدولي وعمولة الخدمة ورسوم معالجة بوابة الدفع، ويُعتمد السعر النهائي بعد مراجعة المورد.",
                     "3.3 سياسة الإلغاء: يمكن طلب الإلغاء فقط قبل إصدار أمر الشراء الآلي للمورّد أو تسليم الشحنة لشركة النقل؛ وبعد التنفيذ تصبح رسوم التوريد والشحن غير قابلة للاسترداد.",
                     "3.4 شروط الاسترجاع: يُقبل الاسترجاع أو الاستبدال حصراً إذا وصلت القطعة تالفة مصنعياً أو مخالفة لرقم القطعة المعتمد، بشرط الإبلاغ خلال 7 أيام من الاستلام وبحالتها الأصلية غير المستخدمة."
                 ],
                 pointsEn: [
-                    "3.1 Accepted Payment Methods: Payments are accepted via Global Cards (Visa / Mastercard / Apple Pay) after quote confirmation, or Cash on Delivery within the configured limit.",
+                    "3.1 Accepted Payment Methods: Payments are accepted via Visa / Mastercard / Apple Pay after quote confirmation, or Cash on Delivery within the configured limit.",
                     "3.2 Transparent Fee Structure: Preliminary quotes itemize part cost, international shipping, service fee, and card processing coverage; final pricing is confirmed after supplier verification.",
                     "3.3 Cancellation Policy: Orders may be canceled only prior to supplier procurement dispatch; once procured or shipped, sourcing and freight fees are non-refundable.",
                     "3.4 Refund Conditions: Returns/replacements apply solely to factory-defective or mismatched parts reported within 7 days of delivery in unused original condition."
@@ -1535,7 +1563,7 @@
                 id: "payment",
                 labelAr: "طرق الدفع (البطاقات ونقداً)",
                 labelEn: "Cards vs Cash",
-                replyAr: "نقبل الدفع بالبطاقات العالمية (Visa / Mastercard / Apple Pay) بعد تأكيد التسعيرة، أو نقداً عند الاستلام (Cash) ضمن الحد المعتمد.",
+                replyAr: "نقبل الدفع بVisa / Mastercard / Apple Pay بعد تأكيد التسعيرة، أو نقداً عند الاستلام (Cash) ضمن الحد المعتمد.",
                 replyEn: "We accept PayPal and Cash on Delivery only. PayPal includes automated processing coverage (4.90% + $0.30), and Cash is automatically locked if an order exceeds the configured Cash limit."
             },
             {
@@ -2632,10 +2660,39 @@
             } catch (_) {}
         }
 
+        const ARABIC_TO_EN_PARTS = {
+            "وسادات المكابح الأمامية": "Front Brake Pads",
+            "أقراص المكابح": "Brake Rotors",
+            "مضخة المياه": "Water Pump",
+            "مرشح زيت المحرك": "Engine Oil Filter",
+            "مرشح الهواء": "Air Filter",
+            "شمعات الإشعال": "Spark Plugs",
+            "وشيعة الإشعال": "Ignition Coil",
+            "المولد الكهربائي": "Alternator",
+            "محرك بدء التشغيل": "Starter Motor",
+            "ضاغط المكيف": "A/C Compressor",
+            "المبرد (الرادياتير)": "Radiator",
+            "مضخة الوقود": "Fuel Pump",
+            "سير المحرك": "Serpentine Belt",
+            "ممتص الصدمات": "Shock Absorber",
+            "حساس الأكسجين": "Oxygen Sensor",
+            "بطارية السيارة": "Car Battery"
+        };
+
+        function selectQuickPart(partName) {
+            const input = document.getElementById("part-input");
+            if (input) {
+                input.value = partName;
+                input.focus();
+            }
+        }
+
         const AMAZON_ASSOCIATE_TAG = "motolinkgloba-20";
         function buildAmazonPartSearchUrl(vehicle, part) {
             const cleanVehicle = String(vehicle || "").replace(/\(.*?\)/g, "").trim();
-            const query = [cleanVehicle, String(part || "").trim()].filter(Boolean).join(" ").trim() || "auto spare parts";
+            const rawPart = String(part || "").trim();
+            const searchPart = ARABIC_TO_EN_PARTS[rawPart] || rawPart;
+            const query = [cleanVehicle, searchPart].filter(Boolean).join(" ").trim() || "auto spare parts";
             const params = new URLSearchParams({ k: query, i: "automotive" });
             if (AMAZON_ASSOCIATE_TAG && AMAZON_ASSOCIATE_TAG.trim()) {
                 params.set("tag", AMAZON_ASSOCIATE_TAG.trim());
@@ -2658,7 +2715,7 @@
             const activePayMethod = currentOrderData.paymentMethod || selectedPaymentMethod;
             const methodLabel = activePayMethod === "cash"
                 ? (isRtl ? "نقداً عند الاستلام (Cash)" : "Cash on Delivery")
-                : (isRtl ? "البطاقات العالمية (Visa / Mastercard / Apple Pay)" : "Global Cards (Visa / Mastercard / Apple Pay)");
+                : (isRtl ? "Visa / Mastercard / Apple Pay" : "Visa / Mastercard / Apple Pay");
 
             const parsedPp = parsePaypalAccount(ownerPaypalAccount);
             const ppLink = activePayMethod === "paypal"
