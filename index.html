@@ -461,7 +461,23 @@
                     </div>
 
                     <form id="automated-form" onsubmit="startAutomatedPipeline(event)" class="space-y-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                                <!-- AI Camera Scan for VIN / Registration / Part / Mechanic Note -->
+                        <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-400/35 flex flex-col sm:flex-row items-center justify-between gap-3">
+                            <div class="text-start space-y-0.5">
+                                <div class="text-xs sm:text-sm font-black text-amber-300 flex items-center gap-1.5">
+                                    <i data-lucide="camera" class="w-4 h-4"></i>
+                                    <span>الكاميرا الذكية: صوّر الاستمارة أو القطعة أو ورقة الورشة</span>
+                                </div>
+                                <p id="ai-camera-status" class="text-[11px] text-slate-300">يستخرج الذكاء الاصطناعي رقم الهيكل (VIN) واسم القطعة تلقائياً في ثوانٍ.</p>
+                            </div>
+                            <label for="ai-camera-input" class="cursor-pointer shrink-0 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-obsidian-950 font-black text-xs flex items-center gap-1.5 shadow-md transition-all">
+                                <i data-lucide="scan-line" class="w-4 h-4"></i>
+                                <span>التقط صورة أو ارفعها</span>
+                            </label>
+                            <input id="ai-camera-input" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleAiCameraScan(this)" />
+                        </div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <!-- VIN Input with live 0/17 counter & gentle non-blocking warning -->
                             <div class="space-y-1.5">
                                 <div class="flex items-center justify-between gap-2">
@@ -503,6 +519,20 @@
                                     <button type="button" onclick="selectQuickPart('ضاغط المكيف')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">ضاغط المكيف</button>
                                     <button type="button" onclick="selectQuickPart('المبرد (الرادياتير)')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">المبرد (الرادياتير)</button>
                                     <button type="button" onclick="selectQuickPart('مضخة الوقود')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">مضخة الوقود</button>
+                                </div>
+                                <!-- AI Live Mechanic Symptom Diagnosis -->
+                                <div class="mt-3 p-3 rounded-2xl bg-obsidian-950/70 border border-white/10 space-y-2">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-[11px] sm:text-xs font-black text-emerald-300 flex items-center gap-1.5">
+                                            <i data-lucide="wrench" class="w-3.5 h-3.5"></i>
+                                            <span>الميكانيكي الذكي: لا تعرف اسم القطعة؟ اوصف العطل بالعامية</span>
+                                        </span>
+                                    </div>
+                                    <div class="flex flex-col sm:flex-row gap-2">
+                                        <input id="ai-symptom-input" type="text" placeholder="مثال: السيارة تقطع عند الإشارة أو المكيف يفصل بالزحمة" class="flex-1 px-3 py-2 rounded-xl bg-obsidian-900 border border-white/15 text-xs text-white focus:outline-none focus:border-emerald-400" />
+                                        <button type="button" id="ai-diagnose-btn" onclick="handleAiMechanicDiagnose()" class="px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-300 font-black text-xs shrink-0 transition-all">تشخيص وترشيح القطعة</button>
+                                    </div>
+                                    <div id="ai-diagnose-result" class="hidden space-y-2 pt-1"></div>
                                 </div>
                             </div>
                         </div>
@@ -2679,7 +2709,154 @@
             "بطارية السيارة": "Car Battery"
         };
 
-        function selectQuickPart(partName) {
+                function compressImageToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error("Read failed"));
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error("Invalid image"));
+                    img.onload = () => {
+                        const maxSide = 1024;
+                        let w = img.width, h = img.height;
+                        if (w > maxSide || h > maxSide) {
+                            if (w >= h) { h = Math.round(h * maxSide / w); w = maxSide; }
+                            else { w = Math.round(w * maxSide / h); h = maxSide; }
+                        }
+                        const canvas = document.createElement("canvas");
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext("2d");
+                        ctx.drawImage(img, 0, 0, w, h);
+                        const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+                        resolve(dataUrl.split(",")[1]);
+                    };
+                    img.src = reader.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handleAiCameraScan(inputEl) {
+            const file = inputEl && inputEl.files && inputEl.files[0];
+            if (!file) return;
+            const statusEl = document.getElementById("ai-camera-status");
+            const isRtl = WORLD_LANGUAGES[currentLang]?.dir === "rtl";
+            if (statusEl) {
+                statusEl.textContent = isRtl ? "جاري فحص الصورة بالذكاء الاصطناعي..." : "Scanning image with AI...";
+                statusEl.className = "text-[11px] text-amber-300 font-bold";
+            }
+            try {
+                const base64 = await compressImageToBase64(file);
+                const resp = await fetch("/api/chat", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        mode: "vision",
+                        imageBase64: base64,
+                        mimeType: "image/jpeg",
+                        lang: currentLang || "ar"
+                    })
+                });
+                const data = await resp.json();
+                if (!resp.ok) throw new Error(data?.error || "Scan failed");
+
+                let updated = [];
+                if (data.vin && String(data.vin).trim().length >= 11) {
+                    const cleanVin = String(data.vin).trim().toUpperCase().replace(/[^A-HJ-NPR-Z0-9]/g, "").slice(0, 17);
+                    const vinInput = document.getElementById("vin-input");
+                    if (vinInput && cleanVin) {
+                        vinInput.value = cleanVin;
+                        handleVinInput(cleanVin);
+                        updated.push("VIN");
+                    }
+                }
+                if (data.part && String(data.part).trim()) {
+                    const partInput = document.getElementById("part-input");
+                    if (partInput) {
+                        partInput.value = String(data.part).trim();
+                        updated.push(isRtl ? "القطعة" : "Part");
+                    }
+                }
+                if (statusEl) {
+                    const msg = data.summary || (updated.length ? (isRtl ? "تم استخراج البيانات — يرجى مراجعتها قبل الإرسال." : "Extracted — please verify before submitting.") : (isRtl ? "لم يتضح رقم هيكل أو قطعة؛ جرب صورة أوضح." : "Could not detect clear VIN/part; try a clearer photo."));
+                    statusEl.textContent = msg;
+                    statusEl.className = updated.length ? "text-[11px] text-emerald-300 font-bold" : "text-[11px] text-amber-300 font-bold";
+                }
+            } catch (err) {
+                if (statusEl) {
+                    statusEl.textContent = isRtl ? "تعذر تحليل الصورة حالياً؛ تأكد من وضوح الصورة أو اكتب البيانات يدوياً." : "Could not scan image right now; please enter details manually.";
+                    statusEl.className = "text-[11px] text-rose-300 font-bold";
+                }
+            } finally {
+                inputEl.value = "";
+            }
+        }
+
+        async function handleAiMechanicDiagnose() {
+            const symInput = document.getElementById("ai-symptom-input");
+            const resBox = document.getElementById("ai-diagnose-result");
+            const btn = document.getElementById("ai-diagnose-btn");
+            const isRtl = WORLD_LANGUAGES[currentLang]?.dir === "rtl";
+            const symptom = symInput ? symInput.value.trim() : "";
+            if (!symptom) {
+                if (symInput) symInput.focus();
+                return;
+            }
+            if (btn) btn.disabled = true;
+            if (resBox) {
+                resBox.classList.remove("hidden");
+                resBox.innerHTML = `<p class="text-[11px] text-emerald-300 font-bold">${isRtl ? "الميكانيكي الذكي يفحص العطل..." : "AI Mechanic is diagnosing..."}</p>`;
+            }
+            try {
+                const vinVal = (document.getElementById("vin-input")?.value || "").trim();
+                const resp = await fetch("/api/chat", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        mode: "diagnose",
+                        symptom,
+                        vehicle: vinVal ? `VIN: ${vinVal}` : "",
+                        lang: currentLang || "ar"
+                    })
+                });
+                const data = await resp.json();
+                if (!resp.ok) throw new Error(data?.error || "Diagnose failed");
+
+                const parts = Array.isArray(data.parts) ? data.parts : [];
+                resBox.innerHTML = "";
+                const diagP = document.createElement("p");
+                diagP.className = "text-xs text-slate-200 leading-relaxed";
+                diagP.textContent = data.diagnosis || "";
+                resBox.appendChild(diagP);
+
+                if (parts.length) {
+                    const chipsWrap = document.createElement("div");
+                    chipsWrap.className = "flex flex-wrap gap-1.5";
+                    parts.forEach(pName => {
+                        const b = document.createElement("button");
+                        b.type = "button";
+                        b.className = "px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 text-[11px] font-black text-emerald-200 transition-all";
+                        b.textContent = `+ ${pName}`;
+                        b.onclick = () => selectQuickPart(pName);
+                        chipsWrap.appendChild(b);
+                    });
+                    resBox.appendChild(chipsWrap);
+                }
+                if (data.safetyNote) {
+                    const noteP = document.createElement("p");
+                    noteP.className = "text-[10px] text-amber-300/90";
+                    noteP.textContent = data.safetyNote;
+                    resBox.appendChild(noteP);
+                }
+            } catch (err) {
+                resBox.innerHTML = `<p class="text-[11px] text-rose-300">${isRtl ? "تعذر التشخيص حالياً؛ حاول مرة أخرى." : "Diagnosis unavailable right now."}</p>`;
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+
+function selectQuickPart(partName) {
             const input = document.getElementById("part-input");
             if (input) {
                 input.value = partName;
