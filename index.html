@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google" content="notranslate" />
     <title id="page-title">MotoLink Global | المساعد العالمي الآلي لطلب وتوصيل قطع غيار السيارات</title>
     <!-- Home Screen & Browser Icons (SVG Data URI for zero-dependency crisp rendering on iOS & Android) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f59e0b'/%3E%3Cstop offset='100%25' stop-color='%23ea580c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='%2307090e'/%3E%3Crect x='10' y='10' width='108' height='108' rx='22' fill='url(%23g)'/%3E%3Ctext x='64' y='78' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='48' fill='%2307090e'%3EML%3C/text%3E%3C/svg%3E" />
@@ -470,7 +471,7 @@
                             <div class="text-start space-y-0.5">
                                 <div class="text-xs sm:text-sm font-black text-amber-300 flex items-center gap-1.5">
                                     <i data-lucide="camera" class="w-4 h-4"></i>
-                                    <span data-i18n="camTitle">الكاميرا الذكية: صوّر الاستمارة أو القطعة أو ورقة الورشة</span>
+                                    <span data-i18n="camTitle">صوّر بطاقة تسجيل المركبة (الملكية) أو رقم الهيكل أو القطعة</span>
                                 </div>
                                 <p id="ai-camera-status" data-i18n="camStatusDefault" class="text-[11px] text-slate-300">يستخرج الذكاء الاصطناعي رقم الهيكل (VIN) واسم القطعة تلقائياً في ثوانٍ.</p>
                                 <button type="button" id="ai-camera-share-btn" onclick="shareAiResultToWhatsApp('camera')" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-[11px] font-bold text-emerald-300 transition-all">
@@ -552,6 +553,16 @@
                                         </div>
                                         <div id="ai-mileage-result" class="hidden space-y-2 pt-1"></div>
                                     </div>
+                                    <div class="pt-2 border-t border-white/10 space-y-2">
+                                        <div class="flex flex-wrap items-center justify-between gap-2">
+                                            <span class="text-[11px] sm:text-xs font-black text-cyan-300 flex items-center gap-1.5">
+                                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                                <span data-i18n="crossTitle">كاشف البديل المتطابق الأرخص (سيارات مشتركة في نفس القطعة)</span>
+                                            </span>
+                                            <button type="button" id="ai-crossmatch-btn" onclick="handleAiCrossMatch()" data-i18n="crossBtn" class="px-3.5 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 font-black text-xs shrink-0 transition-all">كشف البديل الأرخص</button>
+                                        </div>
+                                        <div id="ai-crossmatch-result" class="hidden space-y-2 pt-1"></div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -565,10 +576,10 @@
 
                             <!-- Preferred Part Grade -->
                             <div class="space-y-1.5">
-                                <label for="grade-pref-select" data-i18n="lblGradePref" class="block text-xs sm:text-sm font-bold text-slate-200">فئة القطعة</label>
+                                <label for="grade-pref-select" data-i18n="lblGradePref" class="block text-xs sm:text-sm font-bold text-slate-200">جودة القطعة</label>
                                 <select id="grade-pref-select" class="w-full px-4 py-3 rounded-2xl bg-obsidian-950/90 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400 transition-colors">
-                                    <option value="oem" data-i18n="optGradeOem">أصلي (Genuine OEM)</option>
-                                    <option value="aftermarket" data-i18n="optGradeAftermarket">بديل معتمد (Certified Tier-1)</option>
+                                    <option value="oem" data-i18n="optGradeOem">أصلي وكالة (Genuine OEM)</option>
+                                    <option value="aftermarket" data-i18n="optGradeAftermarket">بديل درجة أولى (Certified Tier-1)</option>
                                 </select>
                             </div>
 
@@ -587,7 +598,7 @@
 
                         <button type="submit" class="w-full py-5 px-6 rounded-2xl primary-gradient text-slate-950 font-black text-base sm:text-lg shadow-2xl shadow-orange-500/30 hover:brightness-110 transition-all active:scale-[0.99] flex items-center justify-center gap-2.5">
                             <i data-lucide="bot" class="w-5 h-5"></i>
-                            <span data-i18n="btnStartAuto">تشغيل البحث والتسعير الآلي الآن</span>
+                            <span data-i18n="btnStartAuto">البحث والتسعير الفوري</span>
                         </button>
                     </form>
                 </div>
@@ -874,7 +885,7 @@
         <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6">
             <div class="space-y-2 text-center md:text-start">
                 <span data-i18n="appBadge" class="text-xs font-extrabold text-amber-400">متوافق مع جميع الهواتف • خيار APK إضافي للأندرويد</span>
-                <h2 data-i18n="appTitle" class="text-lg sm:text-xl font-black text-white">استخدم المنصة مباشرة على iPhone و Android، أو حمّل نسخة APK الاختيارية</h2>
+                <h2 data-i18n="appTitle" translate="no" class="text-lg sm:text-xl font-black text-white">استخدم المنصة مباشرة على iPhone و Android، أو حمّل نسخة APK الاختيارية</h2>
                 <p id="app-runtime-context" class="text-xs sm:text-sm text-slate-400 max-w-xl">
                     يعمل هذا الرابط فوراً على جميع المتصفحات (Safari على iPhone و Chrome على Android) دون تحذيرات تثبيت، مع توفر ملف APK كخيار إضافي لمستخدمي Android فقط.
                 </p>
@@ -892,7 +903,7 @@
                     </button>
 
                     <div class="p-3.5 rounded-2xl bg-obsidian-950/90 border border-white/10 text-[11px] text-slate-400 space-y-1 max-w-xs">
-                        <div data-i18n="apkInstallTitle" class="font-extrabold text-slate-200">ملاحظة لمستخدمي iPhone و Android:</div>
+                        <div data-i18n="apkInstallTitle" translate="no" class="font-extrabold text-slate-200">ملاحظة لمستخدمي iPhone و Android:</div>
                         <p data-i18n="apkInstallSteps">• iPhone (iOS): استخدم المتصفح مباشرة واضغط مشاركة ← «إضافة إلى الشاشة الرئيسية». • Android: يمكنك الطلب مباشرة من المتصفح أو تحميل ملف APK الاختياري والسماح بالتثبيت من المتصفح.</p>
                     </div>
                 </div>
@@ -1178,12 +1189,12 @@
                 vinGuidanceIOQ: "ملاحظة لطيفة: يحتوي الرقم على الأحرف (I / O / Q) التي لا تُستخدم غالباً في أرقام VIN القياسية؛ تأكد من صحتها.",
                 lblPart: "القطعة المطلوبة أو رقم القطعة (OEM)",
                 lblDest: "الدولة والمدينة للتوصيل",
-                lblGradePref: "فئة القطعة",
-                optGradeOem: "أصلي (Genuine OEM)",
-                optGradeAftermarket: "بديل معتمد (Certified Tier-1)",
+                lblGradePref: "جودة القطعة",
+                optGradeOem: "أصلي وكالة (Genuine OEM)",
+                optGradeAftermarket: "بديل درجة أولى (Certified Tier-1)",
                 lblContact: "البريد الإلكتروني أو واتساب للتتبع",
                 vinCustomsNotice: "تنويه: يتم التحقق من مطابقة القطعة عبر رقم الهيكل (VIN)، وتخضع أي رسوم جمركية أو ضرائب استيراد في بلد الوصول—إن وُجدت—لأنظمة دولة المستلم.",
-                btnStartAuto: "تشغيل البحث والتسعير الآلي الآن",
+                btnStartAuto: "البحث والتسعير الفوري",
                 s2Title: "جارٍ تنفيذ المسار الآلي...",
                 s2Sub: "يرجى الانتظار ثوانٍ بينما يقوم النظام بإتمام الخطوات تلقائياً",
                 proc1: "1. فك تشفير بيانات المركبة من رقم الهيكل (VIN)",
@@ -1274,7 +1285,7 @@
                 arTitle: "المجيب الآلي • MotoLink",
                 arStatus: "متصل ويرد فوراً (24/7)",
                 arGreeting: "مرحباً بك في المجيب الآلي لمنصة MotoLink العالمية. كيف يمكنني مساعدتك اليوم؟ (طرق الدفع المعتمدة لدينا هي Visa / Mastercard / Apple Pay عبر Amazon أو نقداً عند الاستلام، وتخضع الطلبات لشروط الخدمة وسياسة الخصوصية).",
-                camTitle: "الكاميرا الذكية: صوّر الاستمارة أو القطعة أو ورقة الورشة",
+                camTitle: "صوّر بطاقة تسجيل المركبة (الملكية) أو رقم الهيكل أو القطعة",
                 camStatusDefault: "يستخرج الذكاء الاصطناعي رقم الهيكل (VIN) واسم القطعة تلقائياً في ثوانٍ.",
                 camBtn: "التقط صورة أو ارفعها",
                 shareWaBtn: "مشاركة النتيجة عبر واتساب",
@@ -1282,6 +1293,8 @@
                 mechBtn: "تشخيص وترشيح القطعة",
                 mileageTitle: "فحص القطع الاستهلاكية حسب ممشى السيارة (كم)",
                 mileageBtn: "فحص الممشى",
+                crossTitle: "كاشف البديل المتطابق الأرخص (سيارات مشتركة في نفس القطعة)",
+                crossBtn: "كشف البديل الأرخص",
                 phVin: "مثال: WDBUF56X58B123456",
                 phPart: "مثال: مضخة المياه أو Water Pump أو رقم القطعة",
                 phSymptom: "مثال: السيارة تقطع عند الإشارة أو المكيف يفصل بالزحمة",
@@ -1327,7 +1340,7 @@
                 optGradeAftermarket: "Certified Tier-1 Aftermarket",
                 lblContact: "Email or WhatsApp for Tracking",
                 vinCustomsNotice: "Notice: Fitment is verified via VIN, and any destination customs duties or import taxes—if applicable—are governed by the recipient country's regulations.",
-                btnStartAuto: "Run Automated Search & Quote",
+                btnStartAuto: "Instant Search & Quote",
                 s2Title: "Running Automated Pipeline...",
                 s2Sub: "Please wait a few seconds while the system processes your request",
                 proc1: "1. Decoding vehicle specs from VIN",
@@ -1402,10 +1415,10 @@
                 btnViewOrders: "View Order History",
                 btnNewOrder: "New Automated Order",
                 appBadge: "Works on All Phones • Optional Android APK",
-                appTitle: "Use Directly on iPhone & Android, or Download Optional Android APK",
+                appTitle: "Use Directly on iPhone and Android, or Download Optional Android APK",
                 btnDownloadApk: "Download Android APK (Optional for Android Only)",
                 btnCopyAppLink: "Copy Direct Platform Link",
-                apkInstallTitle: "Note for iPhone & Android Users:",
+                apkInstallTitle: "Note for iPhone and Android Users:",
                 apkInstallSteps: "• iPhone (iOS): Use your browser directly and tap Share → 'Add to Home Screen'. • Android: Order instantly in your browser or download the optional APK and allow browser installation.",
                 appQrHint: "Scan to open platform or download Android APK",
                 ownerSaveBtn: "Save & Apply Settings Immediately",
@@ -1418,7 +1431,7 @@
                 arTitle: "Auto-Responder • MotoLink",
                 arStatus: "Online • Instant Replies (24/7)",
                 arGreeting: "Welcome to the MotoLink Global Auto-Responder. How can I help you today? (Accepted payment methods are Visa / Mastercard / Apple Pay via Amazon or Cash on Delivery, governed by our Terms of Service & Privacy Policy.)",
-                camTitle: "AI Smart Camera: Scan Registration, VIN Plate, or Part",
+                camTitle: "Scan Vehicle Registration, VIN, or Part",
                 camStatusDefault: "AI automatically extracts the 17-character VIN and spare part name in seconds.",
                 camBtn: "Take or Upload Photo",
                 shareWaBtn: "Share Result via WhatsApp",
@@ -1426,6 +1439,8 @@
                 mechBtn: "Diagnose & Suggest Part",
                 mileageTitle: "Preventive Parts Check by Odometer Mileage (km)",
                 mileageBtn: "Check Mileage",
+                crossTitle: "Cheaper Cross-Brand Match (Shared-Platform Vehicles)",
+                crossBtn: "Find Cheaper Match",
                 phVin: "e.g. WDBUF56X58B123456",
                 phPart: "e.g. Water Pump or OEM Part Number",
                 phSymptom: "e.g. Engine hesitates at idle or AC blows warm in traffic",
@@ -3058,6 +3073,83 @@
             }
         }
 
+        async function handleAiCrossMatch() {
+            const partInput = document.getElementById("part-input");
+            const resBox = document.getElementById("ai-crossmatch-result");
+            const btn = document.getElementById("ai-crossmatch-btn");
+            const isRtl = WORLD_LANGUAGES[currentLang]?.dir === "rtl";
+            const part = partInput ? partInput.value.trim() : "";
+            if (!part) {
+                if (partInput) partInput.focus();
+                if (typeof showToast === "function") {
+                    showToast(isRtl ? "اكتب اسم القطعة المطلوبة أولاً (مثال: مضخة المياه)." : "Enter the required part name first.");
+                }
+                return;
+            }
+            if (btn) btn.disabled = true;
+            if (resBox) {
+                resBox.classList.remove("hidden");
+                resBox.innerHTML = `<p class="text-[11px] text-cyan-300 font-bold">${isRtl ? "جارٍ البحث عن سيارات تشترك في نفس القطعة بسعر أقل..." : "Checking shared-platform cheaper matches..."}</p>`;
+            }
+            try {
+                const vinVal = (document.getElementById("vin-input")?.value || "").trim();
+                const resp = await fetch("/api/chat", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        mode: "crossmatch",
+                        part,
+                        vehicle: vinVal ? `VIN: ${vinVal}` : "",
+                        lang: currentLang || "ar"
+                    })
+                });
+                const data = await resp.json();
+                if (!resp.ok) throw new Error(data?.error || "Crossmatch failed");
+
+                resBox.innerHTML = "";
+                if (data.summary) {
+                    const pSum = document.createElement("p");
+                    pSum.className = "text-xs text-slate-200 leading-relaxed";
+                    pSum.textContent = data.summary;
+                    resBox.appendChild(pSum);
+                }
+                const matches = Array.isArray(data.matches) ? data.matches : [];
+                if (matches.length) {
+                    const wrap = document.createElement("div");
+                    wrap.className = "flex flex-wrap gap-1.5";
+                    matches.forEach(m => {
+                        if (!m || !m.brandModel) return;
+                        const a = document.createElement("a");
+                        const q = encodeURIComponent(m.searchQuery || `${m.brandModel} ${part}`);
+                        a.href = `https://www.amazon.com/s?k=${q}&tag=motolinkgloba-20`;
+                        a.target = "_blank";
+                        a.rel = "noopener noreferrer";
+                        a.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/40 text-[11px] font-black text-cyan-200 transition-all";
+                        a.textContent = `Amazon: ${m.brandModel}`;
+                        wrap.appendChild(a);
+                    });
+                    resBox.appendChild(wrap);
+                }
+                if (data.safetyNote) {
+                    const noteP = document.createElement("p");
+                    noteP.className = "text-[10px] text-amber-300/90";
+                    noteP.textContent = data.safetyNote;
+                    resBox.appendChild(noteP);
+                }
+                window._lastCrossSummary = `${data.summary || ""}${matches.length ? " (" + matches.map(m => m.brandModel).filter(Boolean).join(" / ") + ")" : ""}`;
+                const sBtn = document.createElement("button");
+                sBtn.type = "button";
+                sBtn.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-[11px] font-bold text-emerald-300 transition-all";
+                sBtn.textContent = isRtl ? "مشاركة النتيجة عبر واتساب" : "Share via WhatsApp";
+                sBtn.onclick = () => shareAiResultToWhatsApp("crossmatch");
+                resBox.appendChild(sBtn);
+            } catch (err) {
+                resBox.innerHTML = `<p class="text-[11px] text-rose-300">${isRtl ? "تعذر فحص البدائل حالياً؛ حاول مرة أخرى." : "Cross-match unavailable right now."}</p>`;
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+
         function shareAiResultToWhatsApp(source) {
             const vin = (document.getElementById("vin-input")?.value || "").trim();
             const part = (document.getElementById("part-input")?.value || "").trim();
@@ -3065,6 +3157,7 @@
             if (source === "camera") detail = window._lastCameraSummary || "";
             else if (source === "diagnose") detail = window._lastDiagSummary || "";
             else if (source === "mileage") detail = window._lastMileageSummary || "";
+            else if (source === "crossmatch") detail = window._lastCrossSummary || "";
 
             const lines = ["فحص مركبة عبر MotoLink Global:"];
             if (vin) lines.push(`• رقم الهيكل (VIN): ${vin}`);
