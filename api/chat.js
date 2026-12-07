@@ -1,34 +1,49 @@
 module.exports = async function handler(req, res) {
-  if (req.method !== "POST") {
-    return res.status(405).json({ error: "Method not allowed" });
-  }
-
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = (process.env.GEMINI_API_KEY || "").trim();
   if (!apiKey) {
     return res.status(500).json({
       error: "GEMINI_API_KEY is not configured in Vercel Environment Variables."
     });
   }
 
+  const callGemini = async (payload) => {
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }
+    );
+    const data = await response.json();
+    if (!response.ok) {
+      throw new Error(data?.error?.message || "Gemini API error");
+    }
+    return data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+  };
+
+  if (req.method === "GET") {
+    if (req.query && req.query.test === "1") {
+      try {
+        const reply = await callGemini({
+          contents: [{ role: "user", parts: [{ text: "Reply with OK" }] }]
+        });
+        return res.status(200).json({ ok: true, reply });
+      } catch (err) {
+        console.error("API_CHAT_TEST_ERR:", err.message || err);
+        return res.status(500).json({ ok: false, error: err.message || "Gemini test failed" });
+      }
+    }
+    return res.status(405).json({ error: "Method not allowed" });
+  }
+
+  if (req.method !== "POST") {
+    return res.status(405).json({ error: "Method not allowed" });
+  }
+
   try {
     const parsedBody = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
     const { mode = "chat", message, history = [], lang = "ar", imageBase64, mimeType, symptom, vehicle } = parsedBody;
-
-    const callGemini = async (payload) => {
-      const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        }
-      );
-      const data = await response.json();
-      if (!response.ok) {
-        throw new Error(data?.error?.message || "Gemini API error");
-      }
-      return data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-    };
 
     if (mode === "vision") {
       if (!imageBase64 || typeof imageBase64 !== "string") {
@@ -121,6 +136,7 @@ module.exports = async function handler(req, res) {
 
     return res.status(200).json({ reply });
   } catch (err) {
+    console.error("API_CHAT_ERR:", err.message || err);
     return res.status(500).json({ error: err.message || "Internal server error" });
   }
 }
