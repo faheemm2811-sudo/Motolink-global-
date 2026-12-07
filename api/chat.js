@@ -46,7 +46,7 @@ module.exports = async function handler(req, res) {
 
   try {
     const parsedBody = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
-    const { mode = "chat", message, history = [], lang = "ar", imageBase64, mimeType, symptom, vehicle, mileage } = parsedBody;
+    const { mode = "chat", message, history = [], lang = "ar", imageBase64, mimeType, symptom, vehicle, mileage, part } = parsedBody;
 
     if (mode === "vision") {
       if (!imageBase64 || typeof imageBase64 !== "string") {
@@ -133,6 +133,34 @@ module.exports = async function handler(req, res) {
         parsed = JSON.parse(raw.replace(/```json|```/g, "").trim());
       } catch (_) {
         parsed.summary = raw || "يرجى مراجعة جدول الصيانة مع فني مختص.";
+      }
+      return res.status(200).json(parsed);
+    }
+
+    if (mode === "crossmatch") {
+      if (!part || typeof part !== "string") {
+        return res.status(400).json({ error: "Part name is required." });
+      }
+      const prompt = [
+        "You are an automotive OEM cross-compatibility specialist for MotoLink Global.",
+        vehicle ? `Vehicle: ${vehicle}.` : "Vehicle: not specified (give general OEM group examples if relevant).",
+        `Requested part: "${part}".`,
+        "Identify 1 to 3 likely shared-platform or sister-brand vehicle models within the same parent auto group (e.g., Toyota for Lexus, Nissan for Infiniti, Hyundai/Kia, VW/Audi, Chevy/GMC) that commonly share this part at a lower price.",
+        "Respond ONLY with valid JSON (no markdown fences) in this exact shape:",
+        '{"summary":"","matches":[{"brandModel":"","searchQuery":""}],"safetyNote":""}',
+        `Write "summary" and "safetyNote" in ${lang === "ar" ? "clear formal Arabic" : "English"}. Keep "searchQuery" in concise English (e.g. "Toyota Highlander water pump OEM") suitable for Amazon search. Always state in safetyNote that this is a preliminary match and the user must verify the exact OEM part number before ordering.`
+      ].join(" ");
+
+      const raw = await callGemini({
+        contents: [{ role: "user", parts: [{ text: prompt }] }],
+        generationConfig: { responseMimeType: "application/json" }
+      });
+
+      let parsed = { summary: "", matches: [], safetyNote: "" };
+      try {
+        parsed = JSON.parse(raw.replace(/```json|```/g, "").trim());
+      } catch (_) {
+        parsed.summary = raw || "يرجى التحقق من رقم القطعة الأصلي (OEM) لمطابقة البدائل.";
       }
       return res.status(200).json(parsed);
     }
