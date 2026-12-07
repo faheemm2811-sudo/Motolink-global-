@@ -423,24 +423,24 @@
                 </div>
             </div>
 
-            <!-- 4-Step Progress Bar -->
+            <!-- 4-Step Progress Bar (Interactive Navigation) -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-6">
-                <div id="step-pill-1" class="step-pill-active border rounded-2xl px-3 py-2.5 flex items-center gap-2 text-xs font-extrabold transition-all">
+                <button type="button" onclick="handleStepPillClick(1)" id="step-pill-1" class="step-pill-active cursor-pointer hover:brightness-110 border rounded-2xl px-3 py-2.5 flex items-center gap-2 text-xs font-extrabold transition-all text-start">
                     <span class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center font-black shrink-0">1</span>
                     <span data-i18n="step1Label" class="truncate">بيانات الطلب والـ VIN</span>
-                </div>
-                <div id="step-pill-2" class="bg-obsidian-900/70 border border-white/10 text-slate-400 rounded-2xl px-3 py-2.5 flex items-center gap-2 text-xs font-bold transition-all">
+                </button>
+                <button type="button" onclick="handleStepPillClick(2)" id="step-pill-2" class="bg-obsidian-900/70 cursor-pointer hover:border-amber-400/50 border border-white/10 text-slate-400 rounded-2xl px-3 py-2.5 flex items-center gap-2 text-xs font-bold transition-all text-start">
                     <span class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center font-black shrink-0">2</span>
                     <span data-i18n="step2Label" class="truncate">المطابقة الآلية</span>
-                </div>
-                <div id="step-pill-3" class="bg-obsidian-900/70 border border-white/10 text-slate-400 rounded-2xl px-3 py-2.5 flex items-center gap-2 text-xs font-bold transition-all">
+                </button>
+                <button type="button" onclick="handleStepPillClick(3)" id="step-pill-3" class="bg-obsidian-900/70 cursor-pointer hover:border-amber-400/50 border border-white/10 text-slate-400 rounded-2xl px-3 py-2.5 flex items-center gap-2 text-xs font-bold transition-all text-start">
                     <span class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center font-black shrink-0">3</span>
                     <span data-i18n="step3Label" class="truncate">التسعير والدفع</span>
-                </div>
-                <div id="step-pill-4" class="bg-obsidian-900/70 border border-white/10 text-slate-400 rounded-2xl px-3 py-2.5 flex items-center gap-2 text-xs font-bold transition-all">
+                </button>
+                <button type="button" onclick="handleStepPillClick(4)" id="step-pill-4" class="bg-obsidian-900/70 cursor-pointer hover:border-amber-400/50 border border-white/10 text-slate-400 rounded-2xl px-3 py-2.5 flex items-center gap-2 text-xs font-bold transition-all text-start">
                     <span class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center font-black shrink-0">4</span>
                     <span data-i18n="step4Label" class="truncate">التأكيد والتتبع</span>
-                </div>
+                </button>
             </div>
 
             <!-- Main Interactive Automation Card -->
@@ -2322,12 +2322,47 @@
             }
         }
 
+        // Interactive 4-Step Pill Handler
+        function handleStepPillClick(targetStep) {
+            const isRtl = WORLD_LANGUAGES[currentLang]?.dir === "rtl";
+            if (targetStep === 1) {
+                goToStep(1);
+                return;
+            }
+            if (targetStep === 4) {
+                const confId = (document.getElementById("conf-order-id")?.textContent || "").trim();
+                if (confId && confId !== "#MTL-0000") {
+                    goToStep(4);
+                } else {
+                    toggleOrdersModal(true);
+                }
+                return;
+            }
+            if (currentOrderData) {
+                goToStep(targetStep);
+                return;
+            }
+            const vinVal = (document.getElementById("vin-input")?.value || "").trim();
+            const partVal = (document.getElementById("part-input")?.value || "").trim();
+            if (vinVal && partVal) {
+                const form = document.getElementById("request-form");
+                if (form) form.requestSubmit();
+                return;
+            }
+            goToStep(1);
+            const focusEl = !vinVal ? document.getElementById("vin-input") : document.getElementById("part-input");
+            if (focusEl) focusEl.focus();
+            if (typeof showToast === "function") {
+                showToast(isRtl ? "أدخل رقم الهيكل والقطعة أولاً للانتقال للتسعير." : "Enter VIN and part first to view quote.");
+            }
+        }
+
         // Step Navigation
         function goToStep(stepNum) {
             [1, 2, 3, 4].forEach(n => {
                 document.getElementById(`view-step-${n}`).classList.toggle("hidden", n !== stepNum);
                 const pill = document.getElementById(`step-pill-${n}`);
-                pill.className = "rounded-2xl px-3 py-2.5 flex items-center gap-2 text-xs transition-all border ";
+                pill.className = "rounded-2xl px-3 py-2.5 flex items-center gap-2 text-xs transition-all border cursor-pointer text-start hover:border-amber-400/50 ";
                 if (n < stepNum) {
                     pill.className += "step-pill-done font-extrabold";
                 } else if (n === stepNum) {
