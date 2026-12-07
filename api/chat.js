@@ -8,7 +8,7 @@ module.exports = async function handler(req, res) {
 
   const callGemini = async (payload) => {
     const response = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
       {
         method: "POST",
         headers: {
@@ -143,4 +143,3 @@ module.exports = async function handler(req, res) {
     return res.status(500).json({ error: err.message || "Internal server error" });
   }
 }
-
