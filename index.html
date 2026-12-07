@@ -423,22 +423,26 @@
                 </div>
             </div>
 
-            <!-- 4-Step Progress Bar (Interactive Navigation) -->
+            <!-- 4-Step Progress Bar (Interactive Navigation with Icons) -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-6">
-                <button type="button" onclick="handleStepPillClick(1)" id="step-pill-1" class="step-pill-active cursor-pointer hover:brightness-110 border rounded-2xl px-3 py-2.5 flex items-center gap-2 text-xs font-extrabold transition-all text-start">
-                    <span class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center font-black shrink-0">1</span>
-                    <span data-i18n="step1Label" class="truncate">بيانات الطلب والـ VIN</span>
+                <button type="button" onclick="handleStepPillClick(1)" id="step-pill-1" class="step-pill-active cursor-pointer border rounded-full px-3 py-2.5 flex items-center gap-1.5 text-xs font-extrabold transition-all duration-150 ease-out active:scale-95 text-start">
+                    <span class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center font-black shrink-0 transition-colors duration-150">1</span>
+                    <i data-lucide="scan-barcode" class="w-3.5 h-3.5 shrink-0 text-amber-400"></i>
+                    <span data-i18n="step1Label" class="truncate">الطلب والـ VIN</span>
                 </button>
-                <button type="button" onclick="handleStepPillClick(2)" id="step-pill-2" class="bg-obsidian-900/70 cursor-pointer hover:border-amber-400/50 border border-white/10 text-slate-400 rounded-2xl px-3 py-2.5 flex items-center gap-2 text-xs font-bold transition-all text-start">
-                    <span class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center font-black shrink-0">2</span>
-                    <span data-i18n="step2Label" class="truncate">المطابقة الآلية</span>
+                <button type="button" onclick="handleStepPillClick(2)" id="step-pill-2" class="bg-obsidian-900/70 cursor-pointer hover:border-amber-400/50 border border-white/10 text-slate-400 rounded-full px-3 py-2.5 flex items-center gap-1.5 text-xs font-bold transition-all duration-150 ease-out active:scale-95 text-start">
+                    <span class="w-6 h-6 rounded-full bg-white/10 text-slate-300 flex items-center justify-center font-black shrink-0 transition-colors duration-150">2</span>
+                    <i data-lucide="tag" class="w-3.5 h-3.5 shrink-0 text-amber-400"></i>
+                    <span data-i18n="step2Label" class="truncate">المطابقة</span>
                 </button>
-                <button type="button" onclick="handleStepPillClick(3)" id="step-pill-3" class="bg-obsidian-900/70 cursor-pointer hover:border-amber-400/50 border border-white/10 text-slate-400 rounded-2xl px-3 py-2.5 flex items-center gap-2 text-xs font-bold transition-all text-start">
-                    <span class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center font-black shrink-0">3</span>
+                <button type="button" onclick="handleStepPillClick(3)" id="step-pill-3" class="bg-obsidian-900/70 cursor-pointer hover:border-amber-400/50 border border-white/10 text-slate-400 rounded-full px-3 py-2.5 flex items-center gap-1.5 text-xs font-bold transition-all duration-150 ease-out active:scale-95 text-start">
+                    <span class="w-6 h-6 rounded-full bg-white/10 text-slate-300 flex items-center justify-center font-black shrink-0 transition-colors duration-150">3</span>
+                    <i data-lucide="package" class="w-3.5 h-3.5 shrink-0 text-amber-400"></i>
                     <span data-i18n="step3Label" class="truncate">التسعير والدفع</span>
                 </button>
-                <button type="button" onclick="handleStepPillClick(4)" id="step-pill-4" class="bg-obsidian-900/70 cursor-pointer hover:border-amber-400/50 border border-white/10 text-slate-400 rounded-2xl px-3 py-2.5 flex items-center gap-2 text-xs font-bold transition-all text-start">
-                    <span class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center font-black shrink-0">4</span>
+                <button type="button" onclick="handleStepPillClick(4)" id="step-pill-4" class="bg-obsidian-900/70 cursor-pointer hover:border-amber-400/50 border border-white/10 text-slate-400 rounded-full px-3 py-2.5 flex items-center gap-1.5 text-xs font-bold transition-all duration-150 ease-out active:scale-95 text-start">
+                    <span class="w-6 h-6 rounded-full bg-white/10 text-slate-300 flex items-center justify-center font-black shrink-0 transition-colors duration-150">4</span>
+                    <i data-lucide="truck" class="w-3.5 h-3.5 shrink-0 text-amber-400"></i>
                     <span data-i18n="step4Label" class="truncate">التأكيد والتتبع</span>
                 </button>
             </div>
@@ -950,7 +954,13 @@
                 <span>•</span>
                 <button id="footer-owner-btn" type="button" onclick="toggleOwnerModal(true)" data-i18n="navOwnerBtn" style="display:none" class="hover:text-amber-400 transition-colors">إعدادات المالك</button>
             </div>
-            <span data-i18n="footerNote" class="text-slate-400">نظام طلب وتوصيل قطع غيار آلي يغطي جميع دول العالم 🌍</span>
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
+                <a href="https://www.tiktok.com/@motolink47" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 font-bold text-xs transition-all">
+                    <svg class="w-3.5 h-3.5 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                    <span translate="no">TikTok @motolink47</span>
+                </a>
+                <span data-i18n="footerNote" class="text-slate-400">نظام طلب وتوصيل قطع غيار آلي يغطي جميع دول العالم 🌍</span>
+            </div>
         </div>
     </footer>
 
@@ -1139,8 +1149,8 @@
                 heroTitle2: " بفحص رقم الهيكل (VIN) بالذكاء الاصطناعي.",
                 heroDesc: "أدخل رقم هيكل مركبتك (VIN) والقطعة المطلوبة ووجهة التوصيل في أي دولة؛ سيقوم نظامنا الآلي بمطابقة القطعة وحساب الشحن الدولي مع الدفع عبر Visa وMastercard وApple Pay أو نقداً عند الاستلام.",
                 homeScreenHint: "نصيحة للهواتف: افتح القائمة في Safari (iPhone) أو Chrome (Android) واختر «إضافة إلى الشاشة الرئيسية» لتثبيت أيقونة MotoLink فوراً.",
-                step1Label: "بيانات الطلب والـ VIN",
-                step2Label: "المطابقة الآلية",
+                step1Label: "الطلب والـ VIN",
+                step2Label: "المطابقة",
                 step3Label: "التسعير والدفع",
                 step4Label: "التأكيد والتتبع",
                 s1Title: "ابحث عن قطعة غيار أو ابدأ طلباً",
@@ -2322,38 +2332,26 @@
             }
         }
 
-        // Interactive 4-Step Pill Handler
+        // Interactive 4-Step Pill Handler (instant highlight + smooth switch)
         function handleStepPillClick(targetStep) {
             const isRtl = WORLD_LANGUAGES[currentLang]?.dir === "rtl";
-            if (targetStep === 1) {
-                goToStep(1);
-                return;
-            }
-            if (targetStep === 4) {
-                const confId = (document.getElementById("conf-order-id")?.textContent || "").trim();
-                if (confId && confId !== "#MTL-0000") {
-                    goToStep(4);
-                } else {
-                    toggleOrdersModal(true);
+            goToStep(targetStep);
+            if ((targetStep === 2 || targetStep === 3) && !currentOrderData) {
+                const vinVal = (document.getElementById("vin-input")?.value || "").trim();
+                const partVal = (document.getElementById("part-input")?.value || "").trim();
+                if (vinVal && partVal) {
+                    const form = document.getElementById("request-form");
+                    if (form) form.requestSubmit();
+                } else if (typeof showToast === "function") {
+                    showToast(isRtl ? "أدخل رقم الهيكل والقطعة في الخطوة 1 لعرض التسعير." : "Enter VIN & part in Step 1 to generate quote.");
                 }
-                return;
-            }
-            if (currentOrderData) {
-                goToStep(targetStep);
-                return;
-            }
-            const vinVal = (document.getElementById("vin-input")?.value || "").trim();
-            const partVal = (document.getElementById("part-input")?.value || "").trim();
-            if (vinVal && partVal) {
-                const form = document.getElementById("request-form");
-                if (form) form.requestSubmit();
-                return;
-            }
-            goToStep(1);
-            const focusEl = !vinVal ? document.getElementById("vin-input") : document.getElementById("part-input");
-            if (focusEl) focusEl.focus();
-            if (typeof showToast === "function") {
-                showToast(isRtl ? "أدخل رقم الهيكل والقطعة أولاً للانتقال للتسعير." : "Enter VIN and part first to view quote.");
+            } else if (targetStep === 4) {
+                const confId = (document.getElementById("conf-order-id")?.textContent || "").trim();
+                if (!confId || confId === "#MTL-0000") {
+                    if (typeof showToast === "function") {
+                        showToast(isRtl ? "لم يتم تأكيد طلب بعد — يمكنك متابعة طلباتك من «طلباتي»." : "No confirmed order yet — check My Orders.");
+                    }
+                }
             }
         }
 
@@ -2362,13 +2360,17 @@
             [1, 2, 3, 4].forEach(n => {
                 document.getElementById(`view-step-${n}`).classList.toggle("hidden", n !== stepNum);
                 const pill = document.getElementById(`step-pill-${n}`);
-                pill.className = "rounded-2xl px-3 py-2.5 flex items-center gap-2 text-xs transition-all border cursor-pointer text-start hover:border-amber-400/50 ";
+                const badge = pill ? pill.querySelector("span") : null;
+                pill.className = "rounded-full px-3 py-2.5 flex items-center gap-2 text-xs transition-all duration-150 ease-out active:scale-95 border cursor-pointer text-start hover:border-amber-400/50 ";
                 if (n < stepNum) {
                     pill.className += "step-pill-done font-extrabold";
+                    if (badge) badge.className = "w-6 h-6 rounded-full bg-emerald-500 text-slate-950 flex items-center justify-center font-black shrink-0 transition-colors duration-150";
                 } else if (n === stepNum) {
                     pill.className += "step-pill-active font-extrabold";
+                    if (badge) badge.className = "w-6 h-6 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center font-black shrink-0 transition-colors duration-150";
                 } else {
                     pill.className += "bg-obsidian-900/70 border-white/10 text-slate-400 font-bold";
+                    if (badge) badge.className = "w-6 h-6 rounded-full bg-white/10 text-slate-300 flex items-center justify-center font-black shrink-0 transition-colors duration-150";
                 }
             });
             lucide.createIcons();
