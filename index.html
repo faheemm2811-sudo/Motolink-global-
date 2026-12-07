@@ -459,10 +459,7 @@
                             <h2 data-i18n="s1Title" class="text-base sm:text-xl font-black text-white">ابحث عن قطعة غيار أو ابدأ طلباً</h2>
                             <p data-i18n="s1Sub" class="text-xs sm:text-sm text-slate-400">فحص فوري برقم الهيكل داخل متصفح هاتفك</p>
                         </div>
-                        <button type="button" onclick="fillDemoRequest()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-amber-300 transition-all">
-                            <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
-                            <span data-i18n="btnDemoFill">تعبئة مثال تجريبي</span>
-                        </button>
+
                     </div>
 
                     <form id="automated-form" onsubmit="startAutomatedPipeline(event)" class="space-y-4">
@@ -519,51 +516,7 @@
                                     <option value="حساس الأكسجين"></option>
                                     <option value="بطارية السيارة"></option>
                                 </datalist>
-                                <div class="flex flex-wrap gap-1.5 pt-2">
-                                    <button type="button" data-i18n="qp1" onclick="selectQuickPart(this.textContent)" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">وسادات المكابح الأمامية</button>
-                                    <button type="button" data-i18n="qp2" onclick="selectQuickPart(this.textContent)" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">مضخة المياه</button>
-                                    <button type="button" data-i18n="qp3" onclick="selectQuickPart(this.textContent)" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">مرشح زيت المحرك</button>
-                                    <button type="button" data-i18n="qp4" onclick="selectQuickPart(this.textContent)" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">شمعات الإشعال</button>
-                                    <button type="button" data-i18n="qp5" onclick="selectQuickPart(this.textContent)" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">المولد الكهربائي</button>
-                                    <button type="button" data-i18n="qp6" onclick="selectQuickPart(this.textContent)" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">ضاغط المكيف</button>
-                                    <button type="button" data-i18n="qp7" onclick="selectQuickPart(this.textContent)" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">المبرد (الرادياتير)</button>
-                                    <button type="button" data-i18n="qp8" onclick="selectQuickPart(this.textContent)" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">مضخة الوقود</button>
-                                </div>
-                                <!-- AI Live Mechanic Symptom Diagnosis -->
-                                <div class="mt-3 p-3 rounded-2xl bg-obsidian-950/70 border border-white/10 space-y-2">
-                                    <div class="flex items-center justify-between gap-2">
-                                        <span class="text-[11px] sm:text-xs font-black text-emerald-300 flex items-center gap-1.5">
-                                            <i data-lucide="wrench" class="w-3.5 h-3.5"></i>
-                                            <span data-i18n="mechTitle">الميكانيكي الذكي: لا تعرف اسم القطعة؟ اوصف العطل بالعامية</span>
-                                        </span>
-                                    </div>
-                                    <div class="flex flex-col sm:flex-row sm:flex-wrap gap-2">
-                                        <input id="ai-symptom-input" type="text" data-i18n-placeholder="phSymptom" placeholder="مثال: السيارة تقطع عند الإشارة أو المكيف يفصل بالزحمة" class="w-full min-w-0 flex-1 px-3 py-2 rounded-xl bg-obsidian-900 border border-white/15 text-xs text-white focus:outline-none focus:border-emerald-400" />
-                                        <button type="button" id="ai-diagnose-btn" onclick="handleAiMechanicDiagnose()" data-i18n="mechBtn" class="px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-300 font-black text-xs shrink-0 transition-all">تشخيص وترشيح القطعة</button>
-                                    </div>
-                                    <div id="ai-diagnose-result" class="hidden space-y-2 pt-1"></div>
-                                    <div class="pt-2 border-t border-white/10 space-y-2">
-                                        <span class="text-[11px] sm:text-xs font-black text-amber-300 flex items-center gap-1.5">
-                                            <i data-lucide="gauge" class="w-3.5 h-3.5"></i>
-                                            <span data-i18n="mileageTitle">فحص القطع الاستهلاكية حسب ممشى السيارة (كم)</span>
-                                        </span>
-                                        <div class="flex flex-col sm:flex-row sm:flex-wrap gap-2">
-                                            <input id="ai-mileage-input" type="number" min="1000" max="2000000" data-i18n-placeholder="phMileage" placeholder="مثال: 165000 كم" class="w-full min-w-0 flex-1 px-3 py-2 rounded-xl bg-obsidian-900 border border-white/15 text-xs text-white focus:outline-none focus:border-amber-400" />
-                                            <button type="button" id="ai-mileage-btn" onclick="handleAiMileageCheck()" data-i18n="mileageBtn" class="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 font-black text-xs shrink-0 transition-all">فحص الممشى</button>
-                                        </div>
-                                        <div id="ai-mileage-result" class="hidden space-y-2 pt-1"></div>
-                                    </div>
-                                    <div class="pt-2 border-t border-white/10 space-y-2">
-                                        <div class="flex flex-wrap items-center justify-between gap-2">
-                                            <span class="text-[11px] sm:text-xs font-black text-cyan-300 flex items-center gap-1.5">
-                                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                                                <span data-i18n="crossTitle">كاشف البديل المتطابق الأرخص (سيارات مشتركة في نفس القطعة)</span>
-                                            </span>
-                                            <button type="button" id="ai-crossmatch-btn" onclick="handleAiCrossMatch()" data-i18n="crossBtn" class="px-3.5 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 font-black text-xs shrink-0 transition-all">كشف البديل الأرخص</button>
-                                        </div>
-                                        <div id="ai-crossmatch-result" class="hidden space-y-2 pt-1"></div>
-                                    </div>
-                                </div>
+
                             </div>
                         </div>
 
@@ -601,6 +554,50 @@
                             <span data-i18n="btnStartAuto">البحث والتسعير الفوري</span>
                         </button>
                     </form>
+
+                    <!-- Optional Smart AI Tools (Below Primary Order Action) -->
+                    <div class="pt-4 border-t border-white/10 space-y-2">
+                        <div class="text-xs font-extrabold text-slate-300 flex items-center gap-1.5">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+                            <span data-i18n="aiToolsSectionTitle">أدوات ذكية مساعدة (اختياري): تشخيص الأعطال • فحص الممشى • البديل الأرخص</span>
+                        </div>
+                                <!-- AI Live Mechanic Symptom Diagnosis -->
+                                <div class="mt-3 p-3 rounded-2xl bg-obsidian-950/70 border border-white/10 space-y-2">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-[11px] sm:text-xs font-black text-emerald-300 flex items-center gap-1.5">
+                                            <i data-lucide="wrench" class="w-3.5 h-3.5"></i>
+                                            <span data-i18n="mechTitle">الميكانيكي الذكي: لا تعرف اسم القطعة؟ اوصف العطل بالعامية</span>
+                                        </span>
+                                    </div>
+                                    <div class="flex flex-col sm:flex-row sm:flex-wrap gap-2">
+                                        <input id="ai-symptom-input" type="text" data-i18n-placeholder="phSymptom" placeholder="مثال: السيارة تقطع عند الإشارة أو المكيف يفصل بالزحمة" class="w-full min-w-0 flex-1 px-3 py-2 rounded-xl bg-obsidian-900 border border-white/15 text-xs text-white focus:outline-none focus:border-emerald-400" />
+                                        <button type="button" id="ai-diagnose-btn" onclick="handleAiMechanicDiagnose()" data-i18n="mechBtn" class="px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-300 font-black text-xs shrink-0 transition-all">تشخيص وترشيح القطعة</button>
+                                    </div>
+                                    <div id="ai-diagnose-result" class="hidden space-y-2 pt-1"></div>
+                                    <div class="pt-2 border-t border-white/10 space-y-2">
+                                        <span class="text-[11px] sm:text-xs font-black text-amber-300 flex items-center gap-1.5">
+                                            <i data-lucide="gauge" class="w-3.5 h-3.5"></i>
+                                            <span data-i18n="mileageTitle">فحص القطع الاستهلاكية حسب ممشى السيارة (كم)</span>
+                                        </span>
+                                        <div class="flex flex-col sm:flex-row sm:flex-wrap gap-2">
+                                            <input id="ai-mileage-input" type="number" min="1000" max="2000000" data-i18n-placeholder="phMileage" placeholder="مثال: 165000 كم" class="w-full min-w-0 flex-1 px-3 py-2 rounded-xl bg-obsidian-900 border border-white/15 text-xs text-white focus:outline-none focus:border-amber-400" />
+                                            <button type="button" id="ai-mileage-btn" onclick="handleAiMileageCheck()" data-i18n="mileageBtn" class="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 font-black text-xs shrink-0 transition-all">فحص الممشى</button>
+                                        </div>
+                                        <div id="ai-mileage-result" class="hidden space-y-2 pt-1"></div>
+                                    </div>
+                                    <div class="pt-2 border-t border-white/10 space-y-2">
+                                        <div class="flex flex-wrap items-center justify-between gap-2">
+                                            <span class="text-[11px] sm:text-xs font-black text-cyan-300 flex items-center gap-1.5">
+                                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                                <span data-i18n="crossTitle">كاشف البديل المتطابق الأرخص (سيارات مشتركة في نفس القطعة)</span>
+                                            </span>
+                                            <button type="button" id="ai-crossmatch-btn" onclick="handleAiCrossMatch()" data-i18n="crossBtn" class="px-3.5 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 font-black text-xs shrink-0 transition-all">كشف البديل الأرخص</button>
+                                        </div>
+                                        <div id="ai-crossmatch-result" class="hidden space-y-2 pt-1"></div>
+                                    </div>
+                                </div>
+
+                    </div>
                 </div>
 
                 <!-- STEP 2: Automated Pipeline Execution -->
@@ -1295,6 +1292,7 @@
                 mileageBtn: "فحص الممشى",
                 crossTitle: "كاشف البديل المتطابق الأرخص (سيارات مشتركة في نفس القطعة)",
                 crossBtn: "كشف البديل الأرخص",
+                aiToolsSectionTitle: "أدوات ذكية مساعدة (اختياري): تشخيص الأعطال • فحص الممشى • البديل الأرخص",
                 phVin: "مثال: WDBUF56X58B123456",
                 phPart: "مثال: مضخة المياه أو Water Pump أو رقم القطعة",
                 phSymptom: "مثال: السيارة تقطع عند الإشارة أو المكيف يفصل بالزحمة",
@@ -1441,6 +1439,7 @@
                 mileageBtn: "Check Mileage",
                 crossTitle: "Cheaper Cross-Brand Match (Shared-Platform Vehicles)",
                 crossBtn: "Find Cheaper Match",
+                aiToolsSectionTitle: "Optional Smart AI Tools: Mechanic • Mileage Check • Cheaper Match",
                 phVin: "e.g. WDBUF56X58B123456",
                 phPart: "e.g. Water Pump or OEM Part Number",
                 phSymptom: "e.g. Engine hesitates at idle or AC blows warm in traffic",
