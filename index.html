@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="scroll-smooth">
+<html lang="ar" dir="rtl" class="scroll-smooth overflow-x-hidden">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -85,7 +85,7 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-amber-500 selection:text-slate-950">
+<body class="min-h-screen flex flex-col overflow-x-hidden selection:bg-amber-500 selection:text-slate-950">
 
     <!-- Toast Notification Banner -->
     <div id="toast-box" class="fixed top-5 left-1/2 -translate-x-1/2 z-[80] hidden max-w-md w-[92%] px-4 py-3 rounded-2xl bg-slate-900/95 border border-amber-400/40 text-white shadow-2xl backdrop-blur-md flex items-center gap-3 text-xs sm:text-sm font-bold">
@@ -470,17 +470,17 @@
                             <div class="text-start space-y-0.5">
                                 <div class="text-xs sm:text-sm font-black text-amber-300 flex items-center gap-1.5">
                                     <i data-lucide="camera" class="w-4 h-4"></i>
-                                    <span>الكاميرا الذكية: صوّر الاستمارة أو القطعة أو ورقة الورشة</span>
+                                    <span data-i18n="camTitle">الكاميرا الذكية: صوّر الاستمارة أو القطعة أو ورقة الورشة</span>
                                 </div>
-                                <p id="ai-camera-status" class="text-[11px] text-slate-300">يستخرج الذكاء الاصطناعي رقم الهيكل (VIN) واسم القطعة تلقائياً في ثوانٍ.</p>
+                                <p id="ai-camera-status" data-i18n="camStatusDefault" class="text-[11px] text-slate-300">يستخرج الذكاء الاصطناعي رقم الهيكل (VIN) واسم القطعة تلقائياً في ثوانٍ.</p>
                                 <button type="button" id="ai-camera-share-btn" onclick="shareAiResultToWhatsApp('camera')" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-[11px] font-bold text-emerald-300 transition-all">
                                     <i data-lucide="share-2" class="w-3 h-3"></i>
-                                    <span>مشاركة النتيجة عبر واتساب</span>
+                                    <span data-i18n="shareWaBtn">مشاركة النتيجة عبر واتساب</span>
                                 </button>
                             </div>
                             <label for="ai-camera-input" class="cursor-pointer shrink-0 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-obsidian-950 font-black text-xs flex items-center gap-1.5 shadow-md transition-all">
                                 <i data-lucide="scan-line" class="w-4 h-4"></i>
-                                <span>التقط صورة أو ارفعها</span>
+                                <span data-i18n="camBtn">التقط صورة أو ارفعها</span>
                             </label>
                             <input id="ai-camera-input" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleAiCameraScan(this)" />
                         </div>
@@ -492,14 +492,14 @@
                                     <label for="vin-input" data-i18n="lblVin" class="block text-xs sm:text-sm font-bold text-slate-200">رقم هيكل المركبة (VIN)</label>
                                     <span id="vin-counter" class="text-[11px] font-black px-2 py-0.5 rounded-md bg-white/5 text-slate-400 border border-white/10">0 / 17</span>
                                 </div>
-                                <input id="vin-input" type="text" maxlength="20" required oninput="handleVinInput(this.value)" placeholder="مثال: WDBUF56X58B123456" class="w-full px-4 py-4 rounded-2xl bg-obsidian-950/95 border-2 border-amber-400/55 text-base sm:text-lg font-mono font-bold text-white uppercase tracking-widest shadow-lg shadow-amber-500/10 focus:outline-none focus:border-amber-400 transition-all" />
+                                <input id="vin-input" type="text" maxlength="20" required oninput="handleVinInput(this.value)" data-i18n-placeholder="phVin" placeholder="مثال: WDBUF56X58B123456" class="w-full px-4 py-4 rounded-2xl bg-obsidian-950/95 border-2 border-amber-400/55 text-base sm:text-lg font-mono font-bold text-white uppercase tracking-widest shadow-lg shadow-amber-500/10 focus:outline-none focus:border-amber-400 transition-all" />
                                 <p id="vin-guidance" data-i18n="vinGuidanceDefault" class="text-[11px] text-slate-400">رقم الهيكل القياسي يتكوّن من 17 خانة ولا يحتوي غالباً على الأحرف I أو O أو Q.</p>
                             </div>
 
                             <!-- Part Needed -->
                             <div class="space-y-1.5">
                                 <label for="part-input" data-i18n="lblPart" class="block text-xs sm:text-sm font-bold text-slate-200">القطعة المطلوبة أو رقم القطعة (OEM)</label>
-                                <input id="part-input" list="parts-quick-list" type="text" required placeholder="مثال: مضخة المياه أو Water Pump أو رقم القطعة" class="w-full px-4 py-3 rounded-2xl bg-obsidian-950/90 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400 transition-colors" />
+                                <input id="part-input" list="parts-quick-list" type="text" required data-i18n-placeholder="phPart" placeholder="مثال: مضخة المياه أو Water Pump أو رقم القطعة" class="w-full px-4 py-3 rounded-2xl bg-obsidian-950/90 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400 transition-colors" />
                                 <datalist id="parts-quick-list">
                                     <option value="وسادات المكابح الأمامية"></option>
                                     <option value="أقراص المكابح"></option>
@@ -519,36 +519,36 @@
                                     <option value="بطارية السيارة"></option>
                                 </datalist>
                                 <div class="flex flex-wrap gap-1.5 pt-2">
-                                    <button type="button" onclick="selectQuickPart('وسادات المكابح الأمامية')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">وسادات المكابح الأمامية</button>
-                                    <button type="button" onclick="selectQuickPart('مضخة المياه')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">مضخة المياه</button>
-                                    <button type="button" onclick="selectQuickPart('مرشح زيت المحرك')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">مرشح زيت المحرك</button>
-                                    <button type="button" onclick="selectQuickPart('شمعات الإشعال')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">شمعات الإشعال</button>
-                                    <button type="button" onclick="selectQuickPart('المولد الكهربائي')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">المولد الكهربائي</button>
-                                    <button type="button" onclick="selectQuickPart('ضاغط المكيف')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">ضاغط المكيف</button>
-                                    <button type="button" onclick="selectQuickPart('المبرد (الرادياتير)')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">المبرد (الرادياتير)</button>
-                                    <button type="button" onclick="selectQuickPart('مضخة الوقود')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">مضخة الوقود</button>
+                                    <button type="button" data-i18n="qp1" onclick="selectQuickPart(this.textContent)" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">وسادات المكابح الأمامية</button>
+                                    <button type="button" data-i18n="qp2" onclick="selectQuickPart(this.textContent)" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">مضخة المياه</button>
+                                    <button type="button" data-i18n="qp3" onclick="selectQuickPart(this.textContent)" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">مرشح زيت المحرك</button>
+                                    <button type="button" data-i18n="qp4" onclick="selectQuickPart(this.textContent)" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">شمعات الإشعال</button>
+                                    <button type="button" data-i18n="qp5" onclick="selectQuickPart(this.textContent)" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">المولد الكهربائي</button>
+                                    <button type="button" data-i18n="qp6" onclick="selectQuickPart(this.textContent)" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">ضاغط المكيف</button>
+                                    <button type="button" data-i18n="qp7" onclick="selectQuickPart(this.textContent)" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">المبرد (الرادياتير)</button>
+                                    <button type="button" data-i18n="qp8" onclick="selectQuickPart(this.textContent)" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-bold text-slate-300 hover:text-amber-300 transition-all">مضخة الوقود</button>
                                 </div>
                                 <!-- AI Live Mechanic Symptom Diagnosis -->
                                 <div class="mt-3 p-3 rounded-2xl bg-obsidian-950/70 border border-white/10 space-y-2">
                                     <div class="flex items-center justify-between gap-2">
                                         <span class="text-[11px] sm:text-xs font-black text-emerald-300 flex items-center gap-1.5">
                                             <i data-lucide="wrench" class="w-3.5 h-3.5"></i>
-                                            <span>الميكانيكي الذكي: لا تعرف اسم القطعة؟ اوصف العطل بالعامية</span>
+                                            <span data-i18n="mechTitle">الميكانيكي الذكي: لا تعرف اسم القطعة؟ اوصف العطل بالعامية</span>
                                         </span>
                                     </div>
-                                    <div class="flex flex-col sm:flex-row gap-2">
-                                        <input id="ai-symptom-input" type="text" placeholder="مثال: السيارة تقطع عند الإشارة أو المكيف يفصل بالزحمة" class="flex-1 px-3 py-2 rounded-xl bg-obsidian-900 border border-white/15 text-xs text-white focus:outline-none focus:border-emerald-400" />
-                                        <button type="button" id="ai-diagnose-btn" onclick="handleAiMechanicDiagnose()" class="px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-300 font-black text-xs shrink-0 transition-all">تشخيص وترشيح القطعة</button>
+                                    <div class="flex flex-col sm:flex-row sm:flex-wrap gap-2">
+                                        <input id="ai-symptom-input" type="text" data-i18n-placeholder="phSymptom" placeholder="مثال: السيارة تقطع عند الإشارة أو المكيف يفصل بالزحمة" class="w-full min-w-0 flex-1 px-3 py-2 rounded-xl bg-obsidian-900 border border-white/15 text-xs text-white focus:outline-none focus:border-emerald-400" />
+                                        <button type="button" id="ai-diagnose-btn" onclick="handleAiMechanicDiagnose()" data-i18n="mechBtn" class="px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-300 font-black text-xs shrink-0 transition-all">تشخيص وترشيح القطعة</button>
                                     </div>
                                     <div id="ai-diagnose-result" class="hidden space-y-2 pt-1"></div>
                                     <div class="pt-2 border-t border-white/10 space-y-2">
                                         <span class="text-[11px] sm:text-xs font-black text-amber-300 flex items-center gap-1.5">
                                             <i data-lucide="gauge" class="w-3.5 h-3.5"></i>
-                                            <span>فحص القطع الاستهلاكية حسب ممشى السيارة (كم)</span>
+                                            <span data-i18n="mileageTitle">فحص القطع الاستهلاكية حسب ممشى السيارة (كم)</span>
                                         </span>
-                                        <div class="flex flex-col sm:flex-row gap-2">
-                                            <input id="ai-mileage-input" type="number" min="1000" max="2000000" placeholder="مثال: 165000 كم" class="flex-1 px-3 py-2 rounded-xl bg-obsidian-900 border border-white/15 text-xs text-white focus:outline-none focus:border-amber-400" />
-                                            <button type="button" id="ai-mileage-btn" onclick="handleAiMileageCheck()" class="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 font-black text-xs shrink-0 transition-all">فحص الممشى</button>
+                                        <div class="flex flex-col sm:flex-row sm:flex-wrap gap-2">
+                                            <input id="ai-mileage-input" type="number" min="1000" max="2000000" data-i18n-placeholder="phMileage" placeholder="مثال: 165000 كم" class="w-full min-w-0 flex-1 px-3 py-2 rounded-xl bg-obsidian-900 border border-white/15 text-xs text-white focus:outline-none focus:border-amber-400" />
+                                            <button type="button" id="ai-mileage-btn" onclick="handleAiMileageCheck()" data-i18n="mileageBtn" class="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 font-black text-xs shrink-0 transition-all">فحص الممشى</button>
                                         </div>
                                         <div id="ai-mileage-result" class="hidden space-y-2 pt-1"></div>
                                     </div>
@@ -560,7 +560,7 @@
                             <!-- Destination Country & City -->
                             <div class="space-y-1.5">
                                 <label for="dest-input" data-i18n="lblDest" class="block text-xs sm:text-sm font-bold text-slate-200">الدولة والمدينة للتوصيل</label>
-                                <input id="dest-input" type="text" required placeholder="مثال: البحرين - المنامة / ألمانيا - برلين" class="w-full px-4 py-3 rounded-2xl bg-obsidian-950/90 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400 transition-colors" />
+                                <input id="dest-input" type="text" required data-i18n-placeholder="phDest" placeholder="مثال: البحرين - المنامة / ألمانيا - برلين" class="w-full px-4 py-3 rounded-2xl bg-obsidian-950/90 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400 transition-colors" />
                             </div>
 
                             <!-- Preferred Part Grade -->
@@ -1273,7 +1273,28 @@
                 arLauncherLabel: "المجيب الآلي",
                 arTitle: "المجيب الآلي • MotoLink",
                 arStatus: "متصل ويرد فوراً (24/7)",
-                arGreeting: "مرحباً بك في المجيب الآلي لمنصة MotoLink العالمية. كيف يمكنني مساعدتك اليوم؟ (طرق الدفع المعتمدة لدينا هي Visa / Mastercard / Apple Pay عبر Amazon أو نقداً عند الاستلام، وتخضع الطلبات لشروط الخدمة وسياسة الخصوصية)."
+                arGreeting: "مرحباً بك في المجيب الآلي لمنصة MotoLink العالمية. كيف يمكنني مساعدتك اليوم؟ (طرق الدفع المعتمدة لدينا هي Visa / Mastercard / Apple Pay عبر Amazon أو نقداً عند الاستلام، وتخضع الطلبات لشروط الخدمة وسياسة الخصوصية).",
+                camTitle: "الكاميرا الذكية: صوّر الاستمارة أو القطعة أو ورقة الورشة",
+                camStatusDefault: "يستخرج الذكاء الاصطناعي رقم الهيكل (VIN) واسم القطعة تلقائياً في ثوانٍ.",
+                camBtn: "التقط صورة أو ارفعها",
+                shareWaBtn: "مشاركة النتيجة عبر واتساب",
+                mechTitle: "الميكانيكي الذكي: لا تعرف اسم القطعة؟ اوصف العطل بالعامية",
+                mechBtn: "تشخيص وترشيح القطعة",
+                mileageTitle: "فحص القطع الاستهلاكية حسب ممشى السيارة (كم)",
+                mileageBtn: "فحص الممشى",
+                phVin: "مثال: WDBUF56X58B123456",
+                phPart: "مثال: مضخة المياه أو Water Pump أو رقم القطعة",
+                phSymptom: "مثال: السيارة تقطع عند الإشارة أو المكيف يفصل بالزحمة",
+                phMileage: "مثال: 165000 كم",
+                phDest: "مثال: البحرين - المنامة / ألمانيا - برلين",
+                qp1: "وسادات المكابح الأمامية",
+                qp2: "مضخة المياه",
+                qp3: "مرشح زيت المحرك",
+                qp4: "شمعات الإشعال",
+                qp5: "المولد الكهربائي",
+                qp6: "ضاغط المكيف",
+                qp7: "المبرد (الرادياتير)",
+                qp8: "مضخة الوقود"
             },
             en: {
                 pageTitle: "MotoLink Global | Automated Global Auto Parts Concierge",
@@ -1396,7 +1417,28 @@
                 arLauncherLabel: "Auto-Responder",
                 arTitle: "Auto-Responder • MotoLink",
                 arStatus: "Online • Instant Replies (24/7)",
-                arGreeting: "Welcome to the MotoLink Global Auto-Responder. How can I help you today? (Accepted payment methods are Visa / Mastercard / Apple Pay via Amazon or Cash on Delivery, governed by our Terms of Service & Privacy Policy.)"
+                arGreeting: "Welcome to the MotoLink Global Auto-Responder. How can I help you today? (Accepted payment methods are Visa / Mastercard / Apple Pay via Amazon or Cash on Delivery, governed by our Terms of Service & Privacy Policy.)",
+                camTitle: "AI Smart Camera: Scan Registration, VIN Plate, or Part",
+                camStatusDefault: "AI automatically extracts the 17-character VIN and spare part name in seconds.",
+                camBtn: "Take or Upload Photo",
+                shareWaBtn: "Share Result via WhatsApp",
+                mechTitle: "AI Mechanic: Don't know the part name? Describe the issue",
+                mechBtn: "Diagnose & Suggest Part",
+                mileageTitle: "Preventive Parts Check by Odometer Mileage (km)",
+                mileageBtn: "Check Mileage",
+                phVin: "e.g. WDBUF56X58B123456",
+                phPart: "e.g. Water Pump or OEM Part Number",
+                phSymptom: "e.g. Engine hesitates at idle or AC blows warm in traffic",
+                phMileage: "e.g. 165000 km",
+                phDest: "e.g. Manama, Bahrain / Berlin, Germany",
+                qp1: "Front Brake Pads",
+                qp2: "Water Pump",
+                qp3: "Engine Oil Filter",
+                qp4: "Spark Plugs",
+                qp5: "Alternator",
+                qp6: "AC Compressor",
+                qp7: "Radiator",
+                qp8: "Fuel Pump"
             }
         };
 
@@ -1757,6 +1799,10 @@
             document.querySelectorAll("[data-i18n]").forEach(el => {
                 const key = el.getAttribute("data-i18n");
                 if (dict[key]) el.textContent = dict[key];
+            });
+            document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+                const key = el.getAttribute("data-i18n-placeholder");
+                if (dict[key]) el.setAttribute("placeholder", dict[key]);
             });
 
             updateAppRuntimeContext();
