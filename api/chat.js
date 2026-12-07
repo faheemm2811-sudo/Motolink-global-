@@ -46,7 +46,7 @@ module.exports = async function handler(req, res) {
 
   try {
     const parsedBody = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
-    const { mode = "chat", message, history = [], lang = "ar", imageBase64, mimeType, symptom, vehicle } = parsedBody;
+    const { mode = "chat", message, history = [], lang = "ar", imageBase64, mimeType, symptom, vehicle, mileage } = parsedBody;
 
     if (mode === "vision") {
       if (!imageBase64 || typeof imageBase64 !== "string") {
@@ -104,6 +104,35 @@ module.exports = async function handler(req, res) {
         parsed = JSON.parse(raw.replace(/```json|```/g, "").trim());
       } catch (_) {
         parsed.diagnosis = raw || "يرجى فحص المركبة لدى فني مختص.";
+      }
+      return res.status(200).json(parsed);
+    }
+
+    if (mode === "mileage") {
+      const kmNum = Number(String(mileage || "").replace(/[^0-9]/g, ""));
+      if (!kmNum || kmNum < 1000) {
+        return res.status(400).json({ error: "Valid mileage in km is required." });
+      }
+      const prompt = [
+        "You are a preventive automotive maintenance advisor for MotoLink Global.",
+        vehicle ? `Vehicle: ${vehicle}.` : "Vehicle: standard passenger car.",
+        `Current odometer reading: ${kmNum} km.`,
+        "Based on standard OEM maintenance intervals, list 2 to 3 critical parts that typically need inspection or replacement around this mileage, and 2 upcoming wear parts to watch next.",
+        "Respond ONLY with valid JSON (no markdown fences) in this exact shape:",
+        '{"summary":"","criticalParts":[],"upcomingParts":[],"safetyNote":""}',
+        `Use ${lang === "ar" ? "clear formal Arabic for summary, criticalParts (formal Arabic spare part names), upcomingParts, and safetyNote" : "English"}. Keep it concise and advise confirming with a certified mechanic.`
+      ].join(" ");
+
+      const raw = await callGemini({
+        contents: [{ role: "user", parts: [{ text: prompt }] }],
+        generationConfig: { responseMimeType: "application/json" }
+      });
+
+      let parsed = { summary: "", criticalParts: [], upcomingParts: [], safetyNote: "" };
+      try {
+        parsed = JSON.parse(raw.replace(/```json|```/g, "").trim());
+      } catch (_) {
+        parsed.summary = raw || "يرجى مراجعة جدول الصيانة مع فني مختص.";
       }
       return res.status(200).json(parsed);
     }
