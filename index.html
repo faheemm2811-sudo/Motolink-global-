@@ -306,7 +306,7 @@
                     <span data-i18n="legalTab2Short">2. مسؤولية VIN والمطابقة</span>
                 </button>
                 <button type="button" id="legal-tab-btn-3" onclick="switchLegalTab(3)" class="px-3 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all bg-white/5 text-slate-300 hover:bg-white/10">
-                    <span data-i18n="legalTab3Short">3. الدفع (PayPal ونقداً) والاسترجاع</span>
+                    <span data-i18n="legalTab3Short">3. الدفع (البطاقات ونقداً) والاسترجاع</span>
                 </button>
                 <button type="button" id="legal-tab-btn-4" onclick="switchLegalTab(4)" class="px-3 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all bg-white/5 text-slate-300 hover:bg-white/10">
                     <span data-i18n="legalTab4Short">4. الجمارك وضرائب الاستيراد</span>
@@ -355,7 +355,7 @@
             <!-- Center Web-First Status Pill -->
             <div class="hidden xl:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-slate-300">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                <span data-i18n="navGlobalPill">يعمل مباشرة على Android و iPhone بدون تثبيت إجباري</span>
+                <span data-i18n="navGlobalPill">يعمل مباشرة على <span translate="no">iPhone</span> و <span translate="no">Android</span> بدون تثبيت</span>
             </div>
 
             <!-- Right Actions -->
@@ -402,7 +402,7 @@
             <div class="text-center max-w-3xl mx-auto space-y-2.5 mb-5">
                 <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300 text-[10px] sm:text-xs font-bold">
                     <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
-                    <span data-i18n="heroPill">دخول فوري من جميع الهواتف (Android • iPhone • Desktop) بدون تثبيت إجباري</span>
+                    <span data-i18n="heroPill">يعمل فوراً على <span translate="no">iPhone</span> و <span translate="no">Android</span> بدون تثبيت</span>
                 </div>
 
                 <h1 class="text-lg sm:text-3xl lg:text-4xl font-black tracking-tight leading-snug text-white">
@@ -417,7 +417,7 @@
                 </p>
 
                 <!-- Zero-Friction Web-First & Home Screen Guide Pill -->
-                <div class="inline-flex flex-wrap items-center justify-center gap-1.5 px-3 py-1.5 rounded-2xl bg-obsidian-900/90 border border-white/10 text-[10px] sm:text-xs text-slate-300">
+                <div class="hidden sm:inline-flex flex-wrap items-center justify-center gap-1.5 px-3 py-1.5 rounded-2xl bg-obsidian-900/90 border border-white/10 text-[10px] sm:text-xs text-slate-300">
                     <i data-lucide="plus-square" class="w-4 h-4 text-emerald-400 shrink-0"></i>
                     <span data-i18n="homeScreenHint">نصيحة للهواتف: افتح القائمة في Safari (iPhone) أو Chrome (Android) واختر «إضافة إلى الشاشة الرئيسية» لتثبيت أيقونة MotoLink فوراً.</span>
                 </div>
@@ -448,15 +448,15 @@
                 <div class="absolute -top-24 -end-24 w-64 h-64 rounded-full bg-amber-500/10 blur-3xl animate-pulse-slow pointer-events-none"></div>
 
                 <!-- STEP 1: Vehicle & Part Request -->
-                <div id="view-step-1" class="space-y-5 relative">
+                <div id="view-step-1" class="space-y-6 relative">
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
                         <div>
-                            <h2 data-i18n="s1Title" class="text-lg sm:text-xl font-black text-white">ابدأ طلباً آلياً جديداً</h2>
-                            <p data-i18n="s1Sub" class="text-xs sm:text-sm text-slate-400">يعمل النظام تلقائياً مباشرة في متصفح هاتفك</p>
+                            <h2 data-i18n="s1Title" class="text-base sm:text-xl font-black text-white">ابحث عن قطعة غيار أو ابدأ طلباً</h2>
+                            <p data-i18n="s1Sub" class="text-xs sm:text-sm text-slate-400">فحص فوري برقم الهيكل داخل متصفح هاتفك</p>
                         </div>
                         <button type="button" onclick="fillDemoRequest()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-amber-300 transition-all">
                             <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
-                            <span data-i18n="btnDemoFill">تجربة تلقائية سريعة</span>
+                            <span data-i18n="btnDemoFill">تعبئة مثال تجريبي</span>
                         </button>
                     </div>
 
@@ -665,8 +665,8 @@
                     <!-- Payment Method Selector: Strictly PayPal or Cash ONLY -->
                     <div class="space-y-2.5">
                         <div class="flex items-center justify-between">
-                            <span data-i18n="payMethodTitle" class="text-xs sm:text-sm font-extrabold text-slate-200">اختر طريقة الدفع المعتمدة (PayPal أو نقداً فقط)</span>
-                            <span data-i18n="payMethodBadge" class="text-[11px] font-bold text-amber-300 bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 rounded-full">PayPal • Cash</span>
+                            <span data-i18n="payMethodTitle" class="text-xs sm:text-sm font-extrabold text-slate-200">اختر طريقة الدفع (Visa / Mastercard / Apple Pay أو نقداً)</span>
+                            <span data-i18n="payMethodBadge" class="text-[11px] font-bold text-amber-300 bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 rounded-full">Cards • Cash</span>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <button type="button" id="pay-tab-paypal" onclick="selectPaymentMethod('paypal')" class="p-3.5 rounded-2xl border-2 border-amber-400 bg-amber-500/10 text-start transition-all flex items-center justify-between gap-2">
@@ -774,7 +774,7 @@
                     <div id="checkout-cash-box" class="hidden space-y-2.5 pt-1">
                         <div id="cash-policy-banner" class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-200 font-bold flex items-start gap-2">
                             <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
-                            <span id="cash-policy-text" data-i18n="cashCrossBorderNote">ملاحظة الدفع النقدي: يُفضّل الدفع عبر PayPal للطلبات العابرة للحدود، ويُتاح الدفع النقدي (Cash) وفق الحد المعتمد وإمكانية التسليم المباشر.</span>
+                            <span id="cash-policy-text" data-i18n="cashCrossBorderNote">ملاحظة الدفع النقدي: يُفضّل الدفع بالبطاقات عبر Amazon للطلبات الدولية، ويُتاح الدفع عند الاستلام (Cash) داخل البحرين وفق الحد المعتمد.</span>
                         </div>
                         <button type="button" onclick="processCheckout('cash')" id="cash-pay-btn" disabled class="w-full py-4 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-45 disabled:cursor-not-allowed text-slate-950 font-black text-base sm:text-lg shadow-xl shadow-emerald-500/15 transition-all active:scale-[0.99] flex items-center justify-center gap-2.5">
                             <i data-lucide="banknote" class="w-5 h-5"></i>
@@ -782,7 +782,7 @@
                         </button>
                         <p data-i18n="cashTrustNote" class="text-center text-[11px] text-slate-400 flex items-center justify-center gap-1.5">
                             <i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-400"></i>
-                            <span>خيار الدفع النقدي (Cash) متاح بجانب PayPal دون أي خيارات دفع أخرى</span>
+                            <span>خيار الدفع عند الاستلام (Cash) متاح داخل البحرين بجانب الشراء بالبطاقة عبر Amazon</span>
                         </p>
                     </div>
                 </div>
@@ -1130,11 +1130,11 @@
             ar: {
                 pageTitle: "MotoLink Global | المساعد العالمي الآلي لطلب وتوصيل قطع غيار السيارات",
                 brandSub: "تعمل فوراً على جميع الهواتف",
-                navGlobalPill: "يعمل مباشرة على Android و iPhone بدون تثبيت إجباري",
+                navGlobalPill: "يعمل مباشرة على iPhone و Android بدون تثبيت",
                 navOrdersBtn: "طلباتي",
                 navLegalBtn: "الشروط القانونية",
                 navOwnerBtn: "إعدادات المالك",
-                heroPill: "دخول فوري من جميع الهواتف (Android • iPhone • Desktop) بدون تثبيت إجباري",
+                heroPill: "يعمل فوراً على iPhone و Android بدون تثبيت",
                 heroTitle1: "اطلب أي قطعة غيار في العالم",
                 heroTitle2: " بفحص رقم الهيكل (VIN) بالذكاء الاصطناعي.",
                 heroDesc: "أدخل رقم هيكل مركبتك (VIN) والقطعة المطلوبة ووجهة التوصيل في أي دولة؛ سيقوم نظامنا الآلي بمطابقة القطعة وحساب الشحن الدولي مع الدفع عبر Visa وMastercard وApple Pay أو نقداً عند الاستلام.",
@@ -1143,9 +1143,9 @@
                 step2Label: "المطابقة الآلية",
                 step3Label: "التسعير والدفع",
                 step4Label: "التأكيد والتتبع",
-                s1Title: "ابدأ طلباً آلياً جديداً",
-                s1Sub: "يعمل النظام تلقائياً مباشرة في متصفح هاتفك",
-                btnDemoFill: "تجربة تلقائية سريعة",
+                s1Title: "ابحث عن قطعة غيار أو ابدأ طلباً",
+                s1Sub: "فحص فوري برقم الهيكل داخل متصفح هاتفك",
+                btnDemoFill: "تعبئة مثال تجريبي",
                 lblVin: "رقم هيكل المركبة (VIN)",
                 vinGuidanceDefault: "رقم الهيكل القياسي يتكوّن من 17 خانة ولا يحتوي غالباً على الأحرف I أو O أو Q.",
                 vinGuidanceValid17: "ممتاز: رقم الهيكل مكوّن من 17 خانة متوافقة مع المعيار الدولي.",
@@ -1175,8 +1175,8 @@
                 gradeOemDesc: "مطابق لمواصفات المصنع الأصلي مع شحن دولي سريع",
                 gradeAfterTitle: "بديل معتمد عالي الجودة",
                 gradeAfterDesc: "خيار اقتصادي موثوق من موردين عالميين معتمدين",
-                payMethodTitle: "اختر طريقة الدفع المعتمدة (بطاقات عالمية أو نقداً)",
-                payMethodBadge: "Visa / Mastercard • Cash",
+                payMethodTitle: "اختر طريقة الدفع (Visa / Mastercard / Apple Pay أو نقداً)",
+                payMethodBadge: "Cards • Cash",
                 payPaypalSub: "للطلبات المخصصة بعد تأكيد السعر (أو ادفع فوراً عبر Amazon فوق)",
                 payCashTitle: "نقداً عند الاستلام (Cash)",
                 payCashSub: "سداد نقدي عند الاستلام وفق الشروط",
@@ -1312,8 +1312,8 @@
                 btnPayPaypal: "• Submit Request (Global Card After Quote)",
                 btnConfirmCash: "Submit Request (Cash on Delivery)",
                 paypalTrustNote: "PayPal Buyer Protection • Dispatched to supplier automatically upon payment",
-                cashTrustNote: "Cash is available alongside PayPal—no other payment methods are offered",
-                cashCrossBorderNote: "Cash Policy Note: PayPal is recommended for cross-border shipments; Cash is available within the configured Cash limit.",
+                cashTrustNote: "Cash on Delivery is available locally alongside Visa / Mastercard / Apple Pay via Amazon.",
+                cashCrossBorderNote: "Cash Policy Note: Card payment via Amazon is recommended for international orders; Cash on Delivery is available locally within policy limits.",
                 legalConsentText: "I acknowledge and agree to the",
                 legalLinkTerms: "Scope of Service",
                 legalComma1: ", ",
