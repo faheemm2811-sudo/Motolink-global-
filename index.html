@@ -295,22 +295,25 @@
         </div>
     </div>
 
-    <!-- Bahrain Spare Parts Shop Portal Modal (?shop=1) -->
+    <!-- Bahrain Spare Parts Shop Portal Modal (?shop=1) - Bilingual AR/EN -->
     <div id="shop-portal-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md">
-        <div class="glass-card w-full max-w-2xl rounded-3xl p-5 sm:p-7 border border-emerald-500/35 space-y-4 max-h-[92vh] overflow-y-auto relative">
-            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div id="shop-portal-card" class="glass-card w-full max-w-2xl rounded-3xl p-5 sm:p-7 border border-emerald-500/35 space-y-4 max-h-[92vh] overflow-y-auto relative">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3 gap-2">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center text-emerald-400">
+                    <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center text-emerald-400 shrink-0">
                         <i data-lucide="store" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <h3 class="text-base sm:text-lg font-black text-white">بوابة محلات قطع الغيار — البحرين</h3>
-                        <p class="text-[11px] text-slate-400">قدّم سعرك بالدينار البحريني (BHD) على طلبات العملاء المفتوحة</p>
+                        <h3 id="shop-title" class="text-base sm:text-lg font-black text-white">بوابة محلات قطع الغيار — البحرين</h3>
+                        <p id="shop-sub" class="text-[11px] text-slate-400">قدّم سعرك بالدينار البحريني (BHD) على طلبات العملاء المفتوحة</p>
                     </div>
                 </div>
-                <button type="button" onclick="toggleShopPortal(false)" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-colors">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" id="shop-lang-btn" onclick="toggleShopLang()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-black text-amber-300 transition-colors">EN</button>
+                    <button type="button" onclick="toggleShopPortal(false)" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-colors">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
             </div>
 
             <!-- Shop Login / Profile Bar -->
@@ -322,15 +325,15 @@
                 </div>
                 <div class="flex items-center justify-between gap-2">
                     <span id="shop-auth-status" class="text-[11px] text-slate-400">أدخل بيانات المحل وكود الدخول لعرض الطلبات المفتوحة.</span>
-                    <button type="button" onclick="unlockShopPortal()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shrink-0 transition-all">دخول وعرض الطلبات</button>
+                    <button type="button" id="shop-login-btn" onclick="unlockShopPortal()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shrink-0 transition-all">دخول وعرض الطلبات</button>
                 </div>
             </div>
 
             <!-- Live Orders List for Shops -->
             <div id="shop-orders-section" class="hidden space-y-3">
                 <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-extrabold text-emerald-300">الطلبات المفتوحة للتسعير (بدون بيانات تواصل العميل)</span>
-                    <button type="button" onclick="loadShopOpenOrders()" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-[11px] font-bold text-slate-200 transition-all">تحديث القائمة</button>
+                    <span id="shop-orders-heading" class="text-xs font-extrabold text-emerald-300">الطلبات المفتوحة للتسعير (بدون بيانات تواصل العميل)</span>
+                    <button type="button" id="shop-refresh-btn" onclick="loadShopOpenOrders()" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-[11px] font-bold text-slate-200 transition-all">تحديث القائمة</button>
                 </div>
                 <div id="shop-orders-list" class="space-y-3"></div>
             </div>
@@ -3210,6 +3213,35 @@
 
         const SHOP_ACCESS_CODE = "SHOP2026";
         let isShopUnlocked = false;
+        let shopLang = "ar";
+
+        function toggleShopLang() {
+            shopLang = shopLang === "ar" ? "en" : "ar";
+            applyShopLang();
+            if (isShopUnlocked) loadShopOpenOrders();
+        }
+
+        function applyShopLang() {
+            const isEn = shopLang === "en";
+            const card = document.getElementById("shop-portal-card");
+            if (card) card.setAttribute("dir", isEn ? "ltr" : "rtl");
+            const btn = document.getElementById("shop-lang-btn");
+            if (btn) btn.textContent = isEn ? "العربية" : "EN";
+            const setTxt = (id, ar, en) => { const el = document.getElementById(id); if (el) el.textContent = isEn ? en : ar; };
+            const setPh = (id, ar, en) => { const el = document.getElementById(id); if (el) el.setAttribute("placeholder", isEn ? en : ar); };
+            setTxt("shop-title", "بوابة محلات قطع الغيار — البحرين", "Spare Parts Shop Portal — Bahrain");
+            setTxt("shop-sub", "قدّم سعرك بالدينار البحريني (BHD) على طلبات العملاء المفتوحة", "Submit your BHD quote on open customer requests");
+            setPh("shop-name-input", "اسم المحل (مثال: قطع الرفاع)", "Shop Name (e.g. Riffa Auto Parts)");
+            setPh("shop-phone-input", "رقم هاتف/واتساب المحل", "Shop Phone / WhatsApp");
+            setPh("shop-code-input", "كود الدخول (SHOP2026)", "Access Code (SHOP2026)");
+            setTxt("shop-login-btn", "دخول وعرض الطلبات", "Enter & View Orders");
+            setTxt("shop-orders-heading", "الطلبات المفتوحة للتسعير (بدون بيانات تواصل العميل)", "Open Requests for Quote (Customer Contact Hidden)");
+            setTxt("shop-refresh-btn", "تحديث القائمة", "Refresh List");
+            const status = document.getElementById("shop-auth-status");
+            if (status && !isShopUnlocked) {
+                status.textContent = isEn ? "Enter shop details and access code to view open requests." : "أدخل بيانات المحل وكود الدخول لعرض الطلبات المفتوحة.";
+            }
+        }
 
         function toggleShopPortal(show) {
             const modal = document.getElementById("shop-portal-modal");
@@ -3217,6 +3249,8 @@
             modal.classList.toggle("hidden", !show);
             modal.classList.toggle("flex", show);
             if (show) {
+                if (typeof currentLang === "string" && currentLang === "en") shopLang = "en";
+                applyShopLang();
                 try {
                     const savedName = localStorage.getItem("motolink_shop_name") || "";
                     const savedPhone = localStorage.getItem("motolink_shop_phone") || "";
@@ -3233,12 +3267,13 @@
             const phone = (document.getElementById("shop-phone-input")?.value || "").trim();
             const code = (document.getElementById("shop-code-input")?.value || "").trim();
             const status = document.getElementById("shop-auth-status");
+            const isEn = shopLang === "en";
             if (!name || !phone) {
-                if (status) { status.textContent = "يرجى إدخال اسم المحل ورقم التواصل."; status.className = "text-[11px] text-rose-300 font-bold"; }
+                if (status) { status.textContent = isEn ? "Please enter shop name and phone number." : "يرجى إدخال اسم المحل ورقم التواصل."; status.className = "text-[11px] text-rose-300 font-bold"; }
                 return;
             }
             if (code !== SHOP_ACCESS_CODE) {
-                if (status) { status.textContent = "كود الدخول غير صحيح (الكود الافتراضي: SHOP2026)."; status.className = "text-[11px] text-rose-300 font-bold"; }
+                if (status) { status.textContent = isEn ? "Invalid access code (Default: SHOP2026)." : "كود الدخول غير صحيح (الكود الافتراضي: SHOP2026)."; status.className = "text-[11px] text-rose-300 font-bold"; }
                 return;
             }
             isShopUnlocked = true;
@@ -3246,7 +3281,7 @@
                 localStorage.setItem("motolink_shop_name", name);
                 localStorage.setItem("motolink_shop_phone", phone);
             } catch (_) {}
-            if (status) { status.textContent = `مرحباً ${name} — يمكنك تسعير الطلبات أدناه.`; status.className = "text-[11px] text-emerald-300 font-bold"; }
+            if (status) { status.textContent = isEn ? `Welcome ${name} — submit your BHD quotes below.` : `مرحباً ${name} — يمكنك تسعير الطلبات أدناه.`; status.className = "text-[11px] text-emerald-300 font-bold"; }
             document.getElementById("shop-orders-section")?.classList.remove("hidden");
             loadShopOpenOrders();
         }
@@ -3282,13 +3317,13 @@
                         <div class="text-xs text-white font-bold">${r.part || "-"} <span class="text-slate-400 font-normal">(${r.grade || "OEM"})</span></div>
                         <div class="text-[11px] text-slate-400 font-mono">VIN: ${r.vin || "-"} • ${r.vehicle || ""}</div>
                         <div class="flex flex-col sm:flex-row gap-2 pt-1">
-                            <input id="q-price-${safeId}" type="number" step="0.1" min="0.5" placeholder="السعر (د.ب)" class="w-full sm:w-32 px-3 py-1.5 rounded-xl bg-obsidian-900 border border-white/15 text-xs text-white focus:outline-none focus:border-emerald-400" />
+                            <input id="q-price-${safeId}" type="number" step="0.1" min="0.5" placeholder="${shopLang === "en" ? "Price (BHD)" : "السعر (د.ب)"}" class="w-full sm:w-32 px-3 py-1.5 rounded-xl bg-obsidian-900 border border-white/15 text-xs text-white focus:outline-none focus:border-emerald-400" />
                             <select id="q-deliv-${safeId}" class="px-3 py-1.5 rounded-xl bg-obsidian-900 border border-white/15 text-xs text-white focus:outline-none focus:border-emerald-400">
-                                <option value="نفس اليوم">توفر: نفس اليوم</option>
-                                <option value="خلال يومين">توفر: خلال يومين</option>
-                                <option value="طلب خاص (3-5 أيام)">توفر: طلب خاص (3-5 أيام)</option>
+                                <option value="${shopLang === "en" ? "Same Day" : "نفس اليوم"}">${shopLang === "en" ? "ETA: Same Day" : "توفر: نفس اليوم"}</option>
+                                <option value="${shopLang === "en" ? "Within 2 Days" : "خلال يومين"}">${shopLang === "en" ? "ETA: Within 2 Days" : "توفر: خلال يومين"}</option>
+                                <option value="${shopLang === "en" ? "Special Order (3-5 Days)" : "طلب خاص (3-5 أيام)"}">${shopLang === "en" ? "ETA: Special Order (3-5 Days)" : "توفر: طلب خاص (3-5 أيام)"}</option>
                             </select>
-                            <button type="button" onclick="submitShopQuote('${r.order_id}', '${safeId}')" class="px-3.5 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/50 text-emerald-200 font-black text-xs shrink-0 transition-all">إرسال التسعيرة</button>
+                            <button type="button" onclick="submitShopQuote('${r.order_id}', '${safeId}')" class="px-3.5 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/50 text-emerald-200 font-black text-xs shrink-0 transition-all">${shopLang === "en" ? "Submit Quote" : "إرسال التسعيرة"}</button>
                         </div>
                         <p id="q-msg-${safeId}" class="text-[11px] hidden"></p>
                     `;
