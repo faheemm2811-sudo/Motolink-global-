@@ -3256,11 +3256,14 @@
             if (!list) return;
             list.innerHTML = `<p class="text-xs text-slate-400">جارٍ تحميل الطلبات من قاعدة البيانات...</p>`;
             try {
-                const url = `${SUPABASE_URL}/rest/v1/orders?select=order_id,vin,vehicle,part,grade,destination,status,created_at&order=created_at.desc&limit=25`;
+                const url = `${SUPABASE_URL}/rest/v1/orders?select=*&order=id.desc&limit=25`;
                 const res = await fetch(url, {
                     headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
                 });
-                if (!res.ok) throw new Error("Fetch failed");
+                if (!res.ok) {
+                    const errTxt = await res.text().catch(() => "");
+                    throw new Error(`HTTP ${res.status}: ${errTxt.slice(0, 120)}`);
+                }
                 const rows = await res.json();
                 if (!Array.isArray(rows) || !rows.length) {
                     list.innerHTML = `<p class="text-xs text-slate-400">لا توجد طلبات مسجلة حالياً.</p>`;
@@ -3291,8 +3294,8 @@
                     `;
                     list.appendChild(card);
                 });
-            } catch (_) {
-                list.innerHTML = `<p class="text-xs text-rose-300">تعذر تحميل الطلبات حالياً.</p>`;
+            } catch (err) {
+                list.innerHTML = `<p class="text-xs text-rose-300">تعذر تحميل الطلبات حالياً (${err?.message || "خطأ اتصال"}).</p>`;
             }
         }
 
