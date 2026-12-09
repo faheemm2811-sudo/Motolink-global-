@@ -223,7 +223,7 @@
                 <!-- Official Support Email / WhatsApp Contact -->
                 <div class="space-y-1.5">
                     <label for="owner-support-input" class="block text-xs sm:text-sm font-bold text-slate-200">بريد أو واتساب الدعم الرسمي للعملاء</label>
-                    <input id="owner-support-input" type="text" oninput="handleSupportContactInput(this.value)" placeholder="مثال: support@motolink.global أو +973..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400" />
+                    <input id="owner-support-input" type="text" oninput="handleSupportContactInput(this.value)" placeholder="مثال: supportmotolinkglobal@gmail.com أو +973..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400" />
                 </div>
 
                 <!-- Android APK Download URL -->
@@ -1761,8 +1761,8 @@
                 id: "human",
                 labelAr: "التواصل مع الدعم البشري",
                 labelEn: "Human Support",
-                replyAr: `للتواصل المباشر مع فريق الدعم الرسمي، راسلنا عبر: ${ownerSupportContact || "support@motolink.global"} مع إرفاق رقم الطلب (Order ID) إن وُجد.`,
-                replyEn: `For direct human assistance, contact our official support channel at: ${ownerSupportContact || "support@motolink.global"} and include your Order ID if available.`
+                replyAr: `للتواصل المباشر مع فريق الدعم الرسمي، راسلنا عبر: ${ownerSupportContact || "supportmotolinkglobal@gmail.com"} مع إرفاق رقم الطلب (Order ID) إن وُجد.`,
+                replyEn: `For direct human assistance, contact our official support channel at: ${ownerSupportContact || "supportmotolinkglobal@gmail.com"} and include your Order ID if available.`
             }
         ];
 
@@ -2306,8 +2306,8 @@
                 return arQuickTopics.find(t => t.id === "human")[isRtl ? "replyAr" : "replyEn"];
             }
             return isRtl
-                ? `شكراً لاستفسارك. يدعم نظام MotoLink الطلب والتوصيل العالمي عبر PayPal أو نقداً مع تتبع تلقائي ورقم هيكل (VIN). وللمساعدة المباشرة يمكنك مراسلة ${ownerSupportContact || "support@motolink.global"}.`
-                : `Thanks for your message. MotoLink supports global auto-parts requests via PayPal or Cash with automated VIN matching and tracking. For direct help, reach ${ownerSupportContact || "support@motolink.global"}.`;
+                ? `شكراً لاستفسارك. يدعم نظام MotoLink الطلب والتوصيل العالمي عبر PayPal أو نقداً مع تتبع تلقائي ورقم هيكل (VIN). وللمساعدة المباشرة يمكنك مراسلة ${ownerSupportContact || "supportmotolinkglobal@gmail.com"}.`
+                : `Thanks for your message. MotoLink supports global auto-parts requests via PayPal or Cash with automated VIN matching and tracking. For direct help, reach ${ownerSupportContact || "supportmotolinkglobal@gmail.com"}.`;
         }
 
         // Owner Commission & PayPal Calculations
