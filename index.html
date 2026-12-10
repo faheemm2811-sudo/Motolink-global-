@@ -656,8 +656,8 @@
 
                             <!-- Customer Contact -->
                             <div class="space-y-1.5">
-                                <label for="contact-input" data-i18n="lblContact" class="block text-xs sm:text-sm font-bold text-slate-200">البريد الإلكتروني أو واتساب للتتبع</label>
-                                <input id="contact-input" type="text" required placeholder="name@example.com أو +973..." class="w-full px-4 py-3 rounded-2xl bg-obsidian-950/90 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400 transition-colors" />
+                                <label for="contact-input" data-i18n="lblContact" class="block text-xs sm:text-sm font-bold text-slate-200">البريد الإلكتروني أو واتساب للتتبع (اختياري الآن)</label>
+                                <input id="contact-input" type="text" placeholder="name@example.com أو +973..." class="w-full px-4 py-3 rounded-2xl bg-obsidian-950/90 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400 transition-colors" />
                             </div>
                         </div>
 
@@ -671,6 +671,10 @@
                             <i data-lucide="bot" class="w-5 h-5"></i>
                             <span data-i18n="btnStartAuto">البحث والتسعير الفوري</span>
                         </button>
+                        <p class="text-center text-[11px] font-bold text-emerald-300/90 flex items-center justify-center gap-1.5">
+                            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+                            <span data-i18n="freeCheckTrustLine">فحص ومقارنة مجانية — بدون تسجيل وبدون التزام بالشراء</span>
+                        </p>
                     </form>
 
                     <!-- Promotional Bahrain + Global Banner & Trust Strip -->
@@ -887,6 +891,12 @@
                     </div>
 
                     <!-- Mandatory Legal Terms & Conditions Consent Box -->
+                    <!-- Contact Input shown in Step 3 only if left blank in Step 1 -->
+                    <div id="step3-contact-box" class="hidden p-4 rounded-2xl bg-obsidian-950/90 border border-amber-500/35 space-y-2">
+                        <label for="step3-contact-input" data-i18n="step3ContactLabel" class="block text-xs sm:text-sm font-black text-amber-300">أدخل بريدك الإلكتروني أو واتساب لإرسال عرض السعر والتتبع</label>
+                        <input id="step3-contact-input" type="text" placeholder="name@example.com أو +973..." class="w-full px-4 py-3 rounded-xl bg-obsidian-900 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400 transition-colors" />
+                    </div>
+
                     <div id="legal-consent-box" class="p-4 rounded-2xl bg-obsidian-950 border border-amber-500/30 space-y-2.5 transition-all">
                         <label class="flex items-start gap-3 cursor-pointer select-none">
                             <input type="checkbox" id="legal-consent-checkbox" onchange="handleLegalConsentChange()" class="w-4 h-4 mt-1 accent-amber-500 rounded shrink-0 cursor-pointer" />
@@ -1498,7 +1508,9 @@
                 lblGradePref: "Part Grade",
                 optGradeOem: "Genuine OEM",
                 optGradeAftermarket: "Certified Tier-1 Aftermarket",
-                lblContact: "Email or WhatsApp for Tracking",
+                lblContact: "Email or WhatsApp for Tracking (Optional now)",
+                freeCheckTrustLine: "Free check & comparison — no sign-up, no obligation",
+                step3ContactLabel: "Enter your Email or WhatsApp to receive your quote & tracking",
                 vinCustomsNotice: "Notice: Fitment is verified via VIN, and any destination customs duties or import taxes—if applicable—are governed by the recipient country's regulations.",
                 btnStartAuto: "Instant Search & Quote",
                 s2Title: "Running Automated Pipeline...",
@@ -2733,6 +2745,10 @@
             const dest = document.getElementById("dest-input").value.trim();
             const gradePref = document.getElementById("grade-pref-select").value || "oem";
             const contact = document.getElementById("contact-input").value.trim();
+            const s3ContactBox = document.getElementById("step3-contact-box");
+            const s3ContactInp = document.getElementById("step3-contact-input");
+            if (s3ContactBox) s3ContactBox.classList.toggle("hidden", !!contact);
+            if (s3ContactInp) s3ContactInp.value = contact;
 
             const seed = (vin + part + dest).split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
             const oemBase = 85 + (seed % 95);
@@ -2913,6 +2929,22 @@
         }
 
         function processCheckout(method) {
+            const isAr = (typeof currentLang === "string" && currentLang === "ar");
+            const s3Box = document.getElementById("step3-contact-box");
+            const s3Inp = document.getElementById("step3-contact-input");
+            const s1Inp = document.getElementById("contact-input");
+            const finalContact = ((s3Inp && s3Inp.value.trim()) || (currentOrderData && currentOrderData.contact) || (s1Inp && s1Inp.value.trim()) || "").trim();
+            if (!finalContact) {
+                if (s3Box) s3Box.classList.remove("hidden");
+                if (s3Inp) s3Inp.focus();
+                showToast(isAr
+                    ? "يرجى إدخال بريدك الإلكتروني أو رقم الواتساب لاستلام عرض السعر والتتبع."
+                    : "Please enter your email or WhatsApp to receive your quote and tracking.");
+                return;
+            }
+            if (currentOrderData) currentOrderData.contact = finalContact;
+            if (s1Inp) s1Inp.value = finalContact;
+
             const consentChk = document.getElementById("legal-consent-checkbox");
             const consentErr = document.getElementById("legal-consent-error");
             const consentBox = document.getElementById("legal-consent-box");
