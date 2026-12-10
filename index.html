@@ -533,6 +533,52 @@
 
                     </div>
 
+                    <!-- Illustrative Savings Examples (Top of Step 1 for Instant Visibility) -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-black text-white flex items-center gap-1.5">
+                                <i data-lucide="trending-down" class="w-4 h-4 text-emerald-400"></i>
+                                <span data-i18n="exSectionTitle">أمثلة توضيحية للتوفير (التجربة السريعة)</span>
+                            </span>
+                            <span data-i18n="exNote" class="text-[10px] text-slate-400">أسعار استرشادية</span>
+                        </div>
+                        <div class="flex overflow-x-auto no-scrollbar sm:grid sm:grid-cols-3 gap-2.5 pb-1">
+                            <div class="min-w-[215px] sm:min-w-0 shrink-0 rounded-2xl bg-obsidian-950/85 border border-white/10 p-3 flex flex-col justify-between gap-2">
+                                <div class="space-y-1">
+                                    <div class="flex items-center justify-between gap-1">
+                                        <span data-i18n="ex1Car" class="text-xs font-black text-white">تويوتا كامري (ياباني)</span>
+                                        <span data-i18n="ex1Save" class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-black">توفير ~45%</span>
+                                    </div>
+                                    <div data-i18n="ex1Part" class="text-[11px] font-bold text-amber-300">فحمات فرامل أمامية</div>
+                                    <div data-i18n="ex1Price" class="text-[11px] text-slate-400">الوكالة ~42 د.ب ← البديل ~22 د.ب</div>
+                                </div>
+                                <button type="button" onclick="trySavingsExample('4T1B11HK5JU123456', 'Front Brake Pads')" data-i18n="exTryBtn" class="w-full py-1.5 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 font-black text-[11px] transition-all">جرّب هذا المثال</button>
+                            </div>
+                            <div class="min-w-[215px] sm:min-w-0 shrink-0 rounded-2xl bg-obsidian-950/85 border border-white/10 p-3 flex flex-col justify-between gap-2">
+                                <div class="space-y-1">
+                                    <div class="flex items-center justify-between gap-1">
+                                        <span data-i18n="ex2Car" class="text-xs font-black text-white">فورد إكسبلورر (أمريكي)</span>
+                                        <span data-i18n="ex2Save" class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-black">توفير ~50%</span>
+                                    </div>
+                                    <div data-i18n="ex2Part" class="text-[11px] font-bold text-amber-300">مضخة مياه (Water Pump)</div>
+                                    <div data-i18n="ex2Price" class="text-[11px] text-slate-400">الوكالة ~85 د.ب ← الشحن ~40 د.ب</div>
+                                </div>
+                                <button type="button" onclick="trySavingsExample('1FM5K8F86GGA12345', 'Water Pump')" data-i18n="exTryBtn" class="w-full py-1.5 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 font-black text-[11px] transition-all">جرّب هذا المثال</button>
+                            </div>
+                            <div class="min-w-[215px] sm:min-w-0 shrink-0 rounded-2xl bg-obsidian-950/85 border border-white/10 p-3 flex flex-col justify-between gap-2">
+                                <div class="space-y-1">
+                                    <div class="flex items-center justify-between gap-1">
+                                        <span data-i18n="ex3Car" class="text-xs font-black text-white">مرسيدس E-Class (أوروبي)</span>
+                                        <span data-i18n="ex3Save" class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-black">توفير ~55%</span>
+                                    </div>
+                                    <div data-i18n="ex3Part" class="text-[11px] font-bold text-amber-300">حساس أكسجين (O2 Sensor)</div>
+                                    <div data-i18n="ex3Price" class="text-[11px] text-slate-400">الوكالة ~95 د.ب ← البديل ~38 د.ب</div>
+                                </div>
+                                <button type="button" onclick="trySavingsExample('WDBUF56X58B123456', 'Oxygen Sensor')" data-i18n="exTryBtn" class="w-full py-1.5 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 font-black text-[11px] transition-all">جرّب هذا المثال</button>
+                            </div>
+                        </div>
+                    </div>
+
                     <form id="automated-form" onsubmit="startAutomatedPipeline(event)" class="space-y-4">
                                                 <!-- Sleek Outlined Camera VIN Scan Button (Matching Mobile App Design) -->
                         <div class="space-y-1.5">
@@ -645,52 +691,6 @@
                             <span class="inline-flex items-center gap-1"><i data-lucide="globe" class="w-3.5 h-3.5 text-amber-400"></i> <span data-i18n="trustShip">شحن عالمي</span></span>
                             <span class="text-slate-600">•</span>
                             <span class="inline-flex items-center gap-1"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-400"></i> <span data-i18n="trustGenuine">قطع أصلية ومضمونة</span></span>
-                        </div>
-                    </div>
-
-                    <!-- Illustrative Savings Examples (1-Tap Try) -->
-                    <div class="pt-2 space-y-2.5">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-xs font-black text-white flex items-center gap-1.5">
-                                <i data-lucide="trending-down" class="w-4 h-4 text-emerald-400"></i>
-                                <span data-i18n="exSectionTitle">أمثلة توضيحية للتوفير (جرّب بنقرة واحدة)</span>
-                            </span>
-                            <span data-i18n="exNote" class="text-[10px] text-slate-400">أسعار استرشادية</span>
-                        </div>
-                        <div class="flex overflow-x-auto no-scrollbar sm:grid sm:grid-cols-3 gap-2.5 pb-1">
-                            <div class="min-w-[215px] sm:min-w-0 shrink-0 rounded-2xl bg-obsidian-900/80 border border-white/10 p-3 flex flex-col justify-between gap-2.5">
-                                <div class="space-y-1">
-                                    <div class="flex items-center justify-between gap-1">
-                                        <span data-i18n="ex1Car" class="text-xs font-black text-white">تويوتا كامري (ياباني)</span>
-                                        <span data-i18n="ex1Save" class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-black">توفير ~45%</span>
-                                    </div>
-                                    <div data-i18n="ex1Part" class="text-[11px] font-bold text-amber-300">فحمات فرامل أمامية</div>
-                                    <div data-i18n="ex1Price" class="text-[11px] text-slate-400">الوكالة ~42 د.ب ← محلات/OEM ~22 د.ب</div>
-                                </div>
-                                <button type="button" onclick="trySavingsExample('4T1B11HK5JU123456', 'Front Brake Pads')" data-i18n="exTryBtn" class="w-full py-1.5 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 font-black text-[11px] transition-all">جرّب هذا المثال</button>
-                            </div>
-                            <div class="min-w-[215px] sm:min-w-0 shrink-0 rounded-2xl bg-obsidian-900/80 border border-white/10 p-3 flex flex-col justify-between gap-2.5">
-                                <div class="space-y-1">
-                                    <div class="flex items-center justify-between gap-1">
-                                        <span data-i18n="ex2Car" class="text-xs font-black text-white">فورد إكسبلورر (أمريكي)</span>
-                                        <span data-i18n="ex2Save" class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-black">توفير ~50%</span>
-                                    </div>
-                                    <div data-i18n="ex2Part" class="text-[11px] font-bold text-amber-300">مضخة مياه (Water Pump)</div>
-                                    <div data-i18n="ex2Price" class="text-[11px] text-slate-400">الوكالة ~85 د.ب ← شحن/OEM ~40 د.ب</div>
-                                </div>
-                                <button type="button" onclick="trySavingsExample('1FM5K8F86GGA12345', 'Water Pump')" data-i18n="exTryBtn" class="w-full py-1.5 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 font-black text-[11px] transition-all">جرّب هذا المثال</button>
-                            </div>
-                            <div class="min-w-[215px] sm:min-w-0 shrink-0 rounded-2xl bg-obsidian-900/80 border border-white/10 p-3 flex flex-col justify-between gap-2.5">
-                                <div class="space-y-1">
-                                    <div class="flex items-center justify-between gap-1">
-                                        <span data-i18n="ex3Car" class="text-xs font-black text-white">مرسيدس E-Class (أوروبي)</span>
-                                        <span data-i18n="ex3Save" class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-black">توفير ~55%</span>
-                                    </div>
-                                    <div data-i18n="ex3Part" class="text-[11px] font-bold text-amber-300">حساس أكسجين (O2 Sensor)</div>
-                                    <div data-i18n="ex3Price" class="text-[11px] text-slate-400">الوكالة ~95 د.ب ← بديل متطابق ~38 د.ب</div>
-                                </div>
-                                <button type="button" onclick="trySavingsExample('WDBUF56X58B123456', 'Oxygen Sensor')" data-i18n="exTryBtn" class="w-full py-1.5 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 font-black text-[11px] transition-all">جرّب هذا المثال</button>
-                            </div>
                         </div>
                     </div>
 
@@ -1459,7 +1459,7 @@
                 trustQuote: "Instant Quotes",
                 trustShip: "Global Shipping",
                 trustGenuine: "Genuine Parts",
-                exSectionTitle: "Illustrative Savings Examples (1-Tap Try)",
+                exSectionTitle: "Illustrative Savings Examples (Quick Try)",
                 exNote: "Estimated ranges",
                 ex1Car: "Toyota Camry (Japanese)",
                 ex1Save: "Save ~45%",
