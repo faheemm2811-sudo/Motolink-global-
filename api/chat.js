@@ -142,13 +142,14 @@ module.exports = async function handler(req, res) {
         return res.status(400).json({ error: "Part name is required." });
       }
       const prompt = [
-        "You are an automotive OEM cross-compatibility specialist for MotoLink Global.",
+        "You are an automotive OEM cross-compatibility and parts-sourcing specialist for MotoLink Global (serving Bahrain/GCC and global buyers).",
         vehicle ? `Vehicle: ${vehicle}.` : "Vehicle: not specified (give general OEM group examples if relevant).",
         `Requested part: "${part}".`,
-        "Identify 1 to 3 likely shared-platform or sister-brand vehicle models within the same parent auto group (e.g., Toyota for Lexus, Nissan for Infiniti, Hyundai/Kia, VW/Audi, Chevy/GMC) that commonly share this part at a lower price.",
+        "Identify 3 to 5 likely cheaper OEM-equivalent options: include both Tier-1 OEM manufacturers (e.g. Denso, Bosch, NGK, Aisin, Mahle, Brembo, Valeo, Motorcraft) AND shared-platform sister-brand vehicle models (e.g. Toyota for Lexus, VW/Audi for Porsche, Nissan for Infiniti, Chevy/GMC).",
+        "Also classify the part shipping weight as 'light' (<=1 kg like sensors, coils, spark plugs, injectors, switches), 'medium' (1-3 kg like water pump, alternator), or 'heavy' (>3 kg like brake rotors, struts, bumpers).",
         "Respond ONLY with valid JSON (no markdown fences) in this exact shape:",
-        '{"summary":"","matches":[{"brandModel":"","searchQuery":""}],"safetyNote":""}',
-        `Write "summary" and "safetyNote" in ${lang === "ar" ? "clear formal Arabic" : "English"}. Keep "searchQuery" in concise English (e.g. "Toyota Highlander water pump OEM") suitable for Amazon search. Always state in safetyNote that this is a preliminary match and the user must verify the exact OEM part number before ordering.`
+        '{"summary":"","weightClass":"light","matches":[{"brandModel":"","oemHint":"","estSavingsPct":"","searchQuery":""}],"safetyNote":""}',
+        `Write "summary" and "safetyNote" in ${lang === "ar" ? "clear formal Arabic" : "English"}. ALWAYS include the exact OEM or Tier-1 brand part number (e.g. "Denso 234-4260" or "90919-02255") in "oemHint" and inside "searchQuery" so the Amazon link opens the exact matching part directly. Keep "estSavingsPct" short like "35%-55%" as an approximate illustrative range vs dealer prices. Always state in safetyNote that prices are approximate and the user must verify the exact OEM part number and live Amazon price + shipping before ordering.`
       ].join(" ");
 
       const raw = await callGemini({
