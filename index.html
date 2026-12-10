@@ -1850,7 +1850,7 @@
                     const cfg = JSON.parse(rawCfg);
                     if (typeof cfg.commissionPct === "number") ownerCommissionPct = cfg.commissionPct;
                     if (typeof cfg.paypalAccount === "string" && cfg.paypalAccount.trim()) ownerPaypalAccount = cfg.paypalAccount.trim();
-                    if (typeof cfg.supportContact === "string" && cfg.supportContact.trim()) ownerSupportContact = cfg.supportContact.trim();
+                    if (typeof cfg.supportContact === "string" && cfg.supportContact.trim() && cfg.supportContact.trim().toLowerCase() !== "support@motolink.global") ownerSupportContact = cfg.supportContact.trim();
                     if (typeof cfg.cashLimitUsd === "number" && cfg.cashLimitUsd >= 0) ownerCashLimitUsd = cfg.cashLimitUsd;
                     if (typeof cfg.webhookUrl === "string" && cfg.webhookUrl.trim()) ownerWebhookUrl = cfg.webhookUrl.trim();
                     if (typeof cfg.pinCode === "string" && cfg.pinCode.trim()) ownerPinCode = cfg.pinCode.trim();
