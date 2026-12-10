@@ -402,47 +402,35 @@
     </div>
 
     <!-- Top Navigation Bar -->
-    <header class="sticky top-0 z-40 glass-card border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
-            <!-- Brand Identity -->
-            <a href="#top" onclick="resetAutomatedFlow()" class="flex items-center gap-2.5 group shrink-0">
-                <div class="w-10 h-10 rounded-2xl bg-obsidian-950 border border-amber-500/40 flex items-center justify-center shadow-lg shadow-amber-500/15 group-hover:scale-105 transition-transform">
-                    <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                        <path d="M29 20 A12 12 0 1 0 29 44" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round"/>
-                        <circle cx="22" cy="32" r="3" fill="#f59e0b"/>
-                        <path d="M24 32 L38 32 M38 16 L38 45 L51 45" stroke="#f59e0b" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </div>
-                <div>
-                    <div class="flex items-center gap-1.5">
-                        <span dir="ltr" translate="no" class="inline-flex items-center text-[19px] font-black tracking-tight leading-none select-none">
-                            <span class="text-white">Mot</span><svg class="w-[26px] h-[18px] -mx-[1px] shrink-0" viewBox="0 0 42 28" fill="none" aria-label="oL"><path d="M16.5 8.5 A7.5 7.5 0 1 0 16.5 21.5" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round"/><circle cx="11.5" cy="15" r="1.8" fill="#f59e0b"/><path d="M13 15 L24 15 M24 4.5 L24 23 L35 23" stroke="#f59e0b" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="text-amber-400">ink</span>
-                        </span>
-                        <span class="px-1.5 py-0.5 text-[10px] font-extrabold rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/30">GLOBAL</span>
-                    </div>
-                    <p data-i18n="brandSub" class="text-[10px] text-slate-400 hidden sm:block">تعمل فوراً على جميع الهواتف</p>
-                </div>
+    <header class="sticky top-0 z-40 bg-obsidian-950/80 backdrop-blur-xl border-b border-white/5 sm:border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2">
+            <!-- Brand Identity (Clean interlocking oL + MotoLink like mockup) -->
+            <a href="#top" onclick="resetAutomatedFlow()" class="flex items-center gap-2 group shrink-0">
+                <span dir="ltr" translate="no" class="inline-flex items-center text-[20px] sm:text-[22px] font-black tracking-tight leading-none select-none">
+                    <span class="text-white">Mot</span><svg class="w-[28px] h-[19px] -mx-[1px] shrink-0" viewBox="0 0 42 28" fill="none" aria-label="oL"><path d="M16.5 8.5 A7.5 7.5 0 1 0 16.5 21.5" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round"/><circle cx="11.5" cy="15" r="1.8" fill="#f59e0b"/><path d="M13 15 L24 15 M24 4.5 L24 23 L35 23" stroke="#f59e0b" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="text-amber-400">ink</span>
+                </span>
+                <span class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-extrabold rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/30">GLOBAL</span>
             </a>
 
-            <!-- Center Web-First Status Pill -->
+            <!-- Center Web-First Status Pill (Desktop only) -->
             <div class="hidden xl:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-slate-300">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                <span data-i18n="navGlobalPill">يعمل مباشرة على <span translate="no">iPhone</span> و <span translate="no">Android</span> بدون تثبيت</span>
+                <span data-i18n="navGlobalPill">يعمل مباشرة على iPhone و Android بدون تثبيت</span>
             </div>
 
             <!-- Right Actions -->
             <div class="flex items-center gap-1.5 sm:gap-2">
-                <!-- My Orders / Tracking -->
-                <button type="button" onclick="toggleOrdersModal(true)" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-xs font-extrabold text-cyan-300 transition-all active:scale-95">
+                <!-- My Orders / Tracking (Desktop; mobile uses bottom nav) -->
+                <button type="button" onclick="toggleOrdersModal(true)" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-xs font-extrabold text-cyan-300 transition-all active:scale-95">
                     <i data-lucide="package-search" class="w-4 h-4"></i>
                     <span data-i18n="navOrdersBtn" class="hidden lg:inline">طلباتي</span>
                     <span id="orders-count-badge" class="px-1.5 py-0.2 rounded-full bg-cyan-500/25 text-[10px] text-cyan-200">0</span>
                 </button>
 
-                <!-- Legal Terms Quick Button -->
-                <button type="button" onclick="toggleLegalModal(true, 1)" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-extrabold text-slate-200 transition-all active:scale-95" title="Legal Terms">
+                <!-- Legal Terms Quick Button (Desktop) -->
+                <button type="button" onclick="toggleLegalModal(true, 1)" class="hidden md:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-extrabold text-slate-200 transition-all active:scale-95" title="Legal Terms">
                     <i data-lucide="scale" class="w-4 h-4 text-amber-400"></i>
-                    <span data-i18n="navLegalBtn" class="hidden md:inline">الشروط القانونية</span>
+                    <span data-i18n="navLegalBtn">الشروط القانونية</span>
                 </button>
 
                 <!-- Owner Settings Button (hidden from public visitors; visible with ?admin=1) -->
@@ -451,16 +439,16 @@
                     <span data-i18n="navOwnerBtn" class="hidden sm:inline">إعدادات المالك</span>
                 </button>
 
-                <!-- Second-Option Quick Switcher: Always keeps English paired with user's native language -->
-                <button type="button" onclick="toggleNativeAndEnglish()" id="second-lang-btn" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-extrabold text-white transition-all active:scale-95">
+                <!-- Second-Option Quick Switcher (Desktop) -->
+                <button type="button" onclick="toggleNativeAndEnglish()" id="second-lang-btn" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-extrabold text-white transition-all active:scale-95">
                     <i data-lucide="languages" class="w-4 h-4 text-amber-400"></i>
                     <span id="second-lang-label">English</span>
                 </button>
 
-                <!-- All 15 World Languages Picker Trigger -->
-                <button type="button" onclick="toggleLangModal(true)" id="all-langs-btn" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-xs font-extrabold text-amber-300 transition-all active:scale-95" title="World Languages">
-                    <i data-lucide="globe" class="w-4 h-4"></i>
-                    <span id="active-lang-code" class="uppercase text-[11px]">AR</span>
+                <!-- All 15 World Languages Picker Trigger (Sleek pill like mockup) -->
+                <button type="button" onclick="toggleLangModal(true)" id="all-langs-btn" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-slate-200 transition-all active:scale-95" title="World Languages">
+                    <i data-lucide="globe" class="w-3.5 h-3.5 text-slate-300"></i>
+                    <span id="active-lang-code" class="uppercase text-[11px] tracking-wider">AR</span>
                 </button>
             </div>
         </div>
@@ -495,8 +483,8 @@
                 </div>
             </div>
 
-            <!-- 4-Step Progress Bar (Single Horizontal Row on Mobile) -->
-            <div class="flex overflow-x-auto no-scrollbar sm:grid sm:grid-cols-4 gap-2 mb-4">
+            <!-- 4-Step Progress Bar (Hidden on mobile Step 1 for clean mockup look; shown on desktop & Steps 2-4) -->
+            <div id="step-pills-bar" class="hidden sm:grid sm:grid-cols-4 overflow-x-auto no-scrollbar gap-2 mb-4">
                 <button type="button" onclick="handleStepPillClick(1)" id="step-pill-1" class="step-pill-active cursor-pointer border rounded-full px-3.5 py-2 flex items-center gap-1.5 text-xs font-extrabold transition-all duration-150 ease-out active:scale-95 text-start whitespace-nowrap shrink-0">
                     <span class="w-5 h-5 rounded-full bg-slate-950/20 text-slate-950 flex items-center justify-center font-black shrink-0 transition-colors duration-150">1</span>
                     <i data-lucide="scan-barcode" class="w-3.5 h-3.5 shrink-0"></i>
@@ -519,186 +507,112 @@
                 </button>
             </div>
 
-            <!-- Main Interactive Automation Card -->
-            <div class="glass-card rounded-3xl p-5 sm:p-8 shadow-2xl relative overflow-hidden">
+            <!-- Main Interactive Automation Card (Borderless obsidian on mobile Step 1, glass card on desktop) -->
+            <div id="main-flow-card" class="sm:glass-card sm:rounded-3xl sm:p-8 sm:shadow-2xl relative overflow-hidden">
                 <div class="absolute -top-24 -end-24 w-64 h-64 rounded-full bg-amber-500/10 blur-3xl animate-pulse-slow pointer-events-none"></div>
 
-                <!-- STEP 1: Vehicle & Part Request (Modern Uncluttered v21) -->
-                <div id="view-step-1" class="space-y-5 relative">
-                    <!-- Clean Centered Hero Headline -->
-                    <div class="text-center space-y-1.5 pt-1">
-                        <h2 data-i18n="s1Title" class="text-lg sm:text-2xl font-black text-white leading-snug tracking-tight">نفس قطعة الوكالة الأصلية (OEM) — بتوفير يصل إلى <span class="text-emerald-400">55%</span></h2>
-                        <p data-i18n="s1Sub" class="text-xs sm:text-sm font-semibold text-slate-400">اكتب رقم الشاصي، واكتشف كم تدفع زيادة الآن.</p>
+                <!-- STEP 1: Vehicle & Part Request (Exact Modern Mockup v22) -->
+                <div id="view-step-1" class="space-y-5 relative pt-2 sm:pt-0 max-w-lg mx-auto">
+                    <!-- Bold Centered 2-Line Headline -->
+                    <div class="text-center pt-1 pb-1">
+                        <h2 data-i18n="s1Title" class="text-[22px] sm:text-3xl font-black text-white leading-tight tracking-tight">نفس القطعة الأصلية بتوفير حتى 55%</h2>
                     </div>
 
-                    <!-- Sleek 3-Tab Pill Switcher (Matches Modern Mobile UI) -->
-                    <div class="p-1 rounded-full bg-obsidian-950/90 border border-white/10 grid grid-cols-3 gap-1 max-w-xl mx-auto shadow-inner">
-                        <button type="button" id="s1-tab-btn-search" onclick="switchStep1Tab('search')" class="py-2 px-2.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black text-[11px] sm:text-xs shadow-lg shadow-amber-500/25 transition-all flex items-center justify-center gap-1.5 truncate">
-                            <i data-lucide="search" class="w-3.5 h-3.5 shrink-0"></i>
+                    <!-- Sleek 3-Tab Pill Switcher -->
+                    <div class="p-1 rounded-full bg-[#0F141D] border border-white/10 grid grid-cols-3 gap-1 shadow-inner">
+                        <button type="button" id="s1-tab-btn-search" onclick="switchStep1Tab('search')" class="py-2 px-2 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black text-[11px] sm:text-xs shadow-lg shadow-amber-500/25 transition-all flex items-center justify-center truncate">
                             <span data-i18n="tabSearchLabel">بحث قطعة / VIN</span>
                         </button>
-                        <button type="button" id="s1-tab-btn-diag" onclick="switchStep1Tab('diag')" class="py-2 px-2.5 rounded-full text-slate-300 hover:text-white font-bold text-[11px] sm:text-xs transition-all flex items-center justify-center gap-1.5 truncate">
-                            <i data-lucide="wrench" class="w-3.5 h-3.5 shrink-0"></i>
+                        <button type="button" id="s1-tab-btn-diag" onclick="switchStep1Tab('diag')" class="py-2 px-2 rounded-full text-slate-400 hover:text-white font-bold text-[11px] sm:text-xs transition-all flex items-center justify-center truncate">
                             <span data-i18n="tabDiagLabel">فحص الأعطال</span>
                         </button>
-                        <button type="button" id="s1-tab-btn-ai" onclick="switchStep1Tab('ai')" class="py-2 px-2.5 rounded-full text-slate-300 hover:text-white font-bold text-[11px] sm:text-xs transition-all flex items-center justify-center gap-1.5 truncate">
-                            <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0"></i>
-                            <span data-i18n="tabAiLabel">البديل الأرخص</span>
+                        <button type="button" id="s1-tab-btn-ai" onclick="switchStep1Tab('ai')" class="py-2 px-2 rounded-full text-slate-400 hover:text-white font-bold text-[11px] sm:text-xs transition-all flex items-center justify-center truncate">
+                            <span data-i18n="tabAiLabel">مساعد AI</span>
                         </button>
                     </div>
 
-                    <!-- TAB 1: Streamlined VIN + Part Search -->
+                    <!-- TAB 1: Single Unified Search Card (Exact Mockup) -->
                     <div id="s1-panel-search" class="space-y-4">
-                        <form id="automated-form" onsubmit="startAutomatedPipeline(event)" class="rounded-3xl bg-obsidian-950/75 border border-white/10 p-4 sm:p-5 space-y-3.5 shadow-xl">
-                            <!-- VIN Input with Integrated Camera Scan Icon -->
-                            <div class="space-y-1.5">
-                                <div class="flex items-center justify-between gap-2">
-                                    <label for="vin-input" data-i18n="lblVin" class="text-xs font-bold text-slate-300">رقم هيكل المركبة (VIN)</label>
-                                    <div class="flex items-center gap-2">
-                                        <span id="vin-counter" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-white/5 text-slate-400 border border-white/10">0 / 17</span>
-                                        <label for="ai-camera-input" class="cursor-pointer inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-black text-[10px] transition-all active:scale-95">
-                                            <i data-lucide="scan-line" class="w-3 h-3"></i>
-                                            <span data-i18n="camShortBtn">مسح بالكاميرا</span>
-                                        </label>
-                                    </div>
-                                </div>
+                        <form id="automated-form" onsubmit="startAutomatedPipeline(event)" class="rounded-3xl bg-[#0F141D]/95 border border-white/10 p-4 space-y-3.5 shadow-2xl">
+                            <!-- Unified Input with Embedded Camera Icon -->
+                            <div class="relative flex items-center">
+                                <input id="unified-search-input" type="text" required oninput="syncUnifiedInput(this.value)" data-i18n-placeholder="phUnifiedSearch" placeholder="ابحث برقم القطعة، الاسم، أو VIN..." class="w-full py-3.5 ps-4 pe-12 rounded-2xl bg-[#161C28] border border-white/10 focus:border-amber-400/70 text-sm text-white placeholder-slate-400 focus:outline-none transition-all" />
+                                <label for="ai-camera-input" class="cursor-pointer absolute end-2.5 p-2 rounded-xl text-slate-300 hover:text-amber-400 hover:bg-white/5 transition-all" title="Scan VIN">
+                                    <i data-lucide="scan-line" class="w-5 h-5"></i>
+                                </label>
                                 <input id="ai-camera-input" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleAiCameraScan(this)" />
-                                <input id="vin-input" type="text" maxlength="20" required oninput="handleVinInput(this.value)" data-i18n-placeholder="phVin" placeholder="مثال: WDBUF56X58B123456" class="w-full px-4 py-3.5 rounded-2xl bg-obsidian-900/90 border border-white/15 focus:border-amber-400 text-sm sm:text-base font-mono font-bold text-white uppercase tracking-widest focus:outline-none transition-all" />
-                                <div class="flex flex-wrap items-center justify-between gap-1.5 px-1">
-                                    <p id="vin-guidance" data-i18n="vinGuidanceDefault" class="text-[10px] text-slate-500">رقم الهيكل 17 خانة (بدون I أو O أو Q).</p>
-                                    <p id="ai-camera-status" data-i18n="camStatusDefault" class="text-[10px] text-slate-500 hidden"></p>
-                                    <button type="button" id="ai-camera-share-btn" onclick="shareAiResultToWhatsApp('camera')" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-[10px] font-bold text-emerald-300">
-                                        <i data-lucide="share-2" class="w-3 h-3"></i>
-                                        <span data-i18n="shareWaBtn">مشاركة</span>
-                                    </button>
-                                </div>
                             </div>
+                            <p id="ai-camera-status" data-i18n="camStatusDefault" class="hidden text-[11px] text-amber-300 px-1"></p>
+                            <button type="button" id="ai-camera-share-btn" onclick="shareAiResultToWhatsApp('camera')" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-[10px] font-bold text-emerald-300">
+                                <i data-lucide="share-2" class="w-3 h-3"></i>
+                                <span data-i18n="shareWaBtn">مشاركة</span>
+                            </button>
 
-                            <!-- Part Input -->
-                            <div class="space-y-1.5">
-                                <label for="part-input" data-i18n="lblPart" class="block text-xs font-bold text-slate-300">القطعة المطلوبة أو رقم القطعة (OEM)</label>
-                                <input id="part-input" list="parts-quick-list" type="text" required data-i18n-placeholder="phPart" placeholder="ابحث باسم القطعة أو رقم OEM..." class="w-full px-4 py-3.5 rounded-2xl bg-obsidian-900/90 border border-white/15 focus:border-amber-400 text-sm text-white focus:outline-none transition-colors" />
+                            <!-- Primary Glowing Amber CTA -->
+                            <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black text-sm sm:text-base shadow-lg shadow-amber-500/25 hover:brightness-110 transition-all active:scale-[0.99] flex items-center justify-center gap-2">
+                                <span data-i18n="btnStartAuto">قارن الأسعار مجاناً</span>
+                                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                            </button>
+
+                            <!-- Hidden Synced Inputs for Pipeline Compatibility -->
+                            <div class="hidden">
+                                <input id="vin-input" type="text" maxlength="20" oninput="handleVinInput(this.value)" />
+                                <span id="vin-counter">0 / 17</span>
+                                <p id="vin-guidance"></p>
+                                <input id="part-input" list="parts-quick-list" type="text" />
                                 <datalist id="parts-quick-list">
                                     <option value="وسادات المكابح الأمامية"></option>
                                     <option value="أقراص المكابح"></option>
                                     <option value="مضخة المياه"></option>
-                                    <option value="مرشح زيت المحرك"></option>
-                                    <option value="مرشح الهواء"></option>
-                                    <option value="شمعات الإشعال"></option>
-                                    <option value="وشيعة الإشعال"></option>
-                                    <option value="المولد الكهربائي"></option>
-                                    <option value="محرك بدء التشغيل"></option>
-                                    <option value="ضاغط المكيف"></option>
-                                    <option value="المبرد (الرادياتير)"></option>
-                                    <option value="مضخة الوقود"></option>
-                                    <option value="سير المحرك"></option>
-                                    <option value="ممتص الصدمات"></option>
                                     <option value="حساس الأكسجين"></option>
-                                    <option value="حساس هواء (MAF Sensor)"></option>
-                                    <option value="حساس ABS"></option>
-                                    <option value="حساس عمود الكرنك"></option>
-                                    <option value="حساس عمود الكامات"></option>
-                                    <option value="بخاخات الوقود (طقم)"></option>
-                                    <option value="بلف الحرارة (Thermostat)"></option>
-                                    <option value="جهاز فحص الأعطال OBD2"></option>
-                                    <option value="مفتاح نوافذ رئيسي"></option>
-                                    <option value="بطارية السيارة"></option>
+                                    <option value="طقم كويلات الإشعال"></option>
+                                    <option value="بواجي إيريديوم"></option>
                                 </datalist>
-                                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
-                                    <button type="button" onclick="fillPartQuick('حساس أكسجين (O2 Sensor)')" class="shrink-0 px-2.5 py-1 rounded-full bg-white/5 hover:bg-amber-500/15 border border-white/10 text-[10px] font-bold text-slate-300 hover:text-amber-300 transition-all">حساس أكسجين</button>
-                                    <button type="button" onclick="fillPartQuick('طقم كويلات الإشعال')" class="shrink-0 px-2.5 py-1 rounded-full bg-white/5 hover:bg-amber-500/15 border border-white/10 text-[10px] font-bold text-slate-300 hover:text-amber-300 transition-all">طقم كويلات</button>
-                                    <button type="button" onclick="fillPartQuick('بواجي إيريديوم (طقم)')" class="shrink-0 px-2.5 py-1 rounded-full bg-white/5 hover:bg-amber-500/15 border border-white/10 text-[10px] font-bold text-slate-300 hover:text-amber-300 transition-all">بواجي إيريديوم</button>
-                                    <button type="button" onclick="fillPartQuick('حساس هواء (MAF Sensor)')" class="shrink-0 px-2.5 py-1 rounded-full bg-white/5 hover:bg-amber-500/15 border border-white/10 text-[10px] font-bold text-slate-300 hover:text-amber-300 transition-all">حساس هواء</button>
-                                </div>
+                                <input id="dest-input" type="text" value="Global / International" />
+                                <select id="grade-pref-select">
+                                    <option value="oem" selected>OEM</option>
+                                    <option value="aftermarket">Aftermarket</option>
+                                </select>
+                                <input id="contact-input" type="text" />
                             </div>
-
-                            <!-- Collapsible Secondary Options (Destination, Grade, Contact) -->
-                            <details class="group rounded-2xl bg-white/[0.02] border border-white/10 px-3.5 py-2">
-                                <summary class="cursor-pointer list-none flex items-center justify-between text-[11px] font-bold text-slate-400 hover:text-amber-300 transition-colors">
-                                    <span class="flex items-center gap-1.5">
-                                        <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-amber-400"></i>
-                                        <span data-i18n="advOptionsLabel">خيارات التوصيل والجودة والتواصل (اختياري)</span>
-                                    </span>
-                                    <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform group-open:rotate-180"></i>
-                                </summary>
-                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 pb-1">
-                                    <div class="space-y-1">
-                                        <label for="dest-input" data-i18n="lblDest" class="block text-[11px] font-bold text-slate-300">الدولة والمدينة للتوصيل</label>
-                                        <input id="dest-input" type="text" data-i18n-placeholder="phDest" placeholder="مثال: دبي / الرياض / برلين / نيويورك" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-white/15 text-xs text-white focus:outline-none focus:border-amber-400" />
-                                    </div>
-                                    <div class="space-y-1">
-                                        <label for="grade-pref-select" data-i18n="lblGradePref" class="block text-[11px] font-bold text-slate-300">جودة القطعة</label>
-                                        <select id="grade-pref-select" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-white/15 text-xs text-white focus:outline-none focus:border-amber-400">
-                                            <option value="oem" data-i18n="optGradeOem">أصلي وكالة (Genuine OEM)</option>
-                                            <option value="aftermarket" data-i18n="optGradeAftermarket">بديل درجة أولى (Certified Tier-1)</option>
-                                        </select>
-                                    </div>
-                                    <div class="space-y-1">
-                                        <label for="contact-input" data-i18n="lblContact" class="block text-[11px] font-bold text-slate-300">البريد أو واتساب (اختياري الآن)</label>
-                                        <input id="contact-input" type="text" placeholder="name@example.com" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-white/15 text-xs text-white focus:outline-none focus:border-amber-400" />
-                                    </div>
-                                </div>
-                            </details>
-
-                            <!-- Primary CTA Button -->
-                            <button type="submit" class="w-full py-4 px-6 rounded-2xl primary-gradient text-slate-950 font-black text-sm sm:text-base shadow-xl shadow-orange-500/25 hover:brightness-110 transition-all active:scale-[0.99] flex items-center justify-center gap-2">
-                                <span data-i18n="btnStartAuto">قارن الأسعار مجاناً</span>
-                                <i data-lucide="arrow-left" class="w-4 h-4"></i>
-                            </button>
-                            <p class="text-center text-[10px] font-bold text-emerald-300/90 flex items-center justify-center gap-1.5">
-                                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
-                                <span data-i18n="freeCheckTrustLine">فحص ومقارنة مجانية — بدون تسجيل وبدون التزام بالشراء</span>
-                            </p>
                         </form>
 
-                        <!-- Compact 3 Quick-Try Savings Pills -->
-                        <div class="grid grid-cols-3 gap-2">
-                            <button type="button" onclick="trySavingsExample('4T1B11HK5JU123456', 'Denso 234-4260 Oxygen Sensor')" class="rounded-2xl bg-obsidian-950/85 hover:bg-obsidian-900 border border-white/10 hover:border-amber-500/40 p-2.5 text-start transition-all active:scale-[0.98] space-y-1">
-                                <div class="flex items-center justify-between gap-1">
-                                    <span data-i18n="ex1Save" class="text-xs font-black text-amber-400">~55%</span>
-                                    <i data-lucide="disc" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                        <!-- 3 Compact Horizontal Savings Cards (Exact Mockup) -->
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <button type="button" onclick="trySavingsExample('4T1B11HK5JU123456', 'Denso 234-4260 Oxygen Sensor')" class="rounded-2xl bg-[#0F141D] hover:bg-[#161C28] border border-white/10 hover:border-amber-500/40 p-3 flex items-center justify-between gap-1.5 transition-all active:scale-[0.97]">
+                                <div class="text-start">
+                                    <div data-i18n="ex1Save" class="text-xs sm:text-sm font-black text-amber-400">~55%</div>
+                                    <div data-i18n="exSaveWord" class="text-[10px] text-slate-400 font-bold">توفير</div>
                                 </div>
-                                <div data-i18n="ex1Car" class="text-[10px] font-bold text-slate-200 truncate">تويوتا / لكزس</div>
-                                <div data-i18n="ex1Part" class="text-[9px] text-slate-400 truncate">حساس أكسجين Denso</div>
+                                <i data-lucide="disc" class="w-5 h-5 text-slate-400 shrink-0"></i>
                             </button>
-                            <button type="button" onclick="trySavingsExample('WP1AA2A58KLB12345', 'Denso 673-9302 Ignition Coil')" class="rounded-2xl bg-obsidian-950/85 hover:bg-obsidian-900 border border-white/10 hover:border-amber-500/40 p-2.5 text-start transition-all active:scale-[0.98] space-y-1">
-                                <div class="flex items-center justify-between gap-1">
-                                    <span data-i18n="ex2Save" class="text-xs font-black text-amber-400">~50%</span>
-                                    <i data-lucide="zap" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                            <button type="button" onclick="trySavingsExample('WP1AA2A58KLB12345', 'Denso 673-9302 Ignition Coil')" class="rounded-2xl bg-[#0F141D] hover:bg-[#161C28] border border-white/10 hover:border-amber-500/40 p-3 flex items-center justify-between gap-1.5 transition-all active:scale-[0.97]">
+                                <div class="text-start">
+                                    <div data-i18n="ex2Save" class="text-xs sm:text-sm font-black text-amber-400">~50%</div>
+                                    <div data-i18n="exSaveWord" class="text-[10px] text-slate-400 font-bold">توفير</div>
                                 </div>
-                                <div data-i18n="ex2Car" class="text-[10px] font-bold text-slate-200 truncate">أودي / بورش</div>
-                                <div data-i18n="ex2Part" class="text-[9px] text-slate-400 truncate">طقم كويلات Denso</div>
+                                <i data-lucide="wrench" class="w-5 h-5 text-slate-400 shrink-0"></i>
                             </button>
-                            <button type="button" onclick="trySavingsExample('1HGCV1F34JA123456', 'NGK 6994 Laser Iridium 4 Pack')" class="rounded-2xl bg-obsidian-950/85 hover:bg-obsidian-900 border border-white/10 hover:border-amber-500/40 p-2.5 text-start transition-all active:scale-[0.98] space-y-1">
-                                <div class="flex items-center justify-between gap-1">
-                                    <span data-i18n="ex3Save" class="text-xs font-black text-amber-400">~45%</span>
-                                    <i data-lucide="flame" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                            <button type="button" onclick="trySavingsExample('1HGCV1F34JA123456', 'NGK 6994 Laser Iridium 4 Pack')" class="rounded-2xl bg-[#0F141D] hover:bg-[#161C28] border border-white/10 hover:border-amber-500/40 p-3 flex items-center justify-between gap-1.5 transition-all active:scale-[0.97]">
+                                <div class="text-start">
+                                    <div data-i18n="ex3Save" class="text-xs sm:text-sm font-black text-amber-400">~45%</div>
+                                    <div data-i18n="exSaveWord" class="text-[10px] text-slate-400 font-bold">توفير</div>
                                 </div>
-                                <div data-i18n="ex3Car" class="text-[10px] font-bold text-slate-200 truncate">هوندا / ياباني</div>
-                                <div data-i18n="ex3Part" class="text-[9px] text-slate-400 truncate">بواجي NGK Iridium</div>
+                                <i data-lucide="flame" class="w-5 h-5 text-slate-400 shrink-0"></i>
                             </button>
-                        </div>
-
-                        <!-- Minimal Trust Strip -->
-                        <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[10px] font-bold text-slate-400 pt-1">
-                            <span class="inline-flex items-center gap-1"><i data-lucide="badge-dollar-sign" class="w-3 h-3 text-amber-400"></i> <span data-i18n="trustQuote">تسعير فوري</span></span>
-                            <span class="text-slate-600">•</span>
-                            <span class="inline-flex items-center gap-1"><i data-lucide="globe" class="w-3 h-3 text-amber-400"></i> <span data-i18n="trustShip">شحن عالمي</span></span>
-                            <span class="text-slate-600">•</span>
-                            <span class="inline-flex items-center gap-1"><i data-lucide="shield-check" class="w-3 h-3 text-amber-400"></i> <span data-i18n="trustGenuine">قطع أصلية ومضمونة</span></span>
                         </div>
                     </div>
 
                     <!-- TAB 2: AI Mechanic & Mileage Diagnostics -->
-                    <div id="s1-panel-diag" class="hidden rounded-3xl bg-obsidian-950/75 border border-white/10 p-4 sm:p-5 space-y-4 shadow-xl">
+                    <div id="s1-panel-diag" class="hidden rounded-3xl bg-[#0F141D]/95 border border-white/10 p-4 sm:p-5 space-y-4 shadow-2xl">
                         <div class="space-y-2">
                             <span class="text-xs font-black text-emerald-300 flex items-center gap-1.5">
                                 <i data-lucide="wrench" class="w-4 h-4"></i>
-                                <span data-i18n="mechTitle">الميكانيكي الذكي: لا تعرف اسم القطعة؟ اوصف العطل بالعامية</span>
+                                <span data-i18n="mechTitle">الميكانيكي الذكي: اوصف العطل</span>
                             </span>
                             <div class="flex flex-col sm:flex-row gap-2">
-                                <input id="ai-symptom-input" type="text" data-i18n-placeholder="phSymptom" placeholder="مثال: السيارة تقطع عند الإشارة أو المكيف يفصل بالزحمة" class="w-full min-w-0 flex-1 px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-white/15 text-xs text-white focus:outline-none focus:border-emerald-400" />
-                                <button type="button" id="ai-diagnose-btn" onclick="handleAiMechanicDiagnose()" data-i18n="mechBtn" class="px-4 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-300 font-black text-xs shrink-0 transition-all">تشخيص وترشيح القطعة</button>
+                                <input id="ai-symptom-input" type="text" data-i18n-placeholder="phSymptom" placeholder="مثال: السيارة تقطع عند الإشارة..." class="w-full min-w-0 flex-1 px-3.5 py-2.5 rounded-xl bg-[#161C28] border border-white/10 text-xs text-white focus:outline-none focus:border-emerald-400" />
+                                <button type="button" id="ai-diagnose-btn" onclick="handleAiMechanicDiagnose()" data-i18n="mechBtn" class="px-4 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-300 font-black text-xs shrink-0 transition-all">تشخيص العطل</button>
                             </div>
                             <div id="ai-diagnose-result" class="hidden space-y-2 pt-1"></div>
                         </div>
@@ -706,10 +620,10 @@
                         <div class="pt-3 border-t border-white/10 space-y-2">
                             <span class="text-xs font-black text-amber-300 flex items-center gap-1.5">
                                 <i data-lucide="gauge" class="w-4 h-4"></i>
-                                <span data-i18n="mileageTitle">فحص القطع الاستهلاكية حسب ممشى السيارة (كم)</span>
+                                <span data-i18n="mileageTitle">فحص القطع حسب الممشى (كم)</span>
                             </span>
                             <div class="flex flex-col sm:flex-row gap-2">
-                                <input id="ai-mileage-input" type="number" min="1000" max="2000000" data-i18n-placeholder="phMileage" placeholder="مثال: 165000 كم" class="w-full min-w-0 flex-1 px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-white/15 text-xs text-white focus:outline-none focus:border-amber-400" />
+                                <input id="ai-mileage-input" type="number" min="1000" max="2000000" data-i18n-placeholder="phMileage" placeholder="مثال: 165000" class="w-full min-w-0 flex-1 px-3.5 py-2.5 rounded-xl bg-[#161C28] border border-white/10 text-xs text-white focus:outline-none focus:border-amber-400" />
                                 <button type="button" id="ai-mileage-btn" onclick="handleAiMileageCheck()" data-i18n="mileageBtn" class="px-4 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 font-black text-xs shrink-0 transition-all">فحص الممشى</button>
                             </div>
                             <div id="ai-mileage-result" class="hidden space-y-2 pt-1"></div>
@@ -717,15 +631,15 @@
                     </div>
 
                     <!-- TAB 3: AI Cross-Match OEM Finder -->
-                    <div id="s1-panel-ai" class="hidden rounded-3xl bg-obsidian-950/75 border border-white/10 p-4 sm:p-5 space-y-3 shadow-xl">
+                    <div id="s1-panel-ai" class="hidden rounded-3xl bg-[#0F141D]/95 border border-white/10 p-4 sm:p-5 space-y-3 shadow-2xl">
                         <div class="space-y-1">
                             <div class="text-xs sm:text-sm font-black text-cyan-300 flex items-center gap-1.5">
                                 <i data-lucide="sparkles" class="w-4 h-4"></i>
-                                <span data-i18n="crossTitle">كاشف البديل المتطابق الأرخص (سيارات مشتركة في نفس القطعة)</span>
+                                <span data-i18n="crossTitle">كاشف البديل المتطابق الأرخص</span>
                             </div>
-                            <p class="text-[11px] text-slate-400" data-i18n="crossSubHint">اكتب رقم الشاصي واسم القطعة في تبويب البحث ثم اضغط هنا لكشف أرقام OEM المطابقة من علامات شقيقة بسعر أقل.</p>
+                            <p class="text-[11px] text-slate-400" data-i18n="crossSubHint">ابحث باسم القطعة أو رقم الشاصي في تبويب البحث ثم اضغط هنا لكشف أرقام OEM المطابقة.</p>
                         </div>
-                        <button type="button" id="ai-crossmatch-btn" onclick="handleAiCrossMatch()" data-i18n="crossBtn" class="w-full py-3 px-4 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 font-black text-xs sm:text-sm transition-all">كشف البديل الأرخص الآن</button>
+                        <button type="button" id="ai-crossmatch-btn" onclick="handleAiCrossMatch()" data-i18n="crossBtn" class="w-full py-3 px-4 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 font-black text-xs sm:text-sm transition-all">كشف البديل الأرخص</button>
                         <div id="ai-crossmatch-result" class="hidden space-y-2 pt-1"></div>
                     </div>
                 </div>
@@ -1021,7 +935,7 @@
     </main>
 
     <!-- Web-First Cross-Device Guide + Optional Android APK Card -->
-    <section id="app-download" class="border-t border-white/10 bg-obsidian-900/60 py-10">
+    <section id="app-download" class="hidden md:block border-t border-white/10 bg-obsidian-900/60 py-10">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6">
             <div class="space-y-2 text-center md:text-start">
                 <span data-i18n="appBadge" class="text-xs font-extrabold text-amber-400">متوافق مع جميع الهواتف • خيار APK إضافي للأندرويد</span>
@@ -1058,7 +972,7 @@
     </section>
 
     <!-- Dedicated Legal & Compliance Overview Section -->
-    <section id="legal-section" class="border-t border-white/10 bg-obsidian-900/90 py-12">
+    <section id="legal-section" class="hidden md:block border-t border-white/10 bg-obsidian-900/90 py-12">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
@@ -1106,7 +1020,7 @@
     </section>
 
     <!-- Footer -->
-    <footer class="border-t border-white/10 bg-obsidian-950 pt-6 pb-24 md:pb-6 text-xs text-slate-500">
+    <footer class="hidden md:block border-t border-white/10 bg-obsidian-950 pt-6 pb-24 md:pb-6 text-xs text-slate-500">
         <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
             <span data-i18n="footerCopy">© 2026 MotoLink Global. جميع الحقوق محفوظة.</span>
             <div class="flex flex-wrap items-center justify-center gap-3 text-[11px] font-bold text-slate-400">
@@ -1304,6 +1218,23 @@
         // UI Dictionary for Arabic & English + overrides for all 15 world languages
         const i18n = {
             ar: {
+                s1Title: "نفس القطعة الأصلية بتوفير حتى 55%",
+                tabSearchLabel: "بحث قطعة / VIN",
+                tabDiagLabel: "فحص الأعطال",
+                tabAiLabel: "مساعد AI",
+                phUnifiedSearch: "ابحث برقم القطعة، الاسم، أو VIN...",
+                btnStartAuto: "قارن الأسعار مجاناً",
+                ex1Save: "~55%",
+                ex2Save: "~50%",
+                ex3Save: "~45%",
+                exSaveWord: "توفير",
+                crossSubHint: "ابحث باسم القطعة أو رقم الشاصي في تبويب البحث ثم اضغط هنا لكشف أرقام OEM المطابقة.",
+                navHomeTab: "الرئيسية",
+                navCartTab: "المرآب",
+                navAccountTab: "المزيد",
+                camShortBtn: "مسح بالكاميرا",
+                advOptionsLabel: "خيارات متقدمة",
+
                 pageTitle: "MotoLink Global | المساعد العالمي الآلي لطلب وتوصيل قطع غيار السيارات",
                 brandSub: "تعمل فوراً على جميع الهواتف",
                 navGlobalPill: "يعمل مباشرة على iPhone و Android بدون تثبيت",
@@ -1449,8 +1380,45 @@
                 qp6: "ضاغط المكيف",
                 qp7: "المبرد (الرادياتير)",
                 qp8: "مضخة الوقود"
-            },
+            ,
+                s1Title: "نفس القطعة الأصلية بتوفير حتى 55%",
+                tabSearchLabel: "بحث قطعة / VIN",
+                tabDiagLabel: "فحص الأعطال",
+                tabAiLabel: "مساعد AI",
+                phUnifiedSearch: "ابحث برقم القطعة، الاسم، أو VIN...",
+                btnStartAuto: "قارن الأسعار مجاناً",
+                ex1Save: "~55%",
+                ex2Save: "~50%",
+                ex3Save: "~45%",
+                exSaveWord: "توفير",
+                crossSubHint: "ابحث باسم القطعة أو رقم الشاصي في تبويب البحث ثم اضغط هنا لكشف أرقام OEM المطابقة.",
+                navHomeTab: "الرئيسية",
+                navCartTab: "المرآب",
+                navAccountTab: "المزيد",
+                payCardTitle: "بطاقة بنكية عالمية (Visa / Mastercard / Apple Pay)",
+                step3ContactLabel: "أدخل بريدك الإلكتروني أو واتساب لإرسال عرض السعر والتتبع",
+                step3ShippingTip: "أدخل وجهة التوصيل في الخطوة الثالثة لحساب رسوم الشحن النهائية."
+},
             en: {
+                s1Title: "Same OEM Genuine Part — Save up to 55%",
+                tabSearchLabel: "Part / VIN",
+                tabDiagLabel: "Diagnostics",
+                tabAiLabel: "AI Assistant",
+                phUnifiedSearch: "Search part number, name, or VIN...",
+                btnStartAuto: "Compare Prices Free",
+                ex1Save: "~55%",
+                ex2Save: "~50%",
+                ex3Save: "~45%",
+                exSaveWord: "Save",
+                crossSubHint: "Enter a part name or VIN in Search, then tap here to reveal identical cheaper OEM matches.",
+                navHomeTab: "Home",
+                navCartTab: "Garage",
+                navAccountTab: "More",
+                camShortBtn: "Scan VIN",
+                advOptionsLabel: "Advanced Options",
+                payCardTitle: "Global Card (Visa / Mastercard / Apple Pay)",
+                step3ShippingTip: "Enter your shipping destination in Step 3 for final courier rates.",
+
                 pageTitle: "MotoLink Global | Automated Global Auto Parts Concierge",
                 brandSub: "Instant on All Phones",
                 navGlobalPill: "Works Instantly on Android & iPhone • No Mandatory Install",
@@ -1621,7 +1589,22 @@
                 qp6: "AC Compressor",
                 qp7: "Radiator",
                 qp8: "Fuel Pump"
-            }
+            ,
+                s1Title: "Same OEM Genuine Part — Save up to 55%",
+                tabSearchLabel: "Part / VIN",
+                tabDiagLabel: "Diagnostics",
+                tabAiLabel: "AI Assistant",
+                phUnifiedSearch: "Search part number, name, or VIN...",
+                btnStartAuto: "Compare Prices Free",
+                ex1Save: "~55%",
+                ex2Save: "~50%",
+                ex3Save: "~45%",
+                exSaveWord: "Save",
+                crossSubHint: "Enter a part name or VIN in Search, then tap here to reveal identical cheaper OEM matches.",
+                navHomeTab: "Home",
+                navCartTab: "Garage",
+                navAccountTab: "More"
+}
         };
 
         // Localized overrides for the remaining 13 world languages
@@ -1749,7 +1732,7 @@
             const base = WORLD_LANGUAGES[currentLang]?.dir === "rtl" ? i18n.ar : i18n.en;
             if (currentLang === "ar") return i18n.ar;
             if (currentLang === "en") return i18n.en;
-            return { ...base, ...(worldLanguageOverrides[currentLang] || {}) };
+            return { ...i18n.en, ...base, ...(worldLanguageOverrides[currentLang] || {}) };
         }
 
         // 5-Tab Legal Framework Data
@@ -2603,6 +2586,14 @@
 
         // Step Navigation
         function goToStep(stepNum) {
+            const bar = document.getElementById("step-pills-bar");
+            if (bar) {
+                if (stepNum === 1) {
+                    bar.className = "hidden sm:grid sm:grid-cols-4 overflow-x-auto no-scrollbar gap-2 mb-4";
+                } else {
+                    bar.className = "flex overflow-x-auto no-scrollbar sm:grid sm:grid-cols-4 gap-2 mb-4";
+                }
+            }
             [1, 2, 3, 4].forEach(n => {
                 document.getElementById(`view-step-${n}`).classList.toggle("hidden", n !== stepNum);
                 const pill = document.getElementById(`step-pill-${n}`);
@@ -2620,6 +2611,22 @@
                 }
             });
             lucide.createIcons();
+        }
+
+        function syncUnifiedInput(rawVal) {
+            const val = String(rawVal || "").trim();
+            const vinInp = document.getElementById("vin-input");
+            const partInp = document.getElementById("part-input");
+            const vinMatch = val.toUpperCase().match(/\b[A-HJ-NPR-Z0-9]{17}\b/);
+            if (vinMatch) {
+                const foundVin = vinMatch[0];
+                const restPart = val.replace(new RegExp(foundVin, "i"), "").trim();
+                if (vinInp) vinInp.value = foundVin;
+                if (partInp) partInp.value = restPart || partInp.value || "OEM Genuine Part";
+            } else {
+                if (vinInp && !vinInp.value.trim()) vinInp.value = "GLOBALOEMCHECK17";
+                if (partInp) partInp.value = val;
+            }
         }
 
         function switchStep1Tab(tab) {
@@ -2648,6 +2655,8 @@
                 handleVinInput(vin);
             }
             if (partInp) partInp.value = part;
+            const uniInp = document.getElementById("unified-search-input");
+            if (uniInp) uniInp.value = `${vin} ${part}`;
             if (destInp && !destInp.value.trim()) destInp.value = "Global / International";
             switchStep1Tab("search");
             goToStep(1);
@@ -2752,7 +2761,9 @@
 
         function startAutomatedPipeline(e) {
             e.preventDefault();
-            const vin = document.getElementById("vin-input").value.trim().toUpperCase();
+            const uniRaw = (document.getElementById("unified-search-input")?.value || "").trim();
+            if (uniRaw) syncUnifiedInput(uniRaw);
+            const vin = (document.getElementById("vin-input").value || "GLOBALOEMCHECK17").trim().toUpperCase();
             const part = document.getElementById("part-input").value.trim();
             const dest = (document.getElementById("dest-input")?.value || "").trim() || "Global / International";
             const gradePref = document.getElementById("grade-pref-select").value || "oem";
@@ -4017,24 +4028,24 @@ function selectQuickPart(partName) {
         }
     </script>
 
-    <!-- Mobile Bottom Navigation Bar -->
-    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-obsidian-950/95 backdrop-blur-xl border-t border-white/10 px-2 py-1.5">
+    <!-- Mobile Floating Translucent Bottom Navigation Bar (Exact Mockup) -->
+    <nav class="md:hidden fixed bottom-3 inset-x-3 z-40 rounded-full bg-[#0F141D]/90 backdrop-blur-xl border border-white/15 px-3 py-2 shadow-2xl">
         <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
-            <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'}); goToStep(1);" class="flex flex-col items-center justify-center gap-0.5 py-1 text-amber-400 font-extrabold text-[10px]">
-                <i data-lucide="home" class="w-4 h-4"></i>
+            <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'}); goToStep(1);" class="flex flex-col items-center justify-center gap-0.5 py-0.5 text-white font-extrabold text-[10px]">
+                <i data-lucide="home" class="w-4 h-4 text-amber-400"></i>
                 <span data-i18n="navHomeTab">الرئيسية</span>
             </button>
-            <button type="button" onclick="toggleOrdersModal(true)" class="flex flex-col items-center justify-center gap-0.5 py-1 text-slate-400 hover:text-amber-300 font-bold text-[10px]">
+            <button type="button" onclick="toggleOrdersModal(true)" class="flex flex-col items-center justify-center gap-0.5 py-0.5 text-slate-400 hover:text-amber-300 font-bold text-[10px]">
                 <i data-lucide="clipboard-list" class="w-4 h-4"></i>
                 <span data-i18n="navOrdersBtn">طلباتي</span>
             </button>
-            <button type="button" onclick="handleStepPillClick(3)" class="flex flex-col items-center justify-center gap-0.5 py-1 text-slate-400 hover:text-amber-300 font-bold text-[10px]">
-                <i data-lucide="shopping-cart" class="w-4 h-4"></i>
-                <span data-i18n="navCartTab">التسعير</span>
+            <button type="button" onclick="handleStepPillClick(3)" class="flex flex-col items-center justify-center gap-0.5 py-0.5 text-slate-400 hover:text-amber-300 font-bold text-[10px]">
+                <i data-lucide="car" class="w-4 h-4"></i>
+                <span data-i18n="navCartTab">المرآب</span>
             </button>
-            <button type="button" onclick="toggleLegalModal(true, 1)" class="flex flex-col items-center justify-center gap-0.5 py-1 text-slate-400 hover:text-amber-300 font-bold text-[10px]">
-                <i data-lucide="user" class="w-4 h-4"></i>
-                <span data-i18n="navAccountTab">المعلومات</span>
+            <button type="button" onclick="toggleLegalModal(true, 1)" class="flex flex-col items-center justify-center gap-0.5 py-0.5 text-slate-400 hover:text-amber-300 font-bold text-[10px]">
+                <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+                <span data-i18n="navAccountTab">المزيد</span>
             </button>
         </div>
     </nav>
