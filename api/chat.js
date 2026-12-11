@@ -53,11 +53,12 @@ module.exports = async function handler(req, res) {
         return res.status(400).json({ error: "Image data is required." });
       }
       const prompt = [
-        "Analyze this automotive image (it may be a vehicle registration card/mulkiya, windshield VIN plate, mechanic handwritten note, or a car spare part).",
-        "Extract any 17-character VIN (uppercase alphanumeric, excluding I, O, Q) if clearly visible, and identify the spare part name or OEM part number if shown.",
+        "Analyze this automotive image (it may be a vehicle registration card/mulkiya, windshield VIN plate, dealer/workshop paper quote or invoice, mechanic handwritten note, or a car spare part).",
+        "Extract any 17-character VIN (uppercase alphanumeric, excluding I, O, Q) if clearly visible, and identify the main spare part name or OEM part number if shown.",
+        "If the image is a dealer or workshop quotation/invoice listing one or more spare parts, set isQuote=true and list up to 5 parts in quoteItems with name, oemHint (exact OEM/manufacturer part number if inferable or empty), dealerPrice (price string from invoice or empty), and estSavingsPct (e.g. '~50%').",
         "Respond ONLY with valid JSON (no markdown fences) in this exact shape:",
-        '{"vin":"","part":"","summary":""}',
-        `Write "summary" concisely in ${lang === "ar" ? "formal Arabic" : "English"}. If a spare part is identified, write "part" in ${lang === "ar" ? "formal Arabic (e.g. مضخة المياه, وسادات المكابح الأمامية)" : "English"}. Leave missing fields as "".`
+        '{"vin":"","part":"","summary":"","isQuote":false,"quoteItems":[]}',
+        `Write "summary" concisely in ${lang === "ar" ? "formal Arabic" : "English"}. If a single spare part is identified, write "part" in ${lang === "ar" ? "formal Arabic (e.g. مضخة المياه, وسادات المكابح الأمامية)" : "English"}. Leave missing fields as "".`
       ].join(" ");
 
       const raw = await callGemini({
