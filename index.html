@@ -765,9 +765,34 @@
                         </button>
                     </div>
 
+                    <!-- Real AI OEM Part Number & Market Estimate Card (v29) -->
+                    <div id="step3-oem-intel-card" class="p-4 rounded-2xl bg-[#0F141D] border border-amber-500/35 space-y-2.5 shadow-lg">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="cpu" class="w-4 h-4 text-amber-400"></i>
+                                <span id="step3-oem-title" class="text-xs font-black text-white">المطابقة الذكية برقم الوكالة (OEM)</span>
+                            </div>
+                            <span id="step3-savings-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[11px] font-black">توفير حتى 55%</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                            <div class="p-2.5 rounded-xl bg-[#07090E] border border-white/10">
+                                <span id="step3-oem-num-lbl" class="text-[10px] text-slate-400 block">رقم القطعة الأصلي (OEM):</span>
+                                <strong id="step3-oem-number" class="text-amber-300 font-mono text-sm">جاري المطابقة...</strong>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-[#07090E] border border-white/10">
+                                <span id="step3-market-lbl" class="text-[10px] text-slate-400 block">نطاق السعر العالمي المتوقع:</span>
+                                <strong id="step3-market-est" class="text-emerald-300 font-black text-sm">السعر المباشر عبر Amazon</strong>
+                            </div>
+                        </div>
+                        <div id="step3-genuine-tip-wrap" class="hidden text-[11px] text-slate-300 bg-white/[0.03] border border-white/10 rounded-xl p-2.5 flex items-start gap-2">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                            <span id="step3-genuine-tip"></span>
+                        </div>
+                    </div>
+
                     <!-- Step 3 Indicative Price Notice & Live Amazon Check -->
                     <div class="space-y-2">
-                        <p id="step3-price-note" class="text-[11px] text-amber-300/90 font-semibold text-center">الأسعار أعلاه تقريبية استرشادية فقط؛ السعر الفعلي يتحدد حسب التوفر أو عبر Amazon.</p>
+                        <p id="step3-price-note" class="text-[11px] text-amber-300/90 font-semibold text-center">اضغط على Amazon US أو Amazon UAE لعرض السعر الحي والطلب بالرقم الأصلي المطابق فوراً.</p>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <a id="step3-amazon-btn" href="https://www.amazon.com/s?k=auto+spare+parts&i=automotive&tag=motolinkgloba-20" target="_blank" rel="noopener noreferrer nofollow" class="w-full py-3.5 px-4 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-amber-300 font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
                                 <span id="step3-amazon-btn-text">السعر الفعلي عبر Amazon US</span>
@@ -785,7 +810,16 @@
                         <p data-i18n="step3ShippingTip" class="text-[11px] text-slate-400 text-center">نصيحة توفير: الحساسات والأطقم الخفيفة (&lt;1 كجم) توفر حتى 40%–60% عند الشحن الدولي أو تجميعها في شحنة واحدة.</p>
                     </div>
 
-                    <!-- Payment Method Selector: Strictly PayPal or Cash ONLY -->
+                    <details class="group rounded-2xl bg-[#0F141D]/80 border border-white/10 p-3.5">
+                        <summary class="cursor-pointer list-none flex items-center justify-between text-xs font-extrabold text-slate-300 hover:text-amber-300 transition-colors">
+                            <span class="flex items-center gap-2">
+                                <i data-lucide="package-plus" class="w-4 h-4 text-amber-400"></i>
+                                <span id="custom-quote-toggle-lbl">هل تريد من MotoLink توفير القطعة وشحنها لك؟ (طلب تسعير خاص)</span>
+                            </span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 transition-transform group-open:rotate-180"></i>
+                        </summary>
+                        <div class="pt-4 space-y-4">
+<!-- Payment Method Selector: Strictly PayPal or Cash ONLY -->
                     <div class="space-y-2.5">
                         <div class="flex items-center justify-between">
                             <span data-i18n="payMethodTitle" class="text-xs sm:text-sm font-extrabold text-slate-200">اختر طريقة الدفع (Visa / Mastercard / Apple Pay أو نقداً)</span>
@@ -914,6 +948,9 @@
                             <span>خيار الدفع عند الاستلام (Cash) متاح في المناطق المدعومة بجانب الشراء بالبطاقة عبر Amazon</span>
                         </p>
                     </div>
+                
+                        </div>
+                    </details>
                 </div>
 
                 <!-- STEP 4: Order Confirmation, Direct PayPal Redirect & Tracking -->
@@ -2849,6 +2886,7 @@
             selectPaymentMethod("paypal");
             handleLegalConsentChange();
             goToStep(2);
+            fetchAiPartLookup(vin, currentOrderData.decodedVehicle, part);
             decodeVinRealApi(vin).then(realLabel => {
                 if (currentOrderData && currentOrderData.vin === vin && realLabel) {
                     currentOrderData.decodedVehicle = `${realLabel} • ${vin}`;
@@ -2952,14 +2990,32 @@
             document.getElementById("sum-part-val").textContent = currentOrderData.part;
             document.getElementById("sum-dest-val").textContent = currentOrderData.destination;
 
-            document.getElementById("price-oem-tag").textContent = isRtl ? `تقديري ~$${currentOrderData.oemBase.toFixed(0)}` : `Est. ~$${currentOrderData.oemBase.toFixed(0)}`;
-            document.getElementById("price-after-tag").textContent = isRtl ? `تقديري ~$${currentOrderData.afterBase.toFixed(0)}` : `Est. ~$${currentOrderData.afterBase.toFixed(0)}`;
+            const aiLook = currentOrderData.aiLookup;
+            document.getElementById("price-oem-tag").textContent = (aiLook && aiLook.estMarketUsd) ? aiLook.estMarketUsd : (isRtl ? "سعر Amazon الحي" : "Live Amazon Price");
+            document.getElementById("price-after-tag").textContent = isRtl ? "بديل معتمد (أقل ~20%)" : "Tier-1 (~20% less)";
+            const oemNumEl = document.getElementById("step3-oem-number");
+            const mktEstEl = document.getElementById("step3-market-est");
+            const savBadgeEl = document.getElementById("step3-savings-badge");
+            const tipWrapEl = document.getElementById("step3-genuine-tip-wrap");
+            const tipEl = document.getElementById("step3-genuine-tip");
+            if (oemNumEl) oemNumEl.textContent = (aiLook && aiLook.oemPartNumber) ? aiLook.oemPartNumber : (isRtl ? "مطابق برقم الشاصي" : "VIN Matched");
+            if (mktEstEl) mktEstEl.textContent = (aiLook && aiLook.estMarketUsd) ? aiLook.estMarketUsd : (isRtl ? "تحقق عبر Amazon" : "Check on Amazon");
+            if (savBadgeEl && aiLook && aiLook.estSavingsPct) savBadgeEl.textContent = (isRtl ? "توفير " : "Save ") + aiLook.estSavingsPct;
+            if (tipWrapEl && tipEl) {
+                if (aiLook && aiLook.genuineTip) {
+                    tipEl.textContent = aiLook.genuineTip;
+                    tipWrapEl.classList.remove("hidden");
+                } else {
+                    tipWrapEl.classList.add("hidden");
+                }
+            }
             const s3AmzBtn = document.getElementById("step3-amazon-btn");
             const s3AmzTxt = document.getElementById("step3-amazon-btn-text");
             const s3AmzNote = document.getElementById("step3-price-note");
-            if (s3AmzBtn) s3AmzBtn.href = buildAmazonPartSearchUrl(currentOrderData.decodedVehicle, currentOrderData.part);
+            const amzQueryPart = (aiLook && aiLook.searchQuery) ? aiLook.searchQuery : currentOrderData.part;
+            if (s3AmzBtn) s3AmzBtn.href = buildAmazonPartSearchUrl(currentOrderData.decodedVehicle, amzQueryPart);
             if (s3AmzTxt) s3AmzTxt.textContent = isRtl ? "تحقق من السعر الفعلي والشراء بالبطاقة عبر Amazon" : "Check Live Price & Buy with Card on Amazon";
-            if (s3AmzNote) s3AmzNote.textContent = isRtl ? "الأسعار أعلاه تقريبية استرشادية فقط؛ السعر الفعلي يتحدد حسب التوفر أو عبر Amazon." : "Prices above are rough estimates only; final price depends on supplier availability or Amazon.";
+            if (s3AmzNote) s3AmzNote.textContent = isRtl ? "اضغط على Amazon US أو Amazon UAE لعرض السعر الحي والطلب بالرقم الأصلي المطابق فوراً." : "Prices above are rough estimates only; final price depends on supplier availability or Amazon.";
 
             const basePrice = selectedGrade === "oem" ? currentOrderData.oemBase : currentOrderData.afterBase;
             const cashLocked = isCashLockedForCurrentQuote();
@@ -4115,6 +4171,29 @@ function selectQuickPart(partName) {
                 .replace(/'/g, "&#039;");
         }
     
+
+        async function fetchAiPartLookup(vin, vehicleLabel, part) {
+            try {
+                const resp = await fetch("/api/chat", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        mode: "part_lookup",
+                        vin,
+                        vehicle: vehicleLabel,
+                        part,
+                        lang: currentLang || "ar"
+                    })
+                });
+                if (!resp.ok) return;
+                const data = await resp.json();
+                if (currentOrderData && currentOrderData.vin === vin && data) {
+                    currentOrderData.aiLookup = data;
+                    renderQuoteDetails();
+                }
+            } catch (_) {}
+        }
+
         // === SMART FEATURES v28: Garage + Free Safety Recalls + Mechanic WhatsApp ===
         const GARAGE_KEY = "motolink_garage_v1";
 
