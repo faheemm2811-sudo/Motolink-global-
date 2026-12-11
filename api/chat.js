@@ -48,6 +48,33 @@ module.exports = async function handler(req, res) {
     const parsedBody = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
     const { mode = "chat", message, history = [], lang = "ar", imageBase64, mimeType, symptom, vehicle, mileage, part } = parsedBody;
 
+    if (mode === "part_lookup") {
+      if (!part || typeof part !== "string") {
+        return res.status(400).json({ error: "Part name is required." });
+      }
+      const prompt = [
+        `Vehicle/VIN context: "${String(vehicle || vin || "Unknown Vehicle").trim()}". Requested part: "${part.trim()}".`,
+        "Identify the most accurate OEM or Tier-1 manufacturer part number (e.g., Denso, NGK, Bosch, Aisin, Genuine OEM code) for this vehicle and part, plus a realistic US/global online market price range in USD (never invent inflated dealer prices; if uncertain, give a realistic range like '$25 - $45'), realistic savings percentage vs dealer (e.g. '~45%' or '~55%'), weight class ('light' under 1kg vs 'medium' vs 'heavy'), and one concise genuine-vs-counterfeit verification tip.",
+        "Respond ONLY with valid JSON (no markdown fences) in this exact shape:",
+        '{"oemPartNumber":"","estMarketUsd":"","estSavingsPct":"","weightClass":"light","genuineTip":"","searchQuery":""}',
+        `Write genuineTip concisely in ${lang === "ar" ? "formal Arabic" : "English"}. Put the exact OEM/Tier-1 part number + short English part name inside searchQuery for Amazon search.`
+      ].join(" ");
+
+      const raw = await callGemini({
+        contents: [{ role: "user", parts: [{ text: prompt }] }],
+        generationConfig: { temperature: 0.2, maxOutputTokens: 450 }
+      });
+      const parsed = extractJsonObject(raw) || {};
+      return res.status(200).json({
+        oemPartNumber: parsed.oemPartNumber || "",
+        estMarketUsd: parsed.estMarketUsd || "",
+        estSavingsPct: parsed.estSavingsPct || "~45%",
+        weightClass: parsed.weightClass || "light",
+        genuineTip: parsed.genuineTip || "",
+        searchQuery: parsed.searchQuery || `${parsed.oemPartNumber || ""} ${part}`.trim()
+      });
+    }
+
     if (mode === "vision") {
       if (!imageBase64 || typeof imageBase64 !== "string") {
         return res.status(400).json({ error: "Image data is required." });
