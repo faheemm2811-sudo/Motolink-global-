@@ -549,6 +549,7 @@
                                 <i data-lucide="share-2" class="w-3 h-3"></i>
                                 <span data-i18n="shareWaBtn">مشاركة</span>
                             </button>
+                            <div id="ai-camera-quote-box" class="hidden space-y-2 pt-1"></div>
 
                             <!-- Primary Glowing Amber CTA -->
                             <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black text-sm sm:text-base shadow-lg shadow-amber-500/25 hover:brightness-110 transition-all active:scale-[0.99] flex items-center justify-center gap-2">
@@ -715,9 +716,15 @@
                             </span>
                             <h2 data-i18n="s3Title" class="text-lg sm:text-xl font-black text-white">عرض السعر الفوري وإتمام الدفع</h2>
                         </div>
-                        <button type="button" onclick="goToStep(1)" class="text-xs font-bold text-slate-400 hover:text-white underline">
-                            <span data-i18n="btnEditRequest">تعديل بيانات الطلب</span>
-                        </button>
+                        <div class="flex items-center gap-2.5">
+                            <button type="button" onclick="saveCurrentToGarage()" class="px-2.5 py-1 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 text-[11px] font-black flex items-center gap-1 transition-all">
+                                <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i>
+                                <span id="save-garage-lbl">حفظ في المرآب</span>
+                            </button>
+                            <button type="button" onclick="goToStep(1)" class="text-xs font-bold text-slate-400 hover:text-white underline">
+                                <span data-i18n="btnEditRequest">تعديل بيانات الطلب</span>
+                            </button>
+                        </div>
                     </div>
 
                     <!-- Decoded Vehicle & Destination Summary -->
@@ -735,6 +742,9 @@
                             <strong id="sum-dest-val" class="text-cyan-300 font-extrabold">—</strong>
                         </div>
                     </div>
+
+                    <!-- Free Safety Recalls Alert Box (NHTSA) -->
+                    <div id="step3-recall-box" class="hidden p-3.5 rounded-2xl border text-xs space-y-1"></div>
 
                     <!-- Part Grade Option Selector -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -768,6 +778,10 @@
                                 <i data-lucide="external-link" class="w-4 h-4"></i>
                             </a>
                         </div>
+                        <button type="button" onclick="askMechanicWhatsApp()" class="w-full py-2.5 px-4 rounded-2xl bg-white/5 hover:bg-emerald-500/15 border border-white/15 hover:border-emerald-500/40 text-slate-200 hover:text-emerald-300 font-bold text-xs flex items-center justify-center gap-2 transition-all">
+                            <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
+                            <span id="ask-mech-wa-lbl">تأكيد القطعة مع الميكانيكي عبر واتساب</span>
+                        </button>
                         <p data-i18n="step3ShippingTip" class="text-[11px] text-slate-400 text-center">نصيحة توفير: الحساسات والأطقم الخفيفة (&lt;1 كجم) توفر حتى 40%–60% عند الشحن الدولي أو تجميعها في شحنة واحدة.</p>
                     </div>
 
@@ -2934,6 +2948,7 @@
             const dict = getActiveDict();
 
             document.getElementById("sum-vehicle-val").textContent = currentOrderData.decodedVehicle;
+            if (typeof checkVehicleRecalls === "function") checkVehicleRecalls(currentOrderData.vin, currentOrderData.decodedVehicle);
             document.getElementById("sum-part-val").textContent = currentOrderData.part;
             document.getElementById("sum-dest-val").textContent = currentOrderData.destination;
 
@@ -3174,7 +3189,43 @@
                         updated.push(isRtl ? "القطعة" : "Part");
                     }
                 }
+                const quoteBox = document.getElementById("ai-camera-quote-box");
+                if (quoteBox) {
+                    if (data.isQuote && Array.isArray(data.quoteItems) && data.quoteItems.length) {
+                        quoteBox.innerHTML = `<div class="p-3 rounded-2xl bg-[#161C28] border border-amber-500/35 space-y-2">
+                            <div class="text-[11px] font-black text-amber-300 flex items-center gap-1.5">
+                                <i data-lucide="receipt" class="w-3.5 h-3.5"></i>
+                                <span>${isRtl ? "تم فحص الفاتورة — بدائل OEM أرخص:" : "Quote Scanned — Cheaper OEM Matches:"}</span>
+                            </div>
+                            ${data.quoteItems.map(item => {
+                                const qStr = [item.oemHint, item.name].filter(Boolean).join(" ").trim();
+                                const usUrl = "https://www.amazon.com/s?k=" + encodeURIComponent(qStr) + "&i=automotive&tag=motolinkgloba-20";
+                                const aeUrl = "https://www.amazon.ae/s?k=" + encodeURIComponent(qStr) + "&tag=motolinkgloba-20";
+                                return `<div class="p-2.5 rounded-xl bg-[#07090E] border border-white/10 space-y-1.5">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-xs font-bold text-white">${escapeHtml(item.name || "")}</span>
+                                        <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-black">${escapeHtml(item.estSavingsPct || "~50%")}</span>
+                                    </div>
+                                    ${item.oemHint ? `<div class="text-[10px] font-mono text-amber-300">OEM: ${escapeHtml(item.oemHint)}</div>` : ""}
+                                    <div class="flex gap-2 pt-0.5">
+                                        <a href="${usUrl}" target="_blank" rel="noopener noreferrer nofollow" class="flex-1 py-1.5 px-2 rounded-lg bg-amber-500/15 border border-amber-500/35 text-amber-300 text-[10px] font-black text-center">Amazon US</a>
+                                        <a href="${aeUrl}" target="_blank" rel="noopener noreferrer nofollow" class="flex-1 py-1.5 px-2 rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[10px] font-black text-center">Amazon UAE</a>
+                                    </div>
+                                </div>`;
+                            }).join("")}
+                        </div>`;
+                        quoteBox.classList.remove("hidden");
+                    } else {
+                        quoteBox.innerHTML = "";
+                        quoteBox.classList.add("hidden");
+                    }
+                }
+                if (data.vin || data.part) {
+                    const uni = document.getElementById("unified-search-input");
+                    if (uni) uni.value = [data.vin, data.part].filter(Boolean).join(" ");
+                }
                 if (statusEl) {
+                    statusEl.classList.remove("hidden");
                     const msg = data.summary || (updated.length ? (isRtl ? "تم استخراج البيانات — يرجى مراجعتها قبل الإرسال." : "Extracted — please verify before submitting.") : (isRtl ? "لم يتضح رقم هيكل أو قطعة؛ جرب صورة أوضح." : "Could not detect clear VIN/part; try a clearer photo."));
                     statusEl.textContent = msg;
                     statusEl.className = updated.length ? "text-[11px] text-emerald-300 font-bold" : "text-[11px] text-amber-300 font-bold";
@@ -4063,7 +4114,183 @@ function selectQuickPart(partName) {
                 .replace(/"/g, "&quot;")
                 .replace(/'/g, "&#039;");
         }
+    
+        // === SMART FEATURES v28: Garage + Free Safety Recalls + Mechanic WhatsApp ===
+        const GARAGE_KEY = "motolink_garage_v1";
+
+        function loadGarageList() {
+            try {
+                const raw = localStorage.getItem(GARAGE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (_) { return []; }
+        }
+
+        function saveGarageList(list) {
+            try { localStorage.setItem(GARAGE_KEY, JSON.stringify(list.slice(0, 10))); } catch (_) {}
+        }
+
+        function toggleGarageModal(show) {
+            const modal = document.getElementById("garage-modal");
+            if (!modal) return;
+            if (show) {
+                renderGarageList();
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+            } else {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+            }
+            if (window.lucide && typeof lucide.createIcons === "function") lucide.createIcons();
+        }
+
+        function renderGarageList() {
+            const listEl = document.getElementById("garage-list");
+            if (!listEl) return;
+            const isRtl = WORLD_LANGUAGES[currentLang]?.dir === "rtl";
+            const items = loadGarageList();
+            if (!items.length) {
+                listEl.innerHTML = `<div class="py-6 text-center text-xs text-slate-400">${isRtl ? "لا توجد سيارات محفوظة بعد. أدخل رقم الشاصي بالأعلى لحفظه." : "No saved vehicles yet. Enter a 17-char VIN above to save."}</div>`;
+                return;
+            }
+            listEl.innerHTML = items.map((item, idx) => `
+                <div class="p-3 rounded-2xl bg-[#07090E] border border-white/10 flex items-center justify-between gap-2">
+                    <button type="button" onclick="selectGarageVehicle('${escapeHtml(item.vin)}')" class="text-start flex-1 min-w-0">
+                        <div class="text-xs font-black text-white truncate">${escapeHtml(item.label || item.vin)}</div>
+                        <div class="text-[10px] font-mono text-amber-400">${escapeHtml(item.vin)}</div>
+                    </button>
+                    <button type="button" onclick="removeGarageVehicle(${idx})" class="p-1.5 rounded-lg bg-white/5 hover:bg-red-500/20 text-slate-400 hover:text-red-300 text-xs">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            `).join("");
+            if (window.lucide && typeof lucide.createIcons === "function") lucide.createIcons();
+        }
+
+        async function addVinFromGarageModal() {
+            const inp = document.getElementById("garage-add-vin");
+            const vin = (inp?.value || "").trim().toUpperCase().replace(/[^A-HJ-NPR-Z0-9]/g, "");
+            const isRtl = WORLD_LANGUAGES[currentLang]?.dir === "rtl";
+            if (vin.length < 11) {
+                showToast(isRtl ? "أدخل رقم شاصي صحيح (17 خانة)" : "Enter a valid 17-char VIN");
+                return;
+            }
+            const label = await decodeVinRealApi(vin);
+            const list = loadGarageList().filter(x => x.vin !== vin);
+            list.unshift({ vin, label, savedAt: Date.now() });
+            saveGarageList(list);
+            if (inp) inp.value = "";
+            renderGarageList();
+            showToast(isRtl ? "تم حفظ السيارة في المرآب!" : "Vehicle saved to Garage!");
+        }
+
+        function saveCurrentToGarage() {
+            if (!currentOrderData || !currentOrderData.vin) return;
+            const vin = currentOrderData.vin;
+            const isRtl = WORLD_LANGUAGES[currentLang]?.dir === "rtl";
+            if (vin === "GLOBALOEMCHECK17" || vin.length < 11) {
+                showToast(isRtl ? "أدخل رقم شاصي حقيقي (17 خانة) أولاً" : "Enter a real 17-char VIN first");
+                return;
+            }
+            const list = loadGarageList().filter(x => x.vin !== vin);
+            list.unshift({ vin, label: currentOrderData.decodedVehicle || vin, savedAt: Date.now() });
+            saveGarageList(list);
+            showToast(isRtl ? "تم حفظ السيارة في المرآب!" : "Saved to My Garage!");
+        }
+
+        function selectGarageVehicle(vin) {
+            const vinInp = document.getElementById("vin-input");
+            const uniInp = document.getElementById("unified-search-input");
+            if (vinInp) { vinInp.value = vin; handleVinInput(vin); }
+            if (uniInp) uniInp.value = vin + " ";
+            toggleGarageModal(false);
+            switchStep1Tab("search");
+            goToStep(1);
+            if (uniInp) uniInp.focus();
+            const isRtl = WORLD_LANGUAGES[currentLang]?.dir === "rtl";
+            showToast(isRtl ? "تم اختيار السيارة — اكتب اسم القطعة الآن!" : "Vehicle selected — type the part name now!");
+        }
+
+        function removeGarageVehicle(idx) {
+            const list = loadGarageList();
+            list.splice(idx, 1);
+            saveGarageList(list);
+            renderGarageList();
+        }
+
+        async function checkVehicleRecalls(vin, decodedLabel) {
+            const box = document.getElementById("step3-recall-box");
+            if (!box) return;
+            const isRtl = WORLD_LANGUAGES[currentLang]?.dir === "rtl";
+            if (!vin || vin === "GLOBALOEMCHECK17" || vin.length < 17) {
+                box.classList.add("hidden");
+                return;
+            }
+            try {
+                const m = String(decodedLabel || "").match(/\b(19\d\d|20\d\d)\s+([A-Za-z-]+)\s+([A-Za-z0-9\s-]+?)(?:\(|•|$)/);
+                if (!m) { box.classList.add("hidden"); return; }
+                const [, year, make, model] = m;
+                const url = `https://api.nhtsa.dot.gov/recalls/recallsByVehicle?make=${encodeURIComponent(make.trim())}&model=${encodeURIComponent(model.trim())}&modelYear=${encodeURIComponent(year)}`;
+                const ctrl = new AbortController();
+                setTimeout(() => ctrl.abort(), 4500);
+                const r = await fetch(url, { signal: ctrl.signal });
+                if (!r.ok) { box.classList.add("hidden"); return; }
+                const data = await r.json();
+                const count = Number(data?.Count || 0);
+                if (count > 0 && Array.isArray(data.results) && data.results.length) {
+                    const first = data.results[0];
+                    box.className = "p-3.5 rounded-2xl bg-amber-500/15 border border-amber-500/40 text-xs space-y-1";
+                    box.innerHTML = `<div class="font-black text-amber-300 flex items-center gap-1.5">
+                        <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0"></i>
+                        <span>${isRtl ? `تنبيه: يوجد ${count} استدعاء سلامة مسجّل لهذا الموديل (قد يصلّح مجاناً بالوكالة!)` : `Recall Alert: ${count} safety recall(s) found for this model (often repaired FREE at dealer!)`}</span>
+                    </div>
+                    <p class="text-[11px] text-slate-200">${escapeHtml((first.Component || "") + ": " + (first.Summary || "").slice(0, 140))}...</p>`;
+                    box.classList.remove("hidden");
+                } else {
+                    box.className = "p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-[11px] font-bold text-emerald-300 flex items-center gap-2";
+                    box.innerHTML = `<i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i><span>${isRtl ? "لا توجد استدعاءات سلامة مسجلة لهذا الموديل." : "No open NHTSA safety recalls found for this model."}</span>`;
+                    box.classList.remove("hidden");
+                }
+                if (window.lucide && typeof lucide.createIcons === "function") lucide.createIcons();
+            } catch (_) {
+                box.classList.add("hidden");
+            }
+        }
+
+        function askMechanicWhatsApp() {
+            if (!currentOrderData) return;
+            const isRtl = WORLD_LANGUAGES[currentLang]?.dir === "rtl";
+            const msg = isRtl
+                ? `السلام عليكم، فحصت سيارتي (${currentOrderData.decodedVehicle}) عبر MotoLink وطلعت لي القطعة: (${currentOrderData.part}). هل هذه هي القطعة المطلوبة أعتمدها وأطلبها؟`
+                : `Hi, I checked my vehicle (${currentOrderData.decodedVehicle}) on MotoLink for part: (${currentOrderData.part}). Can you confirm this is the exact part needed before I order?`;
+            window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
+        }
+
     </script>
+
+        <!-- My Garage Modal (Saved Vehicles) -->
+    <div id="garage-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl bg-[#0F141D] border border-white/15 p-5 space-y-4 max-h-[85vh] flex flex-col shadow-2xl">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-400 flex items-center justify-center">
+                        <i data-lucide="car" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <h3 id="garage-modal-title" class="text-sm font-black text-white">مرآب سياراتي</h3>
+                        <p id="garage-modal-sub" class="text-[11px] text-slate-400">احفظ رقم الشاصي (VIN) لطلب القطع بضغطة واحدة</p>
+                    </div>
+                </div>
+                <button type="button" onclick="toggleGarageModal(false)" class="p-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="flex gap-2">
+                <input id="garage-add-vin" type="text" maxlength="17" placeholder="أدخل رقم الشاصي (17 خانة)..." class="flex-1 px-3 py-2.5 rounded-xl bg-[#07090E] border border-white/15 text-xs font-mono uppercase text-white focus:outline-none focus:border-amber-400" />
+                <button type="button" onclick="addVinFromGarageModal()" class="px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs shrink-0">حفظ</button>
+            </div>
+            <div id="garage-list" class="flex-1 overflow-y-auto space-y-2 min-h-[100px]"></div>
+        </div>
+    </div>
 
     <!-- Mobile Floating Translucent Bottom Navigation Bar (Exact Mockup) -->
     <nav class="md:hidden fixed bottom-3 inset-x-3 z-40 rounded-full bg-[#0F141D]/90 backdrop-blur-xl border border-white/15 px-3 py-2 shadow-2xl">
@@ -4076,7 +4303,7 @@ function selectQuickPart(partName) {
                 <i data-lucide="clipboard-list" class="w-4 h-4"></i>
                 <span data-i18n="navOrdersBtn">طلباتي</span>
             </button>
-            <button type="button" onclick="handleStepPillClick(3)" class="flex flex-col items-center justify-center gap-0.5 py-0.5 text-slate-400 hover:text-amber-300 font-bold text-[10px]">
+            <button type="button" onclick="toggleGarageModal(true)" class="flex flex-col items-center justify-center gap-0.5 py-0.5 text-slate-400 hover:text-amber-300 font-bold text-[10px]">
                 <i data-lucide="car" class="w-4 h-4"></i>
                 <span data-i18n="navCartTab">المرآب</span>
             </button>
