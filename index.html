@@ -606,7 +606,14 @@
                             </div>
                         </form>
 
-                        <!-- 3 Compact Clear Savings Cards (Percentage + Part Name + Icon) -->
+                        <!-- Free Tool Trust Note -->
+                        <div class="text-center text-xs text-emerald-300 font-bold flex items-center justify-center gap-1.5 pt-0.5">
+                            <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
+                            <span data-i18n="trustFreeNote">فحص مجاني 100% • بدون دفع مسبق • السعر المباشر من Amazon</span>
+                        </div>
+
+                        <!-- 3 Real-Numbers Proof Cards (Car + Dealer vs OEM Price + Icon) -->
+                        <div data-i18n="proofStripTitle" class="text-xs font-extrabold text-slate-200 pt-1">أمثلة حقيقية بالأرقام (اضغط للتجربة):</div>
                         <div class="grid grid-cols-3 gap-2">
                             <button type="button" onclick="trySavingsExample('4T1B11HK5JU123456', 'Denso 234-4260 Oxygen Sensor')" class="rounded-2xl bg-[#0F141D] hover:bg-[#161C28] border border-white/10 hover:border-amber-500/40 p-2.5 text-start transition-all active:scale-[0.97] space-y-1">
                                 <div class="flex items-center justify-between gap-1">
@@ -620,7 +627,9 @@
                                         <circle cx="28.5" cy="14" r="1" fill="#0f172a"/>
                                     </svg>
                                 </div>
-                                <div data-i18n="ex1PartShort" class="text-xs font-bold text-slate-200 truncate">حساس أكسجين</div>
+                                <div data-i18n="ex1PartShort" class="text-xs font-bold text-white truncate">حساس أكسجين</div>
+                                <div data-i18n="ex1Car" class="text-[11px] text-slate-300 truncate">كامري / لكزس</div>
+                                <div class="text-[11px] font-black text-emerald-300 truncate" dir="ltr"><span class="line-through text-slate-400 font-normal">$145</span> → $64</div>
                             </button>
                             <button type="button" onclick="trySavingsExample('WP1AA2A58KLB12345', 'Denso 673-9302 Ignition Coil')" class="rounded-2xl bg-[#0F141D] hover:bg-[#161C28] border border-white/10 hover:border-amber-500/40 p-2.5 text-start transition-all active:scale-[0.97] space-y-1">
                                 <div class="flex items-center justify-between gap-1">
@@ -636,7 +645,9 @@
                                         </g>
                                     </svg>
                                 </div>
-                                <div data-i18n="ex2PartShort" class="text-xs font-bold text-slate-200 truncate">طقم كويلات</div>
+                                <div data-i18n="ex2PartShort" class="text-xs font-bold text-white truncate">طقم كويلات</div>
+                                <div data-i18n="ex2Car" class="text-[11px] text-slate-300 truncate">بورش / أودي</div>
+                                <div class="text-[11px] font-black text-emerald-300 truncate" dir="ltr"><span class="line-through text-slate-400 font-normal">$190</span> → $95</div>
                             </button>
                             <button type="button" onclick="trySavingsExample('1HGCV1F34JA123456', 'NGK 6994 Laser Iridium 4 Pack')" class="rounded-2xl bg-[#0F141D] hover:bg-[#161C28] border border-white/10 hover:border-amber-500/40 p-2.5 text-start transition-all active:scale-[0.97] space-y-1">
                                 <div class="flex items-center justify-between gap-1">
@@ -656,7 +667,9 @@
                                         </g>
                                     </svg>
                                 </div>
-                                <div data-i18n="ex3PartShort" class="text-xs font-bold text-slate-200 truncate">بواجي إيريديوم</div>
+                                <div data-i18n="ex3PartShort" class="text-xs font-bold text-white truncate">بواجي إيريديوم</div>
+                                <div data-i18n="ex3Car" class="text-[11px] text-slate-300 truncate">هوندا / تويوتا</div>
+                                <div class="text-[11px] font-black text-emerald-300 truncate" dir="ltr"><span class="line-through text-slate-400 font-normal">$88</span> → $48</div>
                             </button>
                         </div>
                     </div>
@@ -1361,6 +1374,11 @@
                 crossSubHint: "ابحث باسم القطعة أو رقم الشاصي في تبويب البحث ثم اضغط هنا لكشف أرقام OEM المطابقة.",
                 navHomeTab: "الرئيسية",
                 shopNavBtn: "للمحلات",
+                trustFreeNote: "فحص مجاني 100% • بدون دفع مسبق • السعر المباشر من Amazon",
+                proofStripTitle: "أمثلة حقيقية بالأرقام (اضغط للتجربة):",
+                ex1Car: "كامري / لكزس",
+                ex2Car: "بورش / أودي",
+                ex3Car: "هوندا / تويوتا",
                 shopCardTitle: "هل لديك محل قطع غيار أو ورشة؟",
                 shopCardSub: "اشترك الآن لاستقبال طلبات العملاء وتسعيرها مباشرة",
                 shopCardBtn: "دخول / اشتراك المحلات",
@@ -1550,6 +1568,11 @@
                 crossSubHint: "Enter a part name or VIN in Search, then tap here to reveal identical cheaper OEM matches.",
                 navHomeTab: "Home",
                 shopNavBtn: "For Shops",
+                trustFreeNote: "100% Free Check • No Prepayment • Live Amazon Pricing",
+                proofStripTitle: "Real Price Examples (Tap to Try):",
+                ex1Car: "Camry / Lexus",
+                ex2Car: "Porsche / Audi",
+                ex3Car: "Honda / Toyota",
                 shopCardTitle: "Own a Spare Parts Shop or Workshop?",
                 shopCardSub: "Join now to receive customer part requests and send quotes directly",
                 shopCardBtn: "Shop Portal / Subscribe",
