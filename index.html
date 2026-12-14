@@ -444,6 +444,12 @@
                     <span data-i18n="navOwnerBtn" class="hidden sm:inline">إعدادات المالك</span>
                 </button>
 
+                <!-- Partner Shops Quick Button -->
+                <button type="button" onclick="toggleShopPortal(true)" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/35 text-xs font-extrabold text-amber-300 transition-all active:scale-95 shrink-0">
+                    <i data-lucide="store" class="w-3.5 h-3.5"></i>
+                    <span data-i18n="shopNavBtn">للمحلات</span>
+                </button>
+
                 <!-- Second-Option Quick Switcher (Desktop) -->
                 <button type="button" onclick="toggleNativeAndEnglish()" id="second-lang-btn" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-extrabold text-white transition-all active:scale-95">
                     <i data-lucide="languages" class="w-4 h-4 text-amber-400"></i>
@@ -693,6 +699,25 @@
                         </div>
                         <button type="button" id="ai-crossmatch-btn" onclick="handleAiCrossMatch()" data-i18n="crossBtn" class="w-full py-3 px-4 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 font-black text-xs sm:text-sm transition-all">كشف البديل الأرخص</button>
                         <div id="ai-crossmatch-result" class="hidden space-y-2 pt-1"></div>
+                    </div>
+
+                    <!-- Partner Shops & Workshops Subscription Card -->
+                    <div class="mt-4 p-4 rounded-3xl bg-gradient-to-br from-amber-500/10 via-[#0F141D] to-[#0B0F17] border border-amber-500/30 space-y-3 shadow-xl">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="space-y-1 flex-1 min-w-0">
+                                <h3 data-i18n="shopCardTitle" class="text-sm sm:text-base font-black text-white leading-snug">هل لديك محل قطع غيار أو ورشة؟</h3>
+                                <p data-i18n="shopCardSub" class="text-xs sm:text-sm text-slate-200 leading-relaxed">اشترك الآن لاستقبال طلبات العملاء وتسعيرها مباشرة</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-500/35 text-amber-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="store" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <div class="flex justify-end">
+                            <button type="button" onclick="toggleShopPortal(true)" class="px-4 py-2.5 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-amber-300 font-black text-xs sm:text-sm inline-flex items-center gap-2 transition-all active:scale-95">
+                                <span data-i18n="shopCardBtn">دخول / اشتراك المحلات</span>
+                                <i data-lucide="arrow-left" class="w-4 h-4 rtl:rotate-0 ltr:rotate-180"></i>
+                            </button>
+                        </div>
                     </div>
                 </div>
 
@@ -1335,6 +1360,10 @@
                 exSaveWord: "توفير",
                 crossSubHint: "ابحث باسم القطعة أو رقم الشاصي في تبويب البحث ثم اضغط هنا لكشف أرقام OEM المطابقة.",
                 navHomeTab: "الرئيسية",
+                shopNavBtn: "للمحلات",
+                shopCardTitle: "هل لديك محل قطع غيار أو ورشة؟",
+                shopCardSub: "اشترك الآن لاستقبال طلبات العملاء وتسعيرها مباشرة",
+                shopCardBtn: "دخول / اشتراك المحلات",
                 navCartTab: "المرآب",
                 navAccountTab: "المزيد",
                 camShortBtn: "مسح بالكاميرا",
@@ -1520,6 +1549,10 @@
                 exSaveWord: "Save",
                 crossSubHint: "Enter a part name or VIN in Search, then tap here to reveal identical cheaper OEM matches.",
                 navHomeTab: "Home",
+                shopNavBtn: "For Shops",
+                shopCardTitle: "Own a Spare Parts Shop or Workshop?",
+                shopCardSub: "Join now to receive customer part requests and send quotes directly",
+                shopCardBtn: "Shop Portal / Subscribe",
                 navCartTab: "Garage",
                 navAccountTab: "More",
                 camShortBtn: "Scan VIN",
