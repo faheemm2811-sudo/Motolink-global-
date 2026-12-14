@@ -11,7 +11,6 @@
     <meta name="theme-color" content="#07090e" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="MotoLink Global" />
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -699,6 +698,7 @@
 
                 <!-- STEP 2: Automated Pipeline Execution -->
                 <div id="view-step-2" class="hidden py-6 space-y-6 text-center relative">
+                    <div class="flex justify-start"><button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'}); goToStep(1);" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-[11px] font-black inline-flex items-center gap-1.5 transition-all"><i data-lucide="arrow-right" class="w-3.5 h-3.5 rtl:rotate-0 ltr:rotate-180"></i><span data-i18n="navHomeTab">الرئيسية</span></button></div>
                     <div class="w-16 h-16 mx-auto rounded-3xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
                         <i data-lucide="loader-2" class="w-8 h-8 animate-spin"></i>
                     </div>
@@ -742,9 +742,7 @@
                                 <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i>
                                 <span id="save-garage-lbl">حفظ في المرآب</span>
                             </button>
-                            <button type="button" onclick="goToStep(1)" class="text-xs font-bold text-slate-400 hover:text-white underline">
-                                <span data-i18n="btnEditRequest">تعديل بيانات الطلب</span>
-                            </button>
+                            <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'}); goToStep(1);" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-[11px] font-black inline-flex items-center gap-1.5 transition-all"><i data-lucide="arrow-right" class="w-3.5 h-3.5 rtl:rotate-0 ltr:rotate-180"></i><span data-i18n="navHomeTab">الرئيسية</span></button>
                         </div>
                     </div>
 
@@ -976,6 +974,7 @@
 
                 <!-- STEP 4: Order Confirmation, Direct PayPal Redirect & Tracking -->
                 <div id="view-step-4" class="hidden py-4 space-y-6 text-center relative">
+                    <div class="flex justify-start"><button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'}); goToStep(1);" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-[11px] font-black inline-flex items-center gap-1.5 transition-all"><i data-lucide="arrow-right" class="w-3.5 h-3.5 rtl:rotate-0 ltr:rotate-180"></i><span data-i18n="navHomeTab">الرئيسية</span></button></div>
                     <div class="w-16 h-16 mx-auto rounded-3xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
                         <i data-lucide="package-check" class="w-8 h-8"></i>
                     </div>
